@@ -79,13 +79,7 @@ Built on the included cartoon-short-kit. Third-party notices: see THIRD_PARTY_NO
 8. **Sound**: real sound effects from free-licence sound libraries on the exact frames where things happen.
 9. **Captions**: `tools/captions.py` turns the word times into 1-2 word captions.
 10. **Finish**: ffmpeg joins the frames, adds a soft glow, burns in captions and mixes the sound.
-11. **One click**: the heavy steps run on your PC from a .bat file, not in the cloud.
-
-## Support
-
-If this kit helps you, you can support the work by scanning this QRIS code:
-
-<p align="center"><img src="qr_gua.webp" alt="QRIS Elbilll" width="320"></p>
+11. **One click**: the heavy steps run on your PC from a .bat file, not in the cloud
 
 ## Roller coaster preview
 
