@@ -24,6 +24,12 @@ narrator=series_style.RYAN if args.narrator=='ryan' else 'M5'
 if not re.fullmatch('[a-z0-9][a-z0-9_-]*',args.name):
     parser.error('Use a short project name with letters, digits, hyphens or underscores.')
 project = root / 'projects' / args.name
+profile = project / 'ryan-series.json'
+if profile.exists() and args.action in ('narrate','audition','lock-voice','proof','render','voice'):
+    try:
+        series_style.require_ryan(narrator,args.voice,args.no_voice)
+    except ValueError as error:
+        parser.error(str(error))
 sample = root / 'projects' / 'coaster'
 out = project / 'out'
 tools = root / 'tools'
@@ -145,6 +151,9 @@ def master(video):
 if args.action=='new':
     project.mkdir(exist_ok=False)
     (project/'audio').mkdir()
+    if narrator==series_style.RYAN:
+        profile.write_text(json.dumps(dict(voice=narrator,guide='docs/RYAN-DIRECTION.md',
+                          visual_reference='projects/coaster/release/Coaster-Qwen3-Ryan.mp4'),indent=2)+'\n',encoding='utf8')
     for src in sample.iterdir():
         if src.name not in ('narration.json','episode.json','world.json','ryan.json') and src.is_file() and (src.suffix in [".py",".html",".js",".json",".md"] or src.name==".gitignore"):
             shutil.copy2(src,project/src.name.replace('coaster_cast',args.name+'_cast'))

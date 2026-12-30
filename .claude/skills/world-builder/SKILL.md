@@ -4,6 +4,8 @@ description: Define topic-specific locations, era, weather, lighting, 3D layers,
 argument-hint: "[project slug and optional visual brief]"
 ---
 
+Read docs/RYAN-DIRECTION.md for the series style, automatic expression and complete delivery checks. Preserve the approved cast, 3D visual treatment and Ryan performance across the episode.
+
 Read docs/SERIES-LOOK.md, docs/08_SET_QUALITY_STUDY.md and docs/examples/episode.json. Work from the brief and the episode's actual narration.
 
 $ARGUMENTS

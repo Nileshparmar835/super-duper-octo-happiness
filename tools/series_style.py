@@ -18,6 +18,10 @@ def read(path):
 
 
 RYAN='Qwen3-Ryan'
+def require_ryan(narrator,voice,no_voice):
+    if narrator!=RYAN or voice is not None or no_voice:
+        raise ValueError('Ryan series episode. Use the reviewed Ryan take without narrator, voice or mute overrides.')
+
 def paths(project, narrator=RYAN):
     return project/'out'/(narrator+'.wav'), project/'audio'/('M5-master.wav' if narrator=='M5' else 'Qwen3-Ryan.wav')
 

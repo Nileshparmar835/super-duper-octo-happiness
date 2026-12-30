@@ -52,21 +52,11 @@ def tighten(y,window):
 def tempo(y,k):
     return np.frombuffer(audio(['-f','f32le','-ar',SR,'-ac',1,'-i','-','-af',f'atempo={k:.7f}','-f','f32le','-'],y.astype('<f4').tobytes()),'<f4').copy()
 
-def synth(args,project,work,lines,duration):
+def plan_voice(project,lines,duration):
     spec=json.loads((project/'ryan.json').read_text()) if (project/'ryan.json').exists() else {}
-    model_id=MODEL_SHA
-    loaded=None
-    if args.bundled:
-        sys.path.insert(0,str(ROOT/'qwen3-tts'))
-        import ryan
-        ryan.restore()
-        model_id=json.loads((ryan.ROOT/'checksums.json').read_text())['customvoice-1.7b/model.safetensors']
-    elif hashlib.file_digest(args.model.open('rb'),'sha256').hexdigest()!=MODEL_SHA:
-        raise ValueError('Expected the speech.cpp Q5_K 1.7B CustomVoice model')
     story=json.loads((project/'story.json').read_text(encoding='utf8'))
     for i,row in enumerate(lines):
         j=i+1
-        if args.only and j not in args.only:continue
         window=(lines[j][0] if j<len(lines) else duration)-row[0]
         text=re.sub('<[^>]+>','',row[1]).strip()
         cfg=spec.get(str(j),{})
@@ -77,6 +67,41 @@ def synth(args,project,work,lines,duration):
         performance=delivery(story,lines,i,cfg)
         direction=performance['direction']
         seed=cfg.get('seed',row[3] if len(row)>3 else 4710+j)
+        if not text or not isinstance(direction,str) or not direction.strip():
+            raise ValueError(f'Missing words or direction for passage {j}')
+        if type(seed) is not int or not 0<=seed<2**32:
+            raise ValueError(f'Invalid seed for passage {j}')
+        gap=min(performance['pause'],window*.2)
+        yield dict(line=j,start=row[0],window=round(window,6),text=text,seed=seed,
+                   review_pacing=len(text.split())/(window-gap)>3.1,**performance)
+
+
+def save_plan(project,lines,duration):
+    cues=list(plan_voice(project,lines,duration))
+    output=project/'out'/'ryan-directions.json'
+    output.parent.mkdir(exist_ok=True)
+    output.write_text(json.dumps(cues,indent=2,ensure_ascii=False)+'\n',encoding='utf8')
+    for cue in cues:
+        print(cue['line'],cue['tone'],'REVIEW PACING' if cue['review_pacing'] else '',cue['text'])
+    print(output)
+    return cues
+
+
+def synth(args,project,work,lines,duration):
+    cues=save_plan(project,lines,duration)
+    model_id=MODEL_SHA
+    loaded=None
+    if args.bundled:
+        sys.path.insert(0,str(ROOT/'qwen3-tts'))
+        import ryan
+        ryan.restore()
+        model_id=json.loads((ryan.ROOT/'checksums.json').read_text())['customvoice-1.7b/model.safetensors']
+    elif hashlib.file_digest(args.model.open('rb'),'sha256').hexdigest()!=MODEL_SHA:
+        raise ValueError('Expected the speech.cpp Q5_K 1.7B CustomVoice model')
+    for cue in cues:
+        j=cue['line']
+        if args.only and j not in args.only:continue
+        text,seed,window,direction=(cue[k] for k in ('text','seed','window','direction'))
         dest=work/f'{j:02}.wav'
         config=dict(text=text,seed=seed,direction=direction,model=model_id)
         record=dest.with_suffix('.json')
@@ -145,11 +170,17 @@ if __name__=='__main__':
     p.add_argument('--speech')
     p.add_argument('--threads',type=int,default=6)
     p.add_argument('--only',type=int,nargs='+')
+    p.add_argument('--plan',action='store_true',help='Preview directions without loading a model')
     p.add_argument('--generate-only',action='store_true')
     args=p.parse_args()
     project=ROOT/'projects'/args.project
     from series_style import signature
     signature(project)
+    lines=json.loads((project/'narration.json').read_text(encoding='utf8'))
+    duration=json.loads((project/'story.json').read_text(encoding='utf8'))['duration']
+    if args.plan:
+        save_plan(project,lines,duration)
+        sys.exit(0)
     if not args.bundled and args.model is None:
         from ryan_setup import prepare
         binary,args.model=prepare()
@@ -157,7 +188,5 @@ if __name__=='__main__':
     args.speech=args.speech or 'speech'
     work=project/'out'/'ryan'
     work.mkdir(exist_ok=True,parents=True)
-    lines=json.loads((project/'narration.json').read_text())
-    duration=json.loads((project/'story.json').read_text())['duration']
     synth(args,project,work,lines,duration)
     if not args.generate_only and not args.only:master(project,work,lines,duration)

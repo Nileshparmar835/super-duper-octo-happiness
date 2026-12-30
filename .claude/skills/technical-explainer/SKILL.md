@@ -4,6 +4,8 @@ description: Build a technical or educational 3D short that poses a puzzle, test
 argument-hint: "[topic or discover, audience and length]"
 ---
 
+Read docs/RYAN-DIRECTION.md for the series style, automatic expression and complete delivery checks. Preserve the approved cast, 3D visual treatment and Ryan performance across the episode.
+
 $ARGUMENTS
 
 Follow docs/VOICE-AND-CAST.md for the Ryan audition, locked audio and recurring lead checks. Preserve the owner and rival in new settings unless the brief asks for a different cast. Use lead_roles explicitly for a two-lead or actor-free plan.

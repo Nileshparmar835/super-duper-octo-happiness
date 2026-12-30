@@ -4,6 +4,8 @@ description: Stage or revise 3D scenes, camera movement, illustrated actors, mat
 argument-hint: "[episode slug and shot numbers]"
 ---
 
+Read docs/RYAN-DIRECTION.md for the series style, automatic expression and complete delivery checks. Preserve the approved cast, 3D visual treatment and Ryan performance across the episode.
+
 Use PRODUCTION.md and the requested episode. Work from this brief.
 
 $ARGUMENTS

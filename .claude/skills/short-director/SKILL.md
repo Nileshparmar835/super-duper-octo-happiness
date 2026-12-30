@@ -4,11 +4,13 @@ description: Create an original vertical short from a topic using this repositor
 argument-hint: "[topic and optional length]"
 ---
 
+Read docs/RYAN-DIRECTION.md for the series style, automatic expression and complete delivery checks. Preserve the approved cast, 3D visual treatment and Ryan performance across the episode.
+
 Read CLAUDE.md and PRODUCTION.md. Treat the following as the creative brief.
 
 $ARGUMENTS
 
-Direct Ryan as one person telling a friend a surprising story. Write for speech, use contractions and let complete thoughts span cuts. Choose tone on the first shot of each spoken phrase from hook, story, test, suspense, reveal, explain and payoff. See docs/QWEN-RYAN.md. Vary emphasis only where the meaning changes. Check for rushed consonants, pitch jumps, awkward pauses and an announcer-like rhythm in the audition before locking.
+Direct Ryan as one person telling a friend a surprising story. Write for speech, use contractions and let complete thoughts span cuts. Omit tone initially. Run python tools/qwen_ryan.py SLUG --plan after compilation. Read the script in context and correct mismatched expressions on the first shot of a phrase. See docs/QWEN-RYAN.md. Vary emphasis only where the meaning changes. Check for rushed consonants, pitch jumps, awkward pauses and an announcer-like rhythm in the audition before locking.
 
 Follow docs/VOICE-AND-CAST.md for the Ryan audition, locked audio and recurring lead checks. Preserve the owner and rival in new settings unless the brief asks for a different cast. Use lead_roles explicitly for a two-lead or actor-free plan.
 

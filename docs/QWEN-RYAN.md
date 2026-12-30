@@ -1,5 +1,7 @@
 # Qwen3-TTS Ryan edition
 
+**[Automatic Ryan delivery and complete video workflow](RYAN-DIRECTION.md)** · Use this for new series episodes. Leave tone unset for automatic expression, review the directions against the script and keep the approved Ryan voice, recurring cast and visual style through final export.
+
 **[Use the included Qwen3 Ryan model](BUNDLED-RYAN.md)** · For new episodes with the full 1.7B weights, set `RYAN_BUNDLED=1` before setup and narration. Keep that setting in new terminals. With it unset, the original Q5_K workflow remains available.
 
 The approved default English mix uses the existing 63-second picture and the original clean score and effects stems. M5 stays available. The narration WAV and corresponding JSON timing report are in projects/coaster/audio. No cloud API or voice cloning is required.
@@ -25,7 +27,7 @@ Use natural American English with a warm, confident, energetic science-storytell
 
 Listen to the [15-second Ryan sample](examples/ryan/Ryan-Expressive.mp3). Keep one recognizable speaker. Use contractions and spoken phrasing. Give a key word room to land. Avoid exaggerated changes between adjacent passages, artificial laughter, forced breaths and a constant trailer voice.
 
-At the start of a phrase in episode.json, set `"tone": "suspense"` or one of the other values below. Use `"new_phrase": true` when starting a new thought after the first shot. Keep one thought across visual cuts. For example, a quiet question can span two camera moves before a separate reveal.
+For automatic expression omit tone. For an override at the start of a phrase in episode.json, set `"tone": "suspense"` or one of the other values below. Use `"new_phrase": true` when starting a new thought after the first shot. Keep one thought across visual cuts. For example, a quiet question can span two camera moves before a separate reveal.
 
 | Tone | Intended delivery |
 |---|---|

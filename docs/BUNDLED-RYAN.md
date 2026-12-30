@@ -1,5 +1,7 @@
 # Natural English narration with Qwen3 Ryan
 
+**[Automatic Ryan delivery and complete video workflow](RYAN-DIRECTION.md)** · Use this for new series episodes. Leave tone unset for automatic expression, review the directions against the script and keep the approved Ryan voice, recurring cast and visual style through final export.
+
 Use [ryan.py](../qwen3-tts/ryan.py) to turn a script into one mono PCM WAV with **Qwen3-TTS CustomVoice 1.7B, English, Ryan**. Each passage gets its own acting direction, timing and seed. The [example](../qwen3-tts/examples/ryan.json) takes Ryan from curiosity to anticipation, surprise and a relaxed finish.
 
 **For Claude**, open this repo and use [CLAUDE.md](../CLAUDE.md) and the [Ryan narration workflow](../.claude/skills/ryan-narration/SKILL.md). Try this request.
@@ -32,7 +34,7 @@ python studio.py narrate SLUG
 
 Replace SLUG with an existing episode name. To start a project, use [the studio guide](../CLAUDE.md), create an episode and compile it before narration. Keep the approved coaster recording intact. Use [the timed example](examples/ryan/narration.json) for the studio format and [its matching shots](examples/ryan/story.json) for tone placement. The JSON array of objects in the standalone example below is only for ryan.py.
 
-1. Write contractions, spell out units, and keep one thought together across cuts. Set a tone on the first shot of each phrase. Edit episode.json and recompile when that file exists.
+1. Write contractions, spell out units, and keep one thought together across cuts. Leave tone unset for automatic selection. Override only on a phrase start. Edit episode.json and recompile when that file exists.
 2. Run narrate. The studio applies its timing windows, 0.90–1.15 speed limits, pauses, gain and mastering. Retake or shorten any overlong phrase. Never change caption words through a delivery override.
 3. Open `projects/SLUG/out/voice-review.html` and listen against the approved performance. Check speech clarity, pauses and timing. After review, run `python studio.py lock-voice SLUG`, then `python studio.py proof SLUG`. Use the same Python executable as above. Review the sheet and motion proof before `python studio.py render SLUG`. Preserve the final WAV and receipt.
 4. For the original lower-memory Q5_K workflow, unset RYAN_BUNDLED and follow [the original setup](QWEN-RYAN.md). The cache records which weights produced each take. Existing locked audio stays fixed until replaced deliberately.
@@ -115,7 +117,7 @@ python qwen3-tts/ryan.py --script samples/story.json --out samples/story.wav
 | explain | Slow down for the mechanism | 150 ms |
 | payoff | Smile slightly and let the final pitch fall | 220 ms |
 
-Only text is required. **tone** defaults to story. A custom **direction** replaces the entire acting prompt and goes to the model separately. **pause_ms** adds 0–3000 ms after the passage, including the last one. Internal pauses vary. The runner trims quiet edges, adds short fades and adjusts peak level across the whole take. It doesn't force sentences into video timestamps.
+Only text is required. Omitting **tone** selects delivery from context. See the complete eleven-mode guide above. A custom **direction** replaces the entire acting prompt and goes to the model separately. **pause_ms** adds 0–3000 ms after the passage, including the last one. Internal pauses vary. The runner trims quiet edges, adds short fades and adjusts peak level across the whole take. It doesn't force sentences into video timestamps.
 
 ### Listen and refine
 

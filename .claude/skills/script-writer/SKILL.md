@@ -4,11 +4,13 @@ description: Write or revise an original timed English short for the selected Ry
 argument-hint: "[topic, duration, optional existing slug]"
 ---
 
+Read docs/RYAN-DIRECTION.md for the series style, automatic expression and complete delivery checks. Preserve the approved cast, 3D visual treatment and Ryan performance across the episode.
+
 Read CLAUDE.md, PRODUCTION.md, docs/QWEN-RYAN.md, docs/02_SCRIPT_WRITING.md and docs/03_HOOK_WRITING.md. Use docs/examples/episode.json for the structure. Apply the following brief.
 
 $ARGUMENTS
 
-Direct Ryan as one person telling a friend a surprising story. Write for speech, use contractions and let complete thoughts span cuts. Choose tone on the first shot of each spoken phrase from hook, story, test, suspense, reveal, explain and payoff. See docs/QWEN-RYAN.md. Vary emphasis only where the meaning changes. Check for rushed consonants, pitch jumps, awkward pauses and an announcer-like rhythm in the audition before locking.
+Direct Ryan as one person telling a friend a surprising story. Write for speech, use contractions and let complete thoughts span cuts. Omit tone initially. Run python tools/qwen_ryan.py SLUG --plan after compilation. Read the script in context and correct mismatched expressions on the first shot of a phrase. See docs/QWEN-RYAN.md. Vary emphasis only where the meaning changes. Check for rushed consonants, pitch jumps, awkward pauses and an announcer-like rhythm in the audition before locking.
 
 1. Identify the audience, the question the viewer should be able to answer, and the one visible event that proves the answer. Pick a new slug and run `python studio.py new SLUG` once unless the brief targets an existing episode. Work under projects/SLUG. Preserve unrelated work.
 2. Research factual claims and save claim, source URL, supporting detail and uncertainty in sources.md. Prefer primary material. Separate historical evidence from reconstruction and demonstrations. Never invent dialogue, heights, dates, danger or a character's motives for a stronger hook. If evidence is unavailable, qualify or omit the claim. Mark fiction clearly in production notes.

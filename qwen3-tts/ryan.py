@@ -4,30 +4,15 @@ import argparse
 import hashlib
 import json
 import os
+import sys
 import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 MODEL = ROOT / "customvoice-1.7b"
-TONES = {
-    "hook": ("Ask with genuine curiosity. Lift the key word gently.", 200),
-    "story": (
-        "Tell the story with easy, connected phrasing and a relaxed, lively rhythm.",
-        130,
-    ),
-    "test": ("Invite the listener to watch closely. Stress the action verb.", 210),
-    "suspense": ("Lower your voice slightly. Build quiet anticipation.", 300),
-    "reveal": (
-        "Let a small note of surprise enter your voice. Stress the discovery, then ease back.",
-        180,
-    ),
-    "explain": (
-        "Explain it patiently. Group related words and articulate the important detail clearly.",
-        150,
-    ),
-    "payoff": ("Finish with a slight smile and a gentle falling cadence.", 220),
-}
-BASE = "Warm, conversational American English. Talk to one person. "
+
+sys.path.insert(0, str(ROOT.parent / "tools"))
+from ryan_delivery import MODES, performance
 
 
 def restore():
@@ -80,16 +65,17 @@ def plan(rows, seed):
         }:
             raise ValueError(f"Check fields in passage {i + 1}")
         text = row.get("text")
-        tone = row.get("tone", "story")
+        tone = row.get("tone")
         if (
             not isinstance(text, str)
             or not text.strip()
-            or not isinstance(tone, str)
-            or tone not in TONES
+            or ("tone" in row and (not isinstance(tone, str) or tone not in MODES))
         ):
             raise ValueError(f"Check text and tone in passage {i + 1}")
-        intent, gap = TONES[tone]
-        direction = row.get("direction", BASE + intent)
+        cue = performance(text, i, len(rows), rows[i - 1]["text"] if i else "", tone)
+        tone = cue["tone"]
+        gap = round(cue["pause"] * 1000)
+        direction = row.get("direction", cue["direction"])
         gap = row.get("pause_ms", gap)
         take = row.get("seed", seed + i)
         if type(gap) is not int or not 0 <= gap <= 3000:
@@ -184,7 +170,7 @@ def main():
     source = p.add_mutually_exclusive_group()
     source.add_argument("--text")
     source.add_argument("--script", type=Path)
-    p.add_argument("--tone", choices=TONES, default="story")
+    p.add_argument("--tone", choices=MODES)
     p.add_argument("--seed", type=int, default=4711)
     p.add_argument("--out", type=Path, default=Path("samples/Ryan-expressive.wav"))
     p.add_argument("--device", choices=["auto", "cpu", "cuda:0"], default="auto")
@@ -200,7 +186,9 @@ def main():
     if args.out.suffix.lower() != ".wav":
         p.error("Use a .wav output path.")
     if args.text is not None:
-        rows = [{"text": args.text, "tone": args.tone}]
+        rows = [{"text": args.text}]
+        if args.tone:
+            rows[0]["tone"] = args.tone
     else:
         rows = json.loads(
             (args.script or ROOT / "examples/ryan.json").read_text(encoding="utf-8-sig")
