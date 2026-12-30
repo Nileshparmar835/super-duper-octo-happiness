@@ -1,5 +1,7 @@
 # Working in this repo (instructions for the agent)
 
+**[Voice and character workflow](docs/VOICE-AND-CAST.md)** takes precedence for this series. Use the selected Supertonic 3 M5 voice, audition connected phrases, then lock the reviewed take. Keep the same owner and rival designs across new worlds. Check the actual shots before release.
+
 ## Coaster series workflow
 
 For the editable coaster example and its sequels use CLAUDE.md and projects/coaster/README.md for setup, cast verification, captions, audio and delivery. Use COASTER.bat on Windows or studio.py with Python 3.12 on a compatible host. The example uses illustrated leads on 3D sets, the selected M5 narrator, a score and effects. PRODUCTION.md governs this series, including voice generation and licensed audio. Preserve each release in Git. Use fresh audio for new stories. Where earlier instructions specify RENDER.bat, local-only rendering, new characters or the legacy folder layout, follow the series workflow instead for these projects. Continue to show the requested previews and disclose any unmet checklist items.

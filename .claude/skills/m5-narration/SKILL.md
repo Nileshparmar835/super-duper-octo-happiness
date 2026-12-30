@@ -8,10 +8,12 @@ Read M5.md. Use the following project request.
 
 $ARGUMENTS
 
+Follow docs/VOICE-AND-CAST.md for the M5 audition, locked audio and recurring lead checks. Preserve the owner and rival in new settings unless the brief asks for a different cast. Use lead_roles explicitly for a two-lead or actor-free plan.
+
 When episode.json exists, edit its text, starts and new_phrase flags. Recompile with tools/plan_episode.py after review. Direct changes to generated files will fail the consistency check.
 
 1. Preserve supplied recordings when requested. Otherwise use M5 with 12 steps. Group short shots into spoken phrases in narration.json. The first item of each row is its start in seconds. The following start closes that window. Set the last end using story.json duration.
 2. Write contractions, short clauses and words instead of digits. Put a breath only at a natural break. For the same script match spoken and caption text, excluding delivery tags. Run `python studio.py doctor SLUG` to catch stale text.
-3. Run `python studio.py narrate SLUG`. Listen to out/M5.wav. Fix rushed, misread or skipped words in the script. If timing fails, shorten the phrase or change the shot plan. Never trim words. Use the accepted WAV with --voice for both proof and render to freeze a take.
+3. Run `python studio.py narrate SLUG`. Listen to out/M5.wav. Fix rushed, misread or skipped words in the script. If timing fails, shorten the phrase or change the shot plan. Never trim words. Open out/voice-review.html and compare each phrase with the reference. Run `python studio.py lock-voice SLUG` for the accepted performance, then proof and render without overrides.
 4. Mix against a clean, authorized bed. Add sound cues at real on-screen impacts, with space through dialogue. Never layer a new voice over the audio of an already voiced film. For new episodes prepare audio/bed.wav separately. With no bed the episode is voice only.
-5. Use `python studio.py voice SLUG --video PATH --voice projects/SLUG/out/M5.wav` only when the existing picture already matches the words. This keeps video packets unchanged. Otherwise use the render path after approval. Inspect the loudness report and listen on a small speaker as available.
+5. Use `python studio.py voice SLUG --video PATH` only when the existing picture already matches the words. This keeps video packets unchanged. Otherwise use the render path after approval. Inspect the loudness report and listen on a small speaker as available.

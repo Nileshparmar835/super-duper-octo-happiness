@@ -61,8 +61,18 @@ def compile_plan(plan):
         story.append(shot)
         require(type(beat.get('new_phrase', False)) is bool, label+' new_phrase must be boolean')
         if not i or beat.get('new_phrase'):
-            lines.append([start, beat['text']])
+            line=[start,beat['text']]
+            if 'rate' in beat or 'seed' in beat:
+                rate=beat.get('rate',1.)
+                require(number(rate) and .90<=rate<=1.15,label+' rate must be 0.90–1.15')
+                line.append(rate)
+                if 'seed' in beat:
+                    seed=beat['seed']
+                    require(type(seed) is int and 0<=seed<2**32,label+' needs a valid integer seed')
+                    line.append(seed)
+            lines.append(line)
         else:
+            require('seed' not in beat and 'rate' not in beat,label+' must start a new phrase to change performance')
             lines[-1][1] += ' ' + beat['text']
         cues.append({k:v for k,v in beat.items() if k not in ('captions','new_phrase')})
     for i, (shot, end) in enumerate(zip(story, [s['start'] for s in story[1:]]+[duration])):
@@ -76,6 +86,9 @@ def compile_plan(plan):
     world = {k:v for k,v in plan.items() if k != 'shots'}
     world['shots'] = cues
     timeline = dict(title=plan['title'], duration=duration, shots=story)
+    roles=plan.get('lead_roles',['owner'])
+    require(isinstance(roles,list) and all(r in ('owner','rival') for r in roles),'Check lead_roles')
+    timeline['lead_roles']=roles
     if technical:
         order=[s['beat'] for s in story]
         require(order[0]=='hook' and order[-1]=='payoff' and 'test' in order and 'reveal' in order

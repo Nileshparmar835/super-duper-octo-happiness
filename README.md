@@ -1,5 +1,7 @@
 # Ricks Clips Style Kit
 
+**[Voice and character workflow](docs/VOICE-AND-CAST.md)** takes precedence for this series. Use the selected Supertonic 3 M5 voice, audition connected phrases, then lock the reviewed take. Keep the same owner and rival designs across new worlds. Check the actual shots before release.
+
 **[Technical and educational videos](docs/TECHNICAL.md)** · [Example 3D sheet](docs/examples/perspective/sheet.jpg)
 
 Use `/topic-scout` for research and ranked ideas. Use `/technical-explainer` for a puzzle, experiment, evidence and visual payoff in a custom 3D world. For technical briefs, follow these skills through short-director before building scenes.

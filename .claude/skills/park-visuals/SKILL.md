@@ -8,6 +8,8 @@ Use PRODUCTION.md and the requested episode. Work from this brief.
 
 $ARGUMENTS
 
+Follow docs/VOICE-AND-CAST.md for the M5 audition, locked audio and recurring lead checks. Preserve the owner and rival in new settings unless the brief asks for a different cast. Use lead_roles explicitly for a two-lead or actor-free plan.
+
 Read world.json if present. Implement every location and shot with the corresponding scene ID. Document visual departures before approval.
 
 - Compare characters/park-poses.png, projects/coaster/release/characters.png and lighting-v7.jpg. Preserve the owner and rival through the shared parkLead function. Change actor placement and pose in scene.js. Avoid independent horizontal and vertical scale changes.

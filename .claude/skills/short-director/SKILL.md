@@ -8,6 +8,8 @@ Read CLAUDE.md and PRODUCTION.md. Treat the following as the creative brief.
 
 $ARGUMENTS
 
+Follow docs/VOICE-AND-CAST.md for the M5 audition, locked audio and recurring lead checks. Preserve the owner and rival in new settings unless the brief asks for a different cast. Use lead_roles explicitly for a two-lead or actor-free plan.
+
 For a broad discovery request, read .claude/skills/topic-scout/SKILL.md first. For technical, educational or explanatory videos read .claude/skills/technical-explainer/SKILL.md and follow its workflow instead of the generic steps below. Keep the selected topic and avoid calling the director again.
 
 1. Inspect the selected film, lighting sheet and storyboard. Pick a unique lowercase project slug. Run `python studio.py new SLUG` once. Work only in that episode unless a shared improvement was requested.

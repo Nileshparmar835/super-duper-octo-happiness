@@ -9,9 +9,11 @@ Use this release request and read PRODUCTION.md.
 
 $ARGUMENTS
 
+Follow docs/VOICE-AND-CAST.md for the M5 audition, locked audio and recurring lead checks. Preserve the owner and rival in new settings unless the brief asks for a different cast. Use lead_roles explicitly for a two-lead or actor-free plan.
+
 For planned episodes run python tools/plan_episode.py SLUG and include episode.json, script.txt, world.json and sources.md with the editable release.
 
 1. Check approval history, the shot sheet, proof, script and audio. If a review decision is pending, deliver the requested proof and stop before final rendering. Keep the prior release intact.
-2. Run `python studio.py render SLUG --voice projects/SLUG/out/M5.wav` with the approved stem. For a different supplied recording pass its path. Run `python tools/check_release.py SLUG FILE`. Examine the motion report, listen for pumping and clipped speech, and inspect every midpoint. Preserve actual failure reports.
+2. Run `python studio.py render SLUG` with the approved stem. For a different supplied recording pass its path. Run `python tools/check_release.py SLUG FILE`. Examine the motion report, listen for pumping and clipped speech, and inspect every midpoint. Preserve actual failure reports.
 3. Save the MP4, sheet, audio master, shot plan, cue map, changed reusable assets and exact source under the episode folder. Include the dependencies and any license notices. Never stage secrets, browser profiles, local environments or temporary scene caches.
 4. When the user has requested a push, verify the repository URL and branch first. Fetch and integrate upstream edits without force. Review the diff and named ignored release files. Commit, push normally and verify the remote SHA. If unavailable, use the offline handoff in PRODUCTION.md. Do not claim a local test updated GitHub.

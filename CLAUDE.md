@@ -1,5 +1,7 @@
 # Produce a short from this repository
 
+**[Voice and character workflow](docs/VOICE-AND-CAST.md)** takes precedence for this series. Use the selected Supertonic 3 M5 voice, audition connected phrases, then lock the reviewed take. Keep the same owner and rival designs across new worlds. Check the actual shots before release.
+
 **[Technical and educational videos](docs/TECHNICAL.md)** · [Example 3D sheet](docs/examples/perspective/sheet.jpg)
 
 Use `/topic-scout` for research and ranked ideas. Use `/technical-explainer` for a puzzle, experiment, evidence and visual payoff in a custom 3D world. For technical briefs, follow these skills through short-director before building scenes.
@@ -14,7 +16,7 @@ Read M5.md first. M5 is the selected narrator for this series. Use python studio
 Start with the version 7 lighting and weather section of projects/coaster/README.md. Check release/lighting-v7.jpg and release/lighting-reel.mp4 before the full motion preview. Keep the illustrated cast. For new scenes adapt the material rules, weather shot IDs, lamp positions, wet plane height and timing to the actual new set. Review reflections and avoid covering the cast with rain. The source runs these effects at render time.
 For the underlying 3D sets start with projects/coaster/release/coaster-3d-v6.jpg and world-preview-v6.mp4. Read the version 6 review section in projects/coaster/README.md. Preserve the opening truss, station curve, side terrain and camera-mounted car. The v5 film is historical.
 
-Read AGENTS.md, RULEBOOK.md and the relevant visual and sound guides. The owner requested the same two leads and visual style for this series. Preserve those leads in sequels whenever requested. Create new cast members for unrelated stories. Follow the user's current brief if it differs.
+Read AGENTS.md, RULEBOOK.md and the relevant visual and sound guides. The owner requested the same two leads and visual style for this series. Preserve those leads in sequels whenever requested. Keep the owner as the default presenter even when the world changes. Follow the user's current brief if it differs.
 
 ## First look
 

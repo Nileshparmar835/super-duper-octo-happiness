@@ -6,11 +6,13 @@ import tempfile
 import numpy as np
 import soundfile as sf
 from m5_models import prepare
+from series_style import signature, stamp
 
 def process(args, **kwargs):
     return sp.run(['ffmpeg','-hide_banner','-nostats','-y',*map(str,args)],check=True,**kwargs)
 
 def narrate(project):
+    signature(project)
     model=prepare()
     import onnxruntime as ort
     ort.disable_telemetry_events()
@@ -25,6 +27,7 @@ def narrate(project):
     starts=[round(row[0]*sr) for row in lines]+[len(track)]
     if not lines or min(starts)<0 or min(np.diff(starts))<=0:
         raise ValueError('Invalid narration timeline')
+    report_rows=[]
     for i,row in enumerate(lines):
         start,end=starts[i:i+2]
         rate=row[2] if len(row)>2 else 1.
@@ -32,6 +35,7 @@ def narrate(project):
             raise ValueError('Voice speed outside bounds')
         np.random.seed(row[3] if len(row)>3 else 312+11*i)
         y=engine.synthesize(row[1],style,total_steps=12,speed=rate,lang='en')[0].ravel()
+        natural=len(y)/sr
         n=sr//200
         h=np.max(abs(y[:len(y)//n*n].reshape(-1,n)),1)
         active=np.flatnonzero(h>max(.0015,h.max()*.008))
@@ -44,6 +48,10 @@ def narrate(project):
             y=np.frombuffer(raw.stdout,'<f4').copy()
         if len(y)>end-start:
             raise ValueError(f'Shorten the line at {row[0]}s or give it a wider window.')
+        actual=rate*(float(k) if abs(k-1)>.032 else 1)
+        report_rows.append(dict(start=row[0],text=row[1],seed=row[3] if len(row)>3 else 312+11*i,
+                                raw_seconds=round(natural,3),rate=round(actual,4),
+                                gap_seconds=round((end-start-len(y))/sr,3)))
         fade=np.linspace(0,1,min(len(y)//2,int(.04*sr)))
         y[:len(fade)]*=fade
         y[-len(fade):]*=fade[::-1]
@@ -60,6 +68,7 @@ def narrate(project):
         master=Path(folder)/'master.wav'
         process(['-v','error','-i',pcm,'-af',fx,'-ar',48000,'-c:a','pcm_f32le',master])
         master.replace(dest)
+    stamp(project,dest,passages=report_rows)
     return dest
 
 if __name__=='__main__':

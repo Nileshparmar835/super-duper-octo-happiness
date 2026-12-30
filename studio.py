@@ -1,5 +1,6 @@
 """Build, preview and render a project with the coaster pipeline."""
 import argparse
+from tools import series_style
 import json
 import os
 from pathlib import Path
@@ -11,7 +12,7 @@ from datetime import datetime
 
 root = Path(__file__).resolve().parent
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument('action', choices=['new','cast','preview','render','check','verify','narrate','voice','sheet','proof','doctor'])
+parser.add_argument('action', choices=['new','audition','lock-voice','cast','preview','render','check','verify','narrate','voice','sheet','proof','doctor'])
 parser.add_argument('name', nargs='?', default='coaster')
 audio=parser.add_mutually_exclusive_group()
 audio.add_argument('--voice',type=Path,help='Use supplied timed narration instead of M5')
@@ -42,8 +43,17 @@ def duration(path):
     return float(run('ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',path,capture=True))
 
 def build():
+    if args.action=='audition':
+        print(series_style.audition(project))
+        return
+    if args.action=='lock-voice':
+        print('Locked', series_style.lock(project))
+        return
+    if args.action=='render' and not (args.voice or args.no_voice):
+        series_style.choose(project,final=True)
     if args.action=='narrate':
         run(py,tools/'m5.py')
+        print(series_style.audition(project))
         return
     if args.action=='voice':
         source=args.video.resolve() if args.video else project/'release'/'coaster-M5-720p.mp4'
@@ -53,13 +63,14 @@ def build():
         return
     run(py,tools/'build_toon.py',project)
     run(py,tools/'preview_sheet.py',args.name,out/'poses.png','--poses')
+    run(py,tools/'check_poses.py',out/'poses.png')
     if args.action=='verify':
-        run(py,tools/'check_poses.py',out/'poses.png')
         return
     run(py,tools/'preview_sheet.py',args.name,out/'characters.png','--cast')
     if args.action=='cast':
         return
     run(py,'export.py')
+    series_style.check_cast(project)
     if args.action=='sheet':
         run(py,'preview_world.py',width=540)
         print(out/'world.jpg')
@@ -90,9 +101,16 @@ def master(video):
     if not args.no_voice:
         if args.voice:
             voice=args.voice.resolve()
+            if voice in ((out/'M5.wav').resolve(),(project/'audio'/'M5-master.wav').resolve()):
+                series_style.validate(project,voice)
+                if args.action=='render' and voice==(out/'M5.wav').resolve():
+                    raise SystemExit('Lock the reviewed M5 take with lock-voice, then render without --voice.')
         else:
-            run(py,tools/'m5.py')
-            voice=out/'M5.wav'
+            voice=series_style.choose(project,final=args.action=='render')
+            if voice is None:
+                run(py,tools/'m5.py')
+                voice=series_style.choose(project)
+        print('Using voice',voice,series_style.digest(voice),flush=True)
         if abs(duration(voice)-length)>.04:
             raise SystemExit('Narration and video must match within 40 milliseconds.')
     target=out/(args.name+datetime.now().strftime('-%Y%m%d-%H%M%S-%f')+'.mp4')
@@ -120,7 +138,7 @@ if args.action=='new':
     project.mkdir(exist_ok=False)
     (project/'audio').mkdir()
     for src in sample.iterdir():
-        if src.name!="narration.json" and src.is_file() and (src.suffix in [".py",".html",".js",".json",".md"] or src.name==".gitignore"):
+        if src.name not in ('narration.json','episode.json','world.json') and src.is_file() and (src.suffix in [".py",".html",".js",".json",".md"] or src.name==".gitignore"):
             shutil.copy2(src,project/src.name.replace('coaster_cast',args.name+'_cast'))
     story = json.loads((project/'story.json').read_text(encoding='utf-8'))
     story['title']=args.name

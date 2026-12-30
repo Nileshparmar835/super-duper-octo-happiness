@@ -1,5 +1,7 @@
 # Rebuild the M5 short or make a new episode
 
+**[Voice and character workflow](docs/VOICE-AND-CAST.md)** takes precedence for this series. Use the selected Supertonic 3 M5 voice, audition connected phrases, then lock the reviewed take. Keep the same owner and rival designs across new worlds. Check the actual shots before release.
+
 **[Technical and educational videos](docs/TECHNICAL.md)** · [Example 3D sheet](docs/examples/perspective/sheet.jpg)
 
 Use `/topic-scout` for research and ranked ideas. Use `/technical-explainer` for a puzzle, experiment, evidence and visual payoff in a custom 3D world. For technical briefs, follow these skills through short-director before building scenes.
@@ -58,7 +60,7 @@ This creates script.txt, story.json, narration.json and world.json. Doctor check
 1. Create the folder once with `.\COASTER.bat new next-ride`. Replace the sample text, scenery, camera paths and props. The command copies a starting template. Claude or the artist must author the new episode. Preserve projects/coaster.
 2. Save a shot plan with columns for start, spoken words, subject, action, camera, lighting, caption, sound cue and exit. Aim for one clear action per shot. See [the visual guide](docs/SERIES-LOOK.md).
 3. Edit story.json. Each shot starts in seconds, beginning at zero. The next start or total duration ends it. Use at least ten frames per shot. Use distinct implemented scene IDs 0–31. For more, extend the validator, export list, camera table and scene logic together. Optional captions must join with spaces to exactly match text. caption_seconds controls how quickly the groups advance. The last group holds to the cut.
-4. Write narration.json as rows like `[[0,"Why did he bend the loop?"],[2.6,"Look at the bottom."]]`. Combine neighboring shots into complete thoughts. Match all spoken words to the storyboard. Use [M5.md](M5.md) for retakes. The command narrate writes out/M5.wav. Save the accepted take to audio/M5-master.wav before further edits.
+4. Write narration.json as rows like `[[0,"Why did he bend the loop?"],[2.6,"Look at the bottom."]]`. Combine neighboring shots into complete thoughts. Match all spoken words to the storyboard. Use [M5.md](M5.md) for retakes. The command narrate writes out/M5.wav. Review out/voice-review.html and use lock-voice to save both the accepted take and its receipt.
 5. Add a new original or licensed stereo audio/bed.wav timed to the full episode. Keep separate stems and source credits. Mark cues at lift, impact, reveal and resolution. Leave space before the reveal. Listen for speech over the loudest hit. With no bed a new episode is voice only. The coaster example uses its own FLAC stems and mix.py.
 6. Run the following in order, pausing at each review. Re-run narration and copy the new take if the words or timing change.
 
@@ -66,10 +68,10 @@ This creates script.txt, story.json, narration.json and world.json. Doctor check
 .\COASTER.bat doctor next-ride
 .\COASTER.bat verify next-ride
 .\COASTER.bat narrate next-ride
-Copy-Item projects/next-ride/out/M5.wav projects/next-ride/audio/M5-master.wav
+.\COASTER.bat lock-voice next-ride
 .\COASTER.bat sheet next-ride
-.\COASTER.bat proof next-ride --voice projects/next-ride/audio/M5-master.wav
-.\COASTER.bat render next-ride --voice projects/next-ride/audio/M5-master.wav
+.\COASTER.bat proof next-ride
+.\COASTER.bat render next-ride
 $film = Get-ChildItem projects/next-ride/out/next-ride-*.mp4 | Sort-Object LastWriteTime -Descending | Select-Object -First 1
 .\.venv-coaster\Scripts\python.exe tools/check_release.py next-ride $film.FullName
 ```
