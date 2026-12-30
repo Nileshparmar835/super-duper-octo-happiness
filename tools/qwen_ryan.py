@@ -8,6 +8,10 @@ import time
 from pathlib import Path
 
 import numpy as np
+if __package__:
+    from .ryan_delivery import delivery
+else:
+    from ryan_delivery import delivery
 
 ROOT=Path(__file__).resolve().parents[1]
 MODEL_SHA='c75ace85fa79a897d2b0f6fa05aa9e5ffd6abb869e556f7cf66b35cf87ad12f1'
@@ -50,6 +54,7 @@ def synth(args,project,work,lines,duration):
     spec=json.loads((project/'ryan.json').read_text()) if (project/'ryan.json').exists() else {}
     if hashlib.file_digest(args.model.open('rb'),'sha256').hexdigest()!=MODEL_SHA:
         raise ValueError('Expected the speech.cpp Q5_K 1.7B CustomVoice model')
+    story=json.loads((project/'story.json').read_text(encoding='utf8'))
     for i,row in enumerate(lines):
         j=i+1
         if args.only and j not in args.only:continue
@@ -60,7 +65,8 @@ def synth(args,project,work,lines,duration):
         if re.findall(r"[a-z0-9]+",text.lower())!=re.findall(r"[a-z0-9]+",alt.lower()):
             raise ValueError(f'Delivery may only change punctuation for passage {j}')
         text=alt
-        direction=cfg.get('direction','Speak in natural American English like an energetic science storyteller. Warm resonant male voice, brisk fluid delivery, crisp consonants and minimal pauses.')
+        performance=delivery(story,lines,i,cfg)
+        direction=performance['direction']
         seed=cfg.get('seed',row[3] if len(row)>3 else 4710+j)
         dest=work/f'{j:02}.wav'
         config=dict(text=text,seed=seed,direction=direction,model=MODEL_SHA)
@@ -83,19 +89,23 @@ def master(project,work,lines,duration):
     track=np.zeros(total,'f')
     starts=[round(row[0]*SR) for row in lines]+[total]
     stats=[]
+    story=json.loads((project/'story.json').read_text(encoding='utf8'))
+    spec=json.loads((project/'ryan.json').read_text()) if (project/'ryan.json').exists() else {}
     for i,(a,b) in enumerate(zip(starts,starts[1:])):
         y=clean(read(work/f'{i+1:02}.wav'))
         y=tighten(y,(b-a)/SR)
-        k=float(np.clip(len(y)/(b-a-SR*.105),.90,1.15))
+        perf=delivery(story,lines,i,spec.get(str(i+1),{}))
+        pause=min(perf['pause'],(b-a)/SR*.2)
+        k=float(np.clip(len(y)/(b-a-SR*pause),.90,1.15))
         if .98<=k<=1 and len(y)<b-a:k=1.
         if k!=1:y=tempo(y,k)
         if len(y)>b-a:raise ValueError(f'Retake passage {i+1}, exceeds window by {(len(y)-b+a)/SR:.3f}s')
         fade=np.linspace(0,1,int(SR*.04))
         y[:len(fade)]*=fade
         y[-len(fade):]*=fade[::-1]
-        y*=min(.115/np.sqrt(np.mean(y**2)),.91/max(abs(y)))
+        y*=min(.115*10**(perf['gain_db']/20)/np.sqrt(np.mean(y**2)),.91/max(abs(y)))
         track[a:a+len(y)]=y
-        stats.append(dict(line=i+1,start=a/SR,speed=k,gap=(b-a-len(y))/SR))
+        stats.append(dict(line=i+1,tone=perf["tone"],start=a/SR,speed=k,gap=(b-a-len(y))/SR))
     flags=['-f','f32le','-ar',str(SR),'-ac','1','-i','-']
     fx='highpass=f=80,acompressor=threshold=0.14:ratio=2:attack=15:release=110:makeup=1.2,loudnorm=I=-19:LRA=7:TP=-3'
     stderr=sp.run(['ffmpeg','-nostdin','-hide_banner','-nostats',*flags,'-af',fx+':print_format=json','-f','null','-'],input=track.tobytes(),stderr=sp.PIPE,check=True).stderr.decode()
@@ -107,7 +117,7 @@ def master(project,work,lines,duration):
     passages=[]
     for entry,row in zip(stats,lines):
         cfg=json.loads((work/f"{entry['line']:02}.json").read_text())
-        passages.append(dict(start=row[0],text=row[1],rate=entry['speed'],gap_seconds=entry['gap'],seed=cfg['seed']))
+        passages.append(dict(tone=entry['tone'],start=row[0],text=row[1],rate=entry['speed'],gap_seconds=entry['gap'],seed=cfg['seed']))
     stamp(project,dest,passages=passages)
     print(dest)
 

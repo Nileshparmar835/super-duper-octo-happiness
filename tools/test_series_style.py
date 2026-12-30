@@ -7,6 +7,8 @@ from series_style import stamp, choose, lock, check_cast, signature
 from plan_episode import compile_plan, ROOT
 
 
+from ryan_delivery import delivery
+
 class SeriesTests(unittest.TestCase):
     def setUp(self):
         tmp=TemporaryDirectory()
@@ -56,6 +58,31 @@ class SeriesTests(unittest.TestCase):
         self.assertEqual(data['story.json']['lead_roles'],['owner'])
         src['shots'][0]['rate']=1.3
         with self.assertRaises(ValueError):compile_plan(src)
+
+    def test_phrase_direction(self):
+        lines=[[0,'Guess what happens.'],[3,'Wait a second.'],[5,'But look here.'],[7,'Now you know.']]
+        story={'duration':10,'shots':[{'start':t} for t,_ in lines]}
+        cues=[delivery(story,lines,i,{}) for i in range(4)]
+        self.assertEqual([c['tone'] for c in cues],['hook','suspense','reveal','payoff'])
+        self.assertGreater(cues[1]['pause'],cues[2]['pause'])
+        self.assertLess(cues[1]['gain_db'],cues[2]['gain_db'])
+        story['shots'][1]['beat']='evidence'
+        self.assertEqual(delivery(story,lines,1,{})['tone'],'explain')
+        self.assertEqual(delivery(story,lines,1,{'tone':'test'})['tone'],'test')
+        self.assertEqual(delivery(story,lines,0,{'direction':'Custom'})['direction'],'Custom')
+
+    def test_expression_lock(self):
+        lock(self.p)
+        self.story['shots'][0]['tone']='suspense'
+        (self.p/'story.json').write_text(json.dumps(self.story))
+        with self.assertRaises(ValueError):choose(self.p)
+
+    def test_planned_tone(self):
+        plan=json.loads((ROOT/'docs/examples/episode.json').read_text())
+        plan['shots'][0]['tone']='hook'
+        self.assertEqual(compile_plan(plan)['story.json']['shots'][0]['tone'],'hook')
+        plan['shots'][1].update(tone='reveal',new_phrase=False)
+        with self.assertRaises(ValueError):compile_plan(plan)
 
     def test_reference(self):
         project=ROOT/'projects/coaster'

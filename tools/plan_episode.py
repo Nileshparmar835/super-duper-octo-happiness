@@ -4,6 +4,10 @@ import json
 import math
 from pathlib import Path
 import re
+if __package__:
+    from .ryan_delivery import MODES
+else:
+    from ryan_delivery import MODES
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -61,6 +65,9 @@ def compile_plan(plan):
         story.append(shot)
         require(type(beat.get('new_phrase', False)) is bool, label+' new_phrase must be boolean')
         if not i or beat.get('new_phrase'):
+            if 'tone' in beat:
+                require(isinstance(beat['tone'],str) and beat['tone'] in MODES,label+' has an unknown narration tone')
+                shot['tone']=beat['tone']
             line=[start,beat['text']]
             if 'rate' in beat or 'seed' in beat:
                 rate=beat.get('rate',1.)
@@ -72,7 +79,7 @@ def compile_plan(plan):
                     line.append(seed)
             lines.append(line)
         else:
-            require('seed' not in beat and 'rate' not in beat,label+' must start a new phrase to change performance')
+            require('seed' not in beat and 'rate' not in beat and 'tone' not in beat,label+' must start a new phrase to change performance')
             lines[-1][1] += ' ' + beat['text']
         cues.append({k:v for k,v in beat.items() if k not in ('captions','new_phrase')})
     for i, (shot, end) in enumerate(zip(story, [s['start'] for s in story[1:]]+[duration])):

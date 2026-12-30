@@ -38,6 +38,8 @@ def signature(project, narrator=RYAN):
         payload[0]='Qwen3-TTS-1.7B-Q5_K/ryan/en'
         spec=project/'ryan.json'
         payload.append(read(spec) if spec.exists() else {})
+        cues=[[s['start'],s.get('tone'),s.get('beat')] for s in story['shots'] if 'tone' in s or 'beat' in s]
+        if cues:payload.append(cues)
     return hashlib.sha256(json.dumps(payload,ensure_ascii=False).encode()).hexdigest()
 
 
@@ -145,7 +147,7 @@ def audition(project, narrator=RYAN):
     for row in report['passages']:
         rate,gap=row['rate'],row['gap_seconds']
         cue='Listen for a rushed ending' if rate>=1.12 else 'Check this pause' if gap>.45 else ''
-        sections.append(f"""<button data-time="{row['start']}"><small>{row['start']:.2f}s · {rate:.2f}× · {gap:.2f}s gap <b>{cue}</b></small>{html.escape(row['text'])}</button>""")
+        sections.append(f"""<button data-time="{row['start']}"><small>{row['start']:.2f}s · {html.escape(row.get('tone','directed'))} · {rate:.2f}× · {gap:.2f}s gap <b>{cue}</b></small>{html.escape(row['text'])}</button>""")
     template="""<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Voice review</title>

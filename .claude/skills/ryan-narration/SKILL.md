@@ -8,6 +8,8 @@ Read docs/QWEN-RYAN.md. Use the following project request.
 
 $ARGUMENTS
 
+Direct Ryan as one person telling a friend a surprising story. Write for speech, use contractions and let complete thoughts span cuts. Choose tone on the first shot of each spoken phrase from hook, story, test, suspense, reveal, explain and payoff. See docs/QWEN-RYAN.md. Vary emphasis only where the meaning changes. Check for rushed consonants, pitch jumps, awkward pauses and an announcer-like rhythm in the audition before locking.
+
 Follow docs/VOICE-AND-CAST.md for the Ryan audition, locked audio and recurring lead checks. Preserve the owner and rival in new settings unless the brief asks for a different cast. Use lead_roles explicitly for a two-lead or actor-free plan.
 
 When episode.json exists, edit its text, starts and new_phrase flags. Recompile with tools/plan_episode.py after review. Direct changes to generated files will fail the consistency check.

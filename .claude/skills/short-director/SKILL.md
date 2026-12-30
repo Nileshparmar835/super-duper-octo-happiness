@@ -8,6 +8,8 @@ Read CLAUDE.md and PRODUCTION.md. Treat the following as the creative brief.
 
 $ARGUMENTS
 
+Direct Ryan as one person telling a friend a surprising story. Write for speech, use contractions and let complete thoughts span cuts. Choose tone on the first shot of each spoken phrase from hook, story, test, suspense, reveal, explain and payoff. See docs/QWEN-RYAN.md. Vary emphasis only where the meaning changes. Check for rushed consonants, pitch jumps, awkward pauses and an announcer-like rhythm in the audition before locking.
+
 Follow docs/VOICE-AND-CAST.md for the Ryan audition, locked audio and recurring lead checks. Preserve the owner and rival in new settings unless the brief asks for a different cast. Use lead_roles explicitly for a two-lead or actor-free plan.
 
 For a broad discovery request, read .claude/skills/topic-scout/SKILL.md first. For technical, educational or explanatory videos read .claude/skills/technical-explainer/SKILL.md and follow its workflow instead of the generic steps below. Keep the selected topic and avoid calling the director again.

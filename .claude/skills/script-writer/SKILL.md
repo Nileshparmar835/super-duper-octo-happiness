@@ -8,6 +8,8 @@ Read CLAUDE.md, PRODUCTION.md, docs/QWEN-RYAN.md, docs/02_SCRIPT_WRITING.md and 
 
 $ARGUMENTS
 
+Direct Ryan as one person telling a friend a surprising story. Write for speech, use contractions and let complete thoughts span cuts. Choose tone on the first shot of each spoken phrase from hook, story, test, suspense, reveal, explain and payoff. See docs/QWEN-RYAN.md. Vary emphasis only where the meaning changes. Check for rushed consonants, pitch jumps, awkward pauses and an announcer-like rhythm in the audition before locking.
+
 1. Identify the audience, the question the viewer should be able to answer, and the one visible event that proves the answer. Pick a new slug and run `python studio.py new SLUG` once unless the brief targets an existing episode. Work under projects/SLUG. Preserve unrelated work.
 2. Research factual claims and save claim, source URL, supporting detail and uncertainty in sources.md. Prefer primary material. Separate historical evidence from reconstruction and demonstrations. Never invent dialogue, heights, dates, danger or a character's motives for a stronger hook. If evidence is unavailable, qualify or omit the claim. Mark fiction clearly in production notes.
 3. Write three short opening options in notes.md. Choose the one that makes sense with the first image muted. Write the last image next. Use the middle to show a goal, obstacle, physical cause, revealing detail and consequence. For a mechanism, show the moving parts before naming them. Remove greetings, redundant context and generic calls to action.

@@ -19,6 +19,24 @@ Before locking, open out/voice-review.html to compare the new take with the appr
 
 Use natural American English with a warm, confident, energetic science-storytelling delivery. Open with curiosity, build suspense, slow slightly for the explanation and land the twist with a smile. Keep the speaker fixed. Refer to projects/coaster/ryan.json for phrasing examples. Write new directions for new passages. Rate in narration.json is a legacy M5 control. For Ryan use the direction field for pacing and a new seed for a different take.
 
+## Expressive delivery
+
+Listen to the [15-second Ryan sample](examples/ryan/Ryan-Expressive.mp3). Keep one recognizable speaker. Use contractions and spoken phrasing. Give a key word room to land. Avoid exaggerated changes between adjacent passages, artificial laughter, forced breaths and a constant trailer voice.
+
+At the start of a phrase in episode.json, set `"tone": "suspense"` or one of the other values below. Use `"new_phrase": true` when starting a new thought after the first shot. Keep one thought across visual cuts. For example, a quiet question can span two camera moves before a separate reveal.
+
+| Tone | Intended delivery |
+|---|---|
+| hook | Genuine curiosity and a gentle lift on the key word |
+| story | Warm, connected conversation |
+| test | A direct invitation to watch what changes |
+| suspense | Quieter anticipation with room for a reaction |
+| reveal | A small burst of surprise, then relax |
+| explain | Clear groups of words with focus on the mechanism |
+| payoff | A slight smile and a settled ending |
+
+Without a tone, the generator uses the beat at the start of the passage, then falls back to sentence order and wording. A numbered ryan.json entry can override tone and direction. The direction field goes only to the model. An existing custom direction without a tone keeps its original mix settings. Use the audition page to check the result. Timing and gain cues are subtle and the recorded performance varies by take. If the voice sounds rushed, rewrite the line or change its window. Lock only the take you want to reuse.
+
 ## Reuse the mastered performance
 
 With the normal studio setup, run the following from the repository root.
