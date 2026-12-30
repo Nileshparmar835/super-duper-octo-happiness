@@ -14,11 +14,13 @@ root = Path(__file__).resolve().parent
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('action', choices=['new','audition','lock-voice','cast','preview','render','check','verify','narrate','voice','sheet','proof','doctor'])
 parser.add_argument('name', nargs='?', default='coaster')
+parser.add_argument('--narrator',choices=['ryan','m5'],default='ryan')
 audio=parser.add_mutually_exclusive_group()
-audio.add_argument('--voice',type=Path,help='Use supplied timed narration instead of M5')
+audio.add_argument('--voice',type=Path,help='Use supplied timed narration instead of Ryan')
 audio.add_argument('--no-voice',action='store_true',help='Export without narration')
 parser.add_argument('--video',type=Path,help='Existing picture for the voice command')
 args = parser.parse_args()
+narrator=series_style.RYAN if args.narrator=='ryan' else 'M5'
 if not re.fullmatch('[a-z0-9][a-z0-9_-]*',args.name):
     parser.error('Use a short project name with letters, digits, hyphens or underscores.')
 project = root / 'projects' / args.name
@@ -42,18 +44,24 @@ def qa(video):
 def duration(path):
     return float(run('ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',path,capture=True))
 
+def synthesize():
+    if narrator=='M5':
+        run(py,tools/'m5.py')
+    else:
+        run(py,tools/'qwen_ryan.py',args.name)
+
 def build():
     if args.action=='audition':
-        print(series_style.audition(project))
+        print(series_style.audition(project,narrator))
         return
     if args.action=='lock-voice':
-        print('Locked', series_style.lock(project))
+        print('Locked', series_style.lock(project,narrator))
         return
     if args.action=='render' and not (args.voice or args.no_voice):
-        series_style.choose(project,final=True)
+        series_style.choose(project,narrator=narrator,final=True)
     if args.action=='narrate':
-        run(py,tools/'m5.py')
-        print(series_style.audition(project))
+        synthesize()
+        print(series_style.audition(project,narrator))
         return
     if args.action=='voice':
         source=args.video.resolve() if args.video else project/'release'/'coaster-M5-720p.mp4'
@@ -101,15 +109,15 @@ def master(video):
     if not args.no_voice:
         if args.voice:
             voice=args.voice.resolve()
-            if voice in ((out/'M5.wav').resolve(),(project/'audio'/'M5-master.wav').resolve()):
+            if voice in [f.resolve() for n in ('M5',series_style.RYAN) for f in series_style.paths(project,n)]:
                 series_style.validate(project,voice)
-                if args.action=='render' and voice==(out/'M5.wav').resolve():
-                    raise SystemExit('Lock the reviewed M5 take with lock-voice, then render without --voice.')
+                if args.action=='render' and voice.parent==out.resolve():
+                    raise SystemExit('Lock the reviewed voice take with lock-voice, then render without --voice.')
         else:
-            voice=series_style.choose(project,final=args.action=='render')
+            voice=series_style.choose(project,narrator=narrator,final=args.action=='render')
             if voice is None:
-                run(py,tools/'m5.py')
-                voice=series_style.choose(project)
+                synthesize()
+                voice=series_style.choose(project,narrator=narrator)
         print('Using voice',voice,series_style.digest(voice),flush=True)
         if abs(duration(voice)-length)>.04:
             raise SystemExit('Narration and video must match within 40 milliseconds.')
@@ -155,7 +163,7 @@ for tool in ['ffmpeg','ffprobe']:
     if not shutil.which(tool):parser.error('Install '+tool+' on PATH')
 out.mkdir(exist_ok=True)
 if args.action=='doctor':
-    run(py,tools/'m5_models.py')
+    run(py,tools/('ryan_setup.py' if narrator==series_style.RYAN else 'm5_models.py'))
     run(py,tools/'doctor.py')
 elif args.action=='check':
     run(py,'-c','import timeline,render,playwright.sync_api,PIL;print(render.ctx.info["GL_RENDERER"],len(timeline.shots),"shots")')

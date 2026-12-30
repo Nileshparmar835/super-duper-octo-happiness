@@ -4,7 +4,7 @@ Use Claude Code from the repository root with the studio environment active. See
 
 - `/topic-scout Find three counterintuitive everyday engineering questions for beginners. Avoid mechanisms from earlier episodes. Give me the opening shot, the reveal, evidence and a different setting for each.`
 - `/technical-explainer Show why two different signs look equally wide. Let viewers guess, change viewpoint and measure both. Keep the reveal visible with audio off. Show the sheet and voiced proof before a final render.`
-- `/short-director Pick an unexpected software topic. Make a 50-second English explainer for beginners. Build a new world for the algorithm, trace one input and include a counterexample. Keep the M5 voice. Show the preview first.`
+- `/short-director Pick an unexpected software topic. Make a 50-second English explainer for beginners. Build a new world for the algorithm, trace one input and include a counterexample. Keep the Ryan voice. Show the preview first.`
 
 ## Plan a fair surprise
 
@@ -41,7 +41,7 @@ Spin rate is radians per second from the specified origin in episode seconds. Ax
 
 ## Reproduce the optical demonstration
 
-[View the shot sheet](examples/perspective/sheet.jpg) or [download the silent motion test](examples/perspective/proof.mp4). This example is a short camera and geometry test. For a narrated episode measure the M5 take and adapt sentence timing before approval.
+[View the shot sheet](examples/perspective/sheet.jpg) or [download the silent motion test](examples/perspective/proof.mp4). This example is a short camera and geometry test. For a narrated episode measure the Ryan take and adapt sentence timing before approval.
 
 In PowerShell from the repository root after setup, use a fresh slug.
 

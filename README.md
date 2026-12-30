@@ -2,21 +2,21 @@
 
 **[Qwen3-TTS Ryan film](projects/coaster/release/Coaster-Qwen3-Ryan.mp4)** · [Clean Ryan narration](projects/coaster/audio/Qwen3-Ryan.wav) · [Rebuild instructions](docs/QWEN-RYAN.md)
 
-When asked for Qwen3-TTS use the Ryan workflow above and its own reviewed WAV. Keep M5 available as the default for other requests.
+Use Qwen3-TTS Ryan for every new episode, including technical explainers. Keep the same warm, energetic English delivery as the approved coaster film. Only switch narrators on explicit request.
 
-**[Voice and character workflow](docs/VOICE-AND-CAST.md)** takes precedence for this series. Use the selected Supertonic 3 M5 voice, audition connected phrases, then lock the reviewed take. Keep the same owner and rival designs across new worlds. Check the actual shots before release.
+**[Voice and character workflow](docs/VOICE-AND-CAST.md)** takes precedence for this series. Use the selected Qwen3-TTS Ryan voice, audition connected phrases, then lock the reviewed take. Keep the same owner and rival designs across new worlds. Check the actual shots before release.
 
 **[Technical and educational videos](docs/TECHNICAL.md)** · [Example 3D sheet](docs/examples/perspective/sheet.jpg)
 
 Use `/topic-scout` for research and ranked ideas. Use `/technical-explainer` for a puzzle, experiment, evidence and visual payoff in a custom 3D world. For technical briefs, follow these skills through short-director before building scenes.
 
-**[Start with the production guide](PRODUCTION.md)** · [Visual recipe](docs/SERIES-LOOK.md) · [32-shot M5 sheet](projects/coaster/release/world-M5.jpg)
+**[Start with the production guide](PRODUCTION.md)** · [Visual recipe](docs/SERIES-LOOK.md) · [32-shot Ryan sheet](projects/coaster/release/world-M5.jpg)
 
-For this series use PRODUCTION.md and M5.md wherever legacy examples differ. The current baseline is projects/coaster/release/coaster-M5-720p.mp4. Use its saved M5-master.wav for exact narration. Keep earlier releases for comparison.
+For this series use PRODUCTION.md and docs/QWEN-RYAN.md wherever legacy examples differ. The current baseline is projects/coaster/release/Coaster-Qwen3-Ryan.mp4. Use its saved Qwen3-Ryan.wav for exact narration. Keep earlier releases for comparison.
 
-Project workflows live under .claude/skills. Read short-director/SKILL.md for a new brief, script-writer/SKILL.md for dialogue and timing, world-builder/SKILL.md for the setting and each shot, park-visuals/SKILL.md for staging, m5-narration/SKILL.md for sound and short-release/SKILL.md for delivery. Run the project virtual environment from the repo root. Show the sheet and narrated proof before final rendering when review is requested.
+Project workflows live under .claude/skills. Read short-director/SKILL.md for a new brief, script-writer/SKILL.md for dialogue and timing, world-builder/SKILL.md for the setting and each shot, park-visuals/SKILL.md for staging, ryan-narration/SKILL.md for sound and short-release/SKILL.md for delivery. Run the project virtual environment from the repo root. Show the sheet and narrated proof before final rendering when review is requested.
 
-**Selected narrator** · [Final M5 film](projects/coaster/release/coaster-M5-720p.mp4) · [M5 setup and voice commands](M5.md)
+**Optional legacy voice** · [Supertonic instructions](M5.md)
 
 
 **Version 7 lighting study** · [Six cameras](projects/coaster/release/lighting-v7.jpg) · [Detail reel](projects/coaster/release/lighting-reel.mp4) · [Full motion preview](projects/coaster/release/wet-park-v7.mp4) · [Material maps](projects/coaster/maps)

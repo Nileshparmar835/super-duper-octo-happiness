@@ -1,10 +1,10 @@
 # Keep the selected voice and cast
 
-Start with the [clean M5 performance](../projects/coaster/audio/M5-master.wav), [finished mix](../projects/coaster/release/coaster-M5-720p.mp4) and [twelve approved poses](../characters/park-poses.png). Use the clean voice file to judge delivery. The music, sound effects and compression in the finished video change how it sounds.
+Start with the [clean Ryan performance](../projects/coaster/audio/Qwen3-Ryan.wav), [finished mix](../projects/coaster/release/Coaster-Qwen3-Ryan.mp4) and [twelve approved poses](../characters/park-poses.png). Use the clean voice file to judge delivery. The music, sound effects and compression in the finished video change how it sounds.
 
 ## Direct the performance
 
-Use English Supertonic 3 M5, 12 synthesis steps. If the model, FFmpeg or graphics stack is missing, report that and preserve the work. Never silently switch to a browser voice or another actor.
+Use English Qwen3-TTS 1.7B Ryan. If the model, FFmpeg or graphics stack is missing, report that and preserve the work. Never silently switch to a browser voice or another actor.
 
 | Moment | How to write and direct it | Check |
 |---|---|---|
@@ -14,7 +14,7 @@ Use English Supertonic 3 M5, 12 synthesis steps. If the model, FFmpeg or graphic
 | Reveal | Give the answer a short clause of its own. Avoid repeated exclamation marks. | Does the pause sound intentional? |
 | Ending | Return to the opening question and finish on a concrete word. | Preserve the last syllable before the cut. |
 
-Use narration.json with one row per spoken thought. Keep short visual cuts within a phrase. Mark new_phrase only where the voice should reset. Start at normal speed. If delivery is flat, revise punctuation or try a different seed for just that phrase. For example, add `"new_phrase": true, "rate": 1.0, "seed": 535` on the first shot of the phrase in episode.json. Seed selects a variation, not an emotion. Change one thing per audition. If a passage feels rushed, remove words or give it more time. Keep the combined speed inside 0.90–1.15. Write spoken and caption words together. Use an occasional breath only when you can hear a benefit.
+Use narration.json with one row per spoken thought. Keep short visual cuts within a phrase. Mark new_phrase only where the voice should reset. Start at normal speed. If delivery is flat, revise punctuation or try a different seed for just that phrase. For example, add `"new_phrase": true, "rate": 1.0, "seed": 535` on the first shot of the phrase in episode.json. Seed selects a variation, not an emotion. Use ryan.json directions to change pace. The numeric rate field controls only the optional legacy narrator. Change one thing per audition. If a passage feels rushed, remove words or give it more time. Keep the combined speed inside 0.90–1.15. Write spoken and caption words together. Use punctuation and ryan.json directions for phrasing. Avoid spoken markup.
 
 ## Audition, lock and reuse
 
@@ -29,9 +29,9 @@ python studio.py proof SLUG
 python studio.py render SLUG
 ```
 
-Narrate builds out/M5.wav, the timing report out/M5.json and portable out/voice-review.html. Audition reopens the workflow by rebuilding the review page without synthesis. Open the HTML file and compare the reference and candidate at the same volume. Tap a line to start there. The page uses compressed listening copies. The film uses the WAV. Check rushed endings and long pauses. If listening isn't available, send the page for review and state what you checked.
+Narrate builds out/Qwen3-Ryan.wav, the timing report out/Qwen3-Ryan.json and portable out/voice-review.html. Audition reopens the workflow by rebuilding the review page without synthesis. Open the HTML file and compare the reference and candidate at the same volume. Tap a line to start there. The page uses compressed listening copies. The film uses the WAV. Check rushed endings and long pauses. If listening isn't available, send the page for review and state what you checked.
 
-Lock the selected take before proof and render. It saves audio/M5-master.wav and audio/M5-master.json together. The default proof and final use the locked audio even if a new candidate exists. To audition a later take against the picture use proof with `--voice projects/SLUG/out/M5.wav`. Lock again to promote it. A changed script, timing, rate, seed or WAV invalidates the receipt. Keep earlier versions in Git. Never overwrite the coaster master. Stage only the approved WAV with git add -f and include its JSON receipt.
+Lock the selected take before proof and render. It saves audio/Qwen3-Ryan.wav and audio/Qwen3-Ryan.json together. The default proof and final use the locked audio even if a new candidate exists. To audition a later take against the picture use proof with `--voice projects/SLUG/out/Qwen3-Ryan.wav`. Lock again to promote it. A changed script, timing, rate, seed or WAV invalidates the receipt. Keep earlier versions in Git. Never overwrite the coaster master. Stage only the approved WAV with git add -f and include its JSON receipt.
 
 For an existing film, `python studio.py voice SLUG --video PATH` reuses the locked performance and copies video packets. Only use it when the captions and timing match. It replaces the previous mix. Supply clean audio/bed.wav for new episodes that need effects or music. Use an external --voice recording only when the creator explicitly selects it.
 

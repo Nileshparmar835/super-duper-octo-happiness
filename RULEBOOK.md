@@ -2,7 +2,7 @@
 
 ## Coaster series workflow
 
-For the editable coaster example and its sequels use CLAUDE.md and projects/coaster/README.md for setup, cast verification, captions, audio and delivery. Use COASTER.bat on Windows or studio.py with Python 3.12 on a compatible host. The example uses illustrated leads on 3D sets, the selected M5 narrator, a score and effects. PRODUCTION.md governs this series, including voice generation and licensed audio. Preserve each release in Git. Use fresh audio for new stories. Where earlier instructions specify RENDER.bat, local-only rendering, new characters or the legacy folder layout, follow the series workflow instead for these projects. Continue to show the requested previews and disclose any unmet checklist items.
+For the editable coaster example and its sequels use CLAUDE.md and projects/coaster/README.md for setup, cast verification, captions, audio and delivery. Use COASTER.bat on Windows or studio.py with Python 3.12 on a compatible host. The example uses illustrated leads on 3D sets, the selected Ryan narrator, a score and effects. PRODUCTION.md governs this series, including voice generation and licensed audio. Preserve each release in Git. Use fresh audio for new stories. Where earlier instructions specify RENDER.bat, local-only rendering, new characters or the legacy folder layout, follow the series workflow instead for these projects. Continue to show the requested previews and disclose any unmet checklist items.
 
 
 **Follow 100% of the time, on every video, unless you explicitly decide otherwise for that video.**
@@ -34,7 +34,7 @@ Every video must pass the **PRE-DELIVERY CHECKLIST** at the bottom before anythi
 11. Use v3 audio tags for expressiveness ([excited], [whispers], [amazed], questions). Aim for a lively, ~12-semitone delivery, not a monotone.
 
 ## C. VOICE AND AUDIO
-12. **For the coaster series use M5 or the requested recording. For other projects preserve the supplied voice.**
+12. **For the coaster series use Ryan or the requested recording. For other projects preserve the supplied voice.**
 13. Tighten with silence-only trimming (tools/tighten_voice.py). **Never clip a word.** The video may run longer instead.
 14. Compress the voice (~3:1, 5–6 dB loudness range) so every word is equally present.
 15. Music: an original or authorized local track (new one every video), light/playful, continuous, mood shift at the twist, **~20 dB under the voice**.

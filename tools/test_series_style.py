@@ -14,7 +14,7 @@ class SeriesTests(unittest.TestCase):
         self.p=Path(tmp.name)
         (self.p/'out').mkdir()
         (self.p/'audio').mkdir()
-        self.wav=self.p/'out/M5.wav'
+        self.wav=self.p/'out/Qwen3-Ryan.wav'
         self.wav.write_bytes(b'test take')
         self.story={'shots':[{'start':0,'text':'Watch this.','scene':0}],'duration':2}
         (self.p/'story.json').write_text(json.dumps(self.story))
@@ -58,7 +58,16 @@ class SeriesTests(unittest.TestCase):
         with self.assertRaises(ValueError):compile_plan(src)
 
     def test_reference(self):
-        self.assertEqual(choose(ROOT/'projects/coaster',True).name,'M5-master.wav')
+        project=ROOT/'projects/coaster'
+        self.assertEqual(choose(project,True).name,'Qwen3-Ryan.wav')
+        self.assertEqual(choose(project,True,narrator='M5').name,'M5-master.wav')
+
+    def test_directions_and_no_fallback(self):
+        lock(self.p)
+        self.assertEqual(choose(self.p),choose(self.p,True))
+        self.assertIsNone(choose(self.p,narrator='M5'))
+        (self.p/'ryan.json').write_text('{"1":{"seed":55}}')
+        with self.assertRaises(ValueError):choose(self.p)
 
 
 if __name__=='__main__':

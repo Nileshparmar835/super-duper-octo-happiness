@@ -1,6 +1,23 @@
 # Qwen3-TTS Ryan edition
 
-This alternate English mix uses the existing 63-second picture and the original clean score and effects stems. M5 stays available. The narration WAV and corresponding JSON timing report are in projects/coaster/audio. No cloud API or voice cloning is required.
+The approved default English mix uses the existing 63-second picture and the original clean score and effects stems. M5 stays available. The narration WAV and corresponding JSON timing report are in projects/coaster/audio. No cloud API or voice cloning is required.
+
+## Default for all future videos
+
+Run SETUP.bat on Windows or bash setup.sh on Linux. On x64 Windows and Linux, doctor and first synthesis install the pinned speech.cpp runtime and Q5_K weights (about 1.57 GB) into the ignored .ryan directory. Internet is required initially. For a local installation set RYAN_MODEL to the GGUF file and RYAN_SPEECH to the runtime executable. Keep the .gguf.json sidecar beside the weights. No automatic fallback to another voice.
+
+Use the studio commands in an activated environment. Replace SLUG with your episode name.
+
+```bash
+python studio.py narrate SLUG
+python studio.py lock-voice SLUG
+python studio.py proof SLUG
+python studio.py render SLUG
+```
+
+Before locking, open out/voice-review.html to compare the new take with the approved Ryan recording. Locking copies the reviewed take and receipt to audio/Qwen3-Ryan.wav and audio/Qwen3-Ryan.json. Keep both files in Git. Final rendering checks the locked WAV, narration, timing and directions. For an intentional Supertonic choice add --narrator m5 on each command.
+
+Use natural American English with a warm, confident, energetic science-storytelling delivery. Open with curiosity, build suspense, slow slightly for the explanation and land the twist with a smile. Keep the speaker fixed. Refer to projects/coaster/ryan.json for phrasing examples. Write new directions for new passages. Rate in narration.json is a legacy M5 control. For Ryan use the direction field for pacing and a new seed for a different take.
 
 ## Reuse the mastered performance
 
@@ -28,4 +45,4 @@ The pipeline reads narration.json in timeline order. ryan.json has optional Engl
 
 Review the generated WAVs in out/ryan. Change the direction or seed and rerun with --only 2 3 to regenerate those passages. Run again without --only to master all takes. The script reuses matching cached performances, trims excess quiet, preserves consonants, limits tempo changes to 0.90–1.15 and applies 40 ms fades. Rewrite or retake passages that overrun. Update the captions and picture for any script changes. Review the mono WAV and the final mix separately. Validate delivery with python tools/check_release.py coaster PATH_TO_MP4.
 
-For a new 3D episode pass --voice projects/SLUG/audio/Qwen3-Ryan.wav to both proof and render. Use the same reviewed WAV for each. The M5-specific lock command is unnecessary for this explicit voice selection.
+Manual generation writes a candidate under out. Run studio.py audition SLUG and studio.py lock-voice SLUG before the default proof and render.

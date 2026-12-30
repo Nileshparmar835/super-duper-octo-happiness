@@ -1,5 +1,5 @@
 # This Shape Saved Roller Coasters
-See [the current M5 instructions](../../M5.md) for the default narrated build. Earlier silent and music-only examples document the visual development process.
+See [the current Ryan instructions](../../docs/QWEN-RYAN.md) for the default narrated build. Earlier silent and music-only examples document the visual development process.
 
 The working example contains 32 scene setups, 1,890 frames, a 63-second caption track, an original instrumental score and an effects reel. The camera movement and caption timing are reconstructed from the storyboard. The original MP4 and narration were unavailable.
 
@@ -39,7 +39,7 @@ python studio.py render
 .\COASTER.bat render next-ride --voice "D:\Audio\approved.wav"
 ```
 
-Before previewing, replace the placeholder story and adapt the sets in the new folder. M5 is the default. Use --no-voice to omit it. Its length must match the visual timeline within 40 milliseconds. A fresh project can use a pre-mixed audio/bed.wav. Keep it as long as the project. When a voice is supplied, the mixer ducks the bed during speech. If the new project has no bed or voice, its export is silent.
+Before previewing, replace the placeholder story and adapt the sets in the new folder. Ryan is the default. Use --no-voice to omit it. Its length must match the visual timeline within 40 milliseconds. A fresh project can use a pre-mixed audio/bed.wav. Keep it as long as the project. When a voice is supplied, the mixer ducks the bed during speech. If the new project has no bed or voice, its export is silent.
 
 ## How it works
 

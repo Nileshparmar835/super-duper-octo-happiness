@@ -1,6 +1,6 @@
 ---
 name: short-director
-description: Create an original vertical short from a topic using this repository's recurring cast, 3D sets, M5 voice and preview-first review process.
+description: Create an original vertical short from a topic using this repository's recurring cast, 3D sets, Ryan voice and preview-first review process.
 argument-hint: "[topic and optional length]"
 ---
 
@@ -8,13 +8,13 @@ Read CLAUDE.md and PRODUCTION.md. Treat the following as the creative brief.
 
 $ARGUMENTS
 
-Follow docs/VOICE-AND-CAST.md for the M5 audition, locked audio and recurring lead checks. Preserve the owner and rival in new settings unless the brief asks for a different cast. Use lead_roles explicitly for a two-lead or actor-free plan.
+Follow docs/VOICE-AND-CAST.md for the Ryan audition, locked audio and recurring lead checks. Preserve the owner and rival in new settings unless the brief asks for a different cast. Use lead_roles explicitly for a two-lead or actor-free plan.
 
 For a broad discovery request, read .claude/skills/topic-scout/SKILL.md first. For technical, educational or explanatory videos read .claude/skills/technical-explainer/SKILL.md and follow its workflow instead of the generic steps below. Keep the selected topic and avoid calling the director again.
 
 1. Inspect the selected film, lighting sheet and storyboard. Pick a unique lowercase project slug. Run `python studio.py new SLUG` once. Work only in that episode unless a shared improvement was requested.
 2. Read .claude/skills/script-writer/SKILL.md. Use it to write the verified story and draft episode.json for the same project. Follow .claude/skills/world-builder/SKILL.md to complete the environment, staging and audio plan before generating speech or building sets.
-3. Run `python tools/plan_episode.py SLUG`. Review script.txt and world.json alongside each other. After M5 timing changes update episode.json, regenerate the inputs and verify again.
-4. Follow the m5-narration and park-visuals skills. Measure speech before locking the camera timings. Keep a continuous environment across related shots. Add a different location or analogy only when it explains the turning point.
+3. Run `python tools/plan_episode.py SLUG`. Review script.txt and world.json alongside each other. After Ryan timing changes update episode.json, regenerate the inputs and verify again.
+4. Follow the ryan-narration and park-visuals skills. Measure speech before locking the camera timings. Keep a continuous environment across related shots. Add a different location or analogy only when it explains the turning point.
 5. Run doctor, verify, sheet and proof for SLUG. Inspect every comparison tile and play the proof. Show the cast, scene sheet and narrated proof before full rendering. If approval was requested, stop here until given. Apply corrections at the source.
 6. Finish with short-release. State any missing assets, approximate timing or visual differences. A copied timeline is a template, never a finished new story.

@@ -30,7 +30,7 @@ Set initial camera and target in scene.js. In render.py the distance table scale
 
 Use tools/fonts/LilitaOne.ttf in white with a dark stroke. movie.py targets 8.3% of width, fits within 89% and centers near 69.7% of height. Group the words into short spoken beats. Use explicit captions and caption_seconds when automatic groups split a name or land late. Verify against the approved take by watching the proof. This is timed grouping without automatic phoneme alignment.
 
-Use the same M5 voice throughout. Keep the setup conversational, pause briefly before the reveal, and let the final word land before the cut. Inspect projects/coaster/narration.json for grouped delivery and mix.py for the timing of the separate effects and score. Keep source stems clean for future replacement.
+Use the same Ryan voice throughout. Keep the setup conversational, pause briefly before the reveal, and let the final word land before the cut. Inspect projects/coaster/narration.json for grouped delivery and mix.py for the timing of the separate effects and score. Keep source stems clean for future replacement.
 
 ## Regression review
 

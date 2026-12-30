@@ -1,98 +1,119 @@
-[
-  {
-    "line": 1,
-    "start": 0.0,
-    "speed": 0.9,
-    "gap": 0.269375
-  },
-  {
-    "line": 2,
-    "start": 5.55,
-    "speed": 1.028268551236749,
-    "gap": 0.12575
-  },
-  {
-    "line": 3,
-    "start": 9.9,
-    "speed": 0.9,
-    "gap": 0.6068333333333333
-  },
-  {
-    "line": 4,
-    "start": 13.3,
-    "speed": 0.9758412424503883,
-    "gap": 0.12666666666666668
-  },
-  {
-    "line": 5,
-    "start": 19.2,
-    "speed": 1.0859598853868195,
-    "gap": 0.122
-  },
-  {
-    "line": 6,
-    "start": 21.05,
-    "speed": 1.0864618885096702,
-    "gap": 0.09204166666666666
-  },
-  {
-    "line": 7,
-    "start": 25.55,
-    "speed": 1.0,
-    "gap": 0.115
-  },
-  {
-    "line": 8,
-    "start": 27.8,
-    "speed": 1.0,
-    "gap": 0.105
-  },
-  {
-    "line": 9,
-    "start": 31.4,
-    "speed": 0.9178433889602053,
-    "gap": 0.12908333333333333
-  },
-  {
-    "line": 10,
-    "start": 35.4,
-    "speed": 1.095617529880478,
-    "gap": 0.1435
-  },
-  {
-    "line": 11,
-    "start": 39.27,
-    "speed": 0.9,
-    "gap": 0.15179166666666666
-  },
-  {
-    "line": 12,
-    "start": 40.8,
-    "speed": 0.9,
-    "gap": 0.713125
-  },
-  {
-    "line": 13,
-    "start": 45.55,
-    "speed": 1.0420499342969776,
-    "gap": 0.09441666666666666
-  },
-  {
-    "line": 14,
-    "start": 49.46,
-    "speed": 1.0768459240290227,
-    "gap": 0.09329166666666666
-  },
-  {
-    "line": 15,
-    "start": 53.47,
-    "speed": 0.9706959706959707,
-    "gap": 0.12691666666666668
-  },
-  {
-    "line": 16,
-    "start": 57.67,
-    "speed": 0.9,
-    "gap": 0.129625
-  }
-]
+{
+  "voice": "Qwen3-Ryan",
+  "input": "d454d015303eb0db714a114d60f70d50b6105aef8abe90589e37b0ce640d9500",
+  "audio": "0b749b255c15b54015d1b5e42d74ab340a643f30bd59b9b47c2c9e6a574ca88d",
+  "passages": [
+    {
+      "start": 0,
+      "text": "He bent his coaster's loop! He'd built the first ride that flipped you upside down.",
+      "rate": 0.9,
+      "gap_seconds": 0.269375,
+      "seed": 7473
+    },
+    {
+      "start": 5.55,
+      "text": "And it cost him everything. His rival copied it, bolt for bolt.",
+      "rate": 1.028268551236749,
+      "gap_seconds": 0.12575,
+      "seed": 5183
+    },
+    {
+      "start": 9.9,
+      "text": "Then came the test. The dummy came back crushed!",
+      "rate": 0.9,
+      "gap_seconds": 0.6068333333333333,
+      "seed": 5184
+    },
+    {
+      "start": 13.3,
+      "text": "He couldn't miss opening day. So he grabbed a heavy hammer, and beat the base into a curve.",
+      "rate": 0.9758412424503883,
+      "gap_seconds": 0.12666666666666668,
+      "seed": 4325
+    },
+    {
+      "start": 19.2,
+      "text": "Did he know why? Not really.",
+      "rate": 1.0859598853868195,
+      "gap_seconds": 0.122,
+      "seed": 8177
+    },
+    {
+      "start": 21.05,
+      "text": "That night, his rival snuck into the park and squeezed the sides together.",
+      "rate": 1.0864618885096702,
+      "gap_seconds": 0.09204166666666666,
+      "seed": 4716
+    },
+    {
+      "start": 25.55,
+      "text": "He figured the cart would snap like a twig.",
+      "rate": 1.0,
+      "gap_seconds": 0.115,
+      "seed": 5188
+    },
+    {
+      "start": 27.8,
+      "text": "Next morning, crowds gathered at the rival's perfect circle.",
+      "rate": 1.0,
+      "gap_seconds": 0.105,
+      "seed": 2218
+    },
+    {
+      "start": 31.4,
+      "text": "He took the front seat to show off. The owner boarded his ride.",
+      "rate": 0.9178433889602053,
+      "gap_seconds": 0.12908333333333333,
+      "seed": 8178
+    },
+    {
+      "start": 35.4,
+      "text": "As his cart tipped over the first hill, he saw that skinny loop.",
+      "rate": 1.095617529880478,
+      "gap_seconds": 0.1435,
+      "seed": 4720
+    },
+    {
+      "start": 39.27,
+      "text": "<breath> Too late to stop.",
+      "rate": 0.9,
+      "gap_seconds": 0.15179166666666666,
+      "seed": 4721
+    },
+    {
+      "start": 40.8,
+      "text": "Take a hairpin turn at five miles an hour. Now try sixty. You'll flip!",
+      "rate": 0.9,
+      "gap_seconds": 0.713125,
+      "seed": 4722
+    },
+    {
+      "start": 45.55,
+      "text": "Coasters hit peak speed right at the bottom of the loop.",
+      "rate": 1.0420499342969776,
+      "gap_seconds": 0.09441666666666666,
+      "seed": 4334
+    },
+    {
+      "start": 49.46,
+      "text": "A circle puts a tight turn there. That's why the dummy got crushed.",
+      "rate": 1.0768459240290227,
+      "gap_seconds": 0.09329166666666666,
+      "seed": 4724
+    },
+    {
+      "start": 53.47,
+      "text": "But his hammer had widened the base. The tight turn? Up top, at low speed.",
+      "rate": 0.9706959706959707,
+      "gap_seconds": 0.12691666666666668,
+      "seed": 4773
+    },
+    {
+      "start": 57.67,
+      "text": "So he floated right over, just as his rival hit the bottom of that perfect circle.",
+      "rate": 0.9,
+      "gap_seconds": 0.129625,
+      "seed": 4726
+    }
+  ]
+}

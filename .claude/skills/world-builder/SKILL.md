@@ -8,7 +8,7 @@ Read docs/SERIES-LOOK.md, docs/08_SET_QUALITY_STUDY.md and docs/examples/episode
 
 $ARGUMENTS
 
-Follow docs/VOICE-AND-CAST.md for the M5 audition, locked audio and recurring lead checks. Preserve the owner and rival in new settings unless the brief asks for a different cast. Use lead_roles explicitly for a two-lead or actor-free plan.
+Follow docs/VOICE-AND-CAST.md for the Ryan audition, locked audio and recurring lead checks. Preserve the owner and rival in new settings unless the brief asks for a different cast. Use lead_roles explicitly for a two-lead or actor-free plan.
 
 1. Read projects/SLUG/episode.json, sources.md and the creative brief. If there is only a topic, use script-writer steps 1–5 first. Keep approved dialogue. Map each spoken event to a visible cause, actor, object and place. Decide where an establishing view, close-up, cutaway or change of scale makes the explanation clearer.
 2. Define style and cast once. Preserve the approved illustrated faces, line work, palette relationships and caption style. Choose clothing, machinery, buildings, signs and props appropriate to the period. Mark any deliberate schematic simplification. Establish a consistent scale, travel direction and landmarks.

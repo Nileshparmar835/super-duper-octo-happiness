@@ -1,10 +1,10 @@
 # Working in this repo (instructions for the agent)
 
-**[Voice and character workflow](docs/VOICE-AND-CAST.md)** takes precedence for this series. Use the selected Supertonic 3 M5 voice, audition connected phrases, then lock the reviewed take. Keep the same owner and rival designs across new worlds. Check the actual shots before release.
+**[Voice and character workflow](docs/VOICE-AND-CAST.md)** takes precedence for this series. Use the selected Qwen3-TTS Ryan voice, audition connected phrases, then lock the reviewed take. Keep the same owner and rival designs across new worlds. Check the actual shots before release.
 
 ## Coaster series workflow
 
-For the editable coaster example and its sequels use CLAUDE.md and projects/coaster/README.md for setup, cast verification, captions, audio and delivery. Use COASTER.bat on Windows or studio.py with Python 3.12 on a compatible host. The example uses illustrated leads on 3D sets, the selected M5 narrator, a score and effects. PRODUCTION.md governs this series, including voice generation and licensed audio. Preserve each release in Git. Use fresh audio for new stories. Where earlier instructions specify RENDER.bat, local-only rendering, new characters or the legacy folder layout, follow the series workflow instead for these projects. Continue to show the requested previews and disclose any unmet checklist items.
+For the editable coaster example and its sequels use CLAUDE.md and projects/coaster/README.md for setup, cast verification, captions, audio and delivery. Use COASTER.bat on Windows or studio.py with Python 3.12 on a compatible host. The example uses illustrated leads on 3D sets, the selected Ryan narrator, a score and effects. PRODUCTION.md governs this series, including voice generation and licensed audio. Preserve each release in Git. Use fresh audio for new stories. Where earlier instructions specify RENDER.bat, local-only rendering, new characters or the legacy folder layout, follow the series workflow instead for these projects. Continue to show the requested previews and disclose any unmet checklist items.
 
 
 For owner-requested remakes, match the supplied cast, script and shots. Show the preview sheet for review before rendering. New-story and new-cast rules apply to original projects.
@@ -20,7 +20,7 @@ Read RULEBOOK.md, then docs/01, docs/05 and docs/07 (the measured 19-video Ricks
    7 motion layers per shot (docs/07 §3). Transitions are camera moves, and the composition changes every ≤ 2.2 s.
    No empty shots, no parked or slow straight-line camera, no hat-only or cropped-face frames, no over-zoom, no camera through walls.
 4. **Check a still from the middle of every shot** before handing over a render package.
-5. **For the coaster series use M5 or the requested recording. For other projects preserve the supplied voice.**
+5. **For the coaster series use Ryan or the requested recording. For other projects preserve the supplied voice.**
 6. **Render on the user's PC** (RENDER.bat). Cloud rendering is for stills and previews only.
 7. **Real music/SFX** from the user's local sound folder, kept quiet under the voice, new music every video. Never clip words when trimming.
 8. Visible-but-slight face glow (screen blend 0.4). Captions via tools/captions.py.

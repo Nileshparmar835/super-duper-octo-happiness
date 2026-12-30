@@ -60,8 +60,8 @@ def synth(args,project,work,lines,duration):
         if re.findall(r"[a-z0-9]+",text.lower())!=re.findall(r"[a-z0-9]+",alt.lower()):
             raise ValueError(f'Delivery may only change punctuation for passage {j}')
         text=alt
-        direction=cfg.get('direction','Speak in clear, conversational American English, with a confident male documentary voice. Keep a brisk, lively pace and short pauses.')
-        seed=cfg.get('seed',4710+j)
+        direction=cfg.get('direction','Speak in natural American English like an energetic science storyteller. Warm resonant male voice, brisk fluid delivery, crisp consonants and minimal pauses.')
+        seed=cfg.get('seed',row[3] if len(row)>3 else 4710+j)
         dest=work/f'{j:02}.wav'
         config=dict(text=text,seed=seed,direction=direction,model=MODEL_SHA)
         record=dest.with_suffix('.json')
@@ -101,21 +101,33 @@ def master(project,work,lines,duration):
     stderr=sp.run(['ffmpeg','-nostdin','-hide_banner','-nostats',*flags,'-af',fx+':print_format=json','-f','null','-'],input=track.tobytes(),stderr=sp.PIPE,check=True).stderr.decode()
     j=json.loads(stderr[stderr.rindex('{'):stderr.rindex('}')+1])
     fx+=f":measured_I={j['input_i']}:measured_LRA={j['input_lra']}:measured_TP={j['input_tp']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true"
-    dest=project/'audio'/'Qwen3-Ryan.wav'
+    dest=project/'out'/'Qwen3-Ryan.wav'
     audio([*flags,'-af',fx,'-ar',48000,'-c:a','pcm_s24le',dest],track.tobytes())
-    dest.with_suffix('.json').write_text(json.dumps(stats,indent=2))
+    from series_style import stamp
+    passages=[]
+    for entry,row in zip(stats,lines):
+        cfg=json.loads((work/f"{entry['line']:02}.json").read_text())
+        passages.append(dict(start=row[0],text=row[1],rate=entry['speed'],gap_seconds=entry['gap'],seed=cfg['seed']))
+    stamp(project,dest,passages=passages)
     print(dest)
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('project',nargs='?',default='coaster')
-    p.add_argument('--model',type=Path,required=True)
-    p.add_argument('--speech',default='speech')
+    p.add_argument('--model',type=Path)
+    p.add_argument('--speech')
     p.add_argument('--threads',type=int,default=6)
     p.add_argument('--only',type=int,nargs='+')
     p.add_argument('--generate-only',action='store_true')
     args=p.parse_args()
     project=ROOT/'projects'/args.project
+    from series_style import signature
+    signature(project)
+    if args.model is None:
+        from ryan_setup import prepare
+        binary,args.model=prepare()
+        args.speech=args.speech or binary
+    args.speech=args.speech or 'speech'
     work=project/'out'/'ryan'
     work.mkdir(exist_ok=True,parents=True)
     lines=json.loads((project/'narration.json').read_text())

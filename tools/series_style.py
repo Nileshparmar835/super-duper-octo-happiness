@@ -1,4 +1,4 @@
-"""Keep one M5 performance across the audition, motion proof and release."""
+"""Keep one voice performance across the audition, motion proof and release."""
 import gzip
 import hashlib
 import json
@@ -17,11 +17,16 @@ def read(path):
     return json.loads(path.read_text(encoding='utf-8'))
 
 
-def signature(project):
+RYAN='Qwen3-Ryan'
+def paths(project, narrator=RYAN):
+    return project/'out'/(narrator+'.wav'), project/'audio'/('M5-master.wav' if narrator=='M5' else 'Qwen3-Ryan.wav')
+
+
+def signature(project, narrator=RYAN):
     story = read(project/'story.json')
     narration = project/'narration.json'
     if not narration.exists():
-        raise ValueError('Write narration.json with complete phrases before generating M5.')
+        raise ValueError('Write narration.json with complete phrases before generating speech.')
     lines = read(narration)
     def tokens(text):
         return re.findall(r"[a-z0-9]+", re.sub(r'<[^>]+>', '', text.lower()))
@@ -29,27 +34,32 @@ def signature(project):
         raise ValueError('Spoken words differ from captions. Check narration.json before synthesis.')
     payload = ['Supertonic-3/M5/en/12',story['duration'],lines,
                [[s['start'],s['text']] for s in story['shots']]]
+    if narrator==RYAN:
+        payload[0]='Qwen3-TTS-1.7B-Q5_K/ryan/en'
+        spec=project/'ryan.json'
+        payload.append(read(spec) if spec.exists() else {})
     return hashlib.sha256(json.dumps(payload,ensure_ascii=False).encode()).hexdigest()
 
 
 def stamp(project, wav, **extra):
-    data = {'voice':'M5','input':signature(project),'audio':digest(wav),**extra}
+    narrator='M5' if wav.name.startswith('M5') else RYAN
+    data = {'voice':narrator,'input':signature(project,narrator),'audio':digest(wav),**extra}
     wav.with_suffix('.json').write_text(json.dumps(data,indent=2)+'\n',encoding='utf-8')
 
 
 def validate(project, wav):
     receipt = wav.with_suffix('.json')
     if not wav.is_file() or not receipt.is_file():
-        raise ValueError(f'Missing M5 take or receipt for {wav}. Run narrate and review it.')
+        raise ValueError(f'Missing voice take or receipt for {wav}. Run narrate and review it.')
     record = read(receipt)
-    if record.get('voice')!='M5' or record.get('input')!=signature(project) or record.get('audio')!=digest(wav):
-        raise ValueError('M5 take or script changed. Run narrate, listen and use lock-voice again.')
+    narrator='M5' if wav.name.startswith('M5') else RYAN
+    if record.get('voice')!=narrator or record.get('input')!=signature(project,narrator) or record.get('audio')!=digest(wav):
+        raise ValueError('Voice take or script changed. Run narrate, listen and use lock-voice again.')
     return record
 
 
-def lock(project):
-    src = project/'out'/'M5.wav'
-    dest = project/'audio'/'M5-master.wav'
+def lock(project, narrator=RYAN):
+    src,dest=paths(project,narrator)
     record = validate(project,src)
     if dest.exists() and digest(dest)!=record['audio']:
         if project.name=='coaster':
@@ -70,14 +80,13 @@ def lock(project):
     return dest
 
 
-def choose(project, final=False):
-    locked = project/'audio'/'M5-master.wav'
-    candidate = project/'out'/'M5.wav'
+def choose(project, final=False, narrator=RYAN):
+    candidate,locked=paths(project,narrator)
     if locked.exists():
         validate(project,locked)
         return locked
     if final:
-        raise ValueError('Review out/M5.wav then run studio.py lock-voice '+project.name+' before final rendering.')
+        raise ValueError('Review the generated WAV then run studio.py lock-voice '+project.name+' before final rendering.')
     if candidate.exists():
         validate(project,candidate)
         return candidate
@@ -116,15 +125,15 @@ def check_cast(project):
     print('Exported cast verified:',sorted(seen))
 
 
-def audition(project):
+def audition(project, narrator=RYAN):
     """Portable comparison with a reference, chapter controls and a timing report."""
     import base64
     import html
     import subprocess
     root=Path(__file__).resolve().parents[1]
-    wav=project/'out'/'M5.wav'
+    wav=paths(project,narrator)[0]
     report=validate(project,wav)
-    reference=root/'projects/coaster/audio/M5-master.wav'
+    reference=paths(root/'projects/coaster',narrator)[1]
     validate(reference.parents[1],reference)
 
     def player(file, ident):
@@ -139,14 +148,14 @@ def audition(project):
         sections.append(f"""<button data-time="{row['start']}"><small>{row['start']:.2f}s · {rate:.2f}× · {gap:.2f}s gap <b>{cue}</b></small>{html.escape(row['text'])}</button>""")
     template="""<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>M5 • Voice review</title>
+<title>Voice review</title>
 <style>
 body{background:#101726;color:#eff7ff;font:16px/1.45 system-ui;max-width:720px;margin:0 auto;padding:16px}
 h1{line-height:1.1}small{display:block;font:14px/1.6 system-ui;color:#72e7cf;margin-bottom:5px}
 audio,button{width:100%}button{font:inherit;color:inherit;text-align:left;cursor:pointer;padding:14px 16px;margin:4px 0;border:1px solid #394661;border-radius:12px;background:#192438}
 button:hover,button:focus{border-color:#72e7cf}b{color:#ffcf7c}
 header{position:sticky;top:0;background:#101726;padding:8px 0}
-</style><small>SUPERTONIC 3 / M5</small><h1>Voice review</h1>
+</style><small>NARRATOR_NAME</small><h1>Voice review</h1>
 <p>Compare the opening, the reveal and the last line. Select a passage to play from that point.</p>
 <header><small>Coaster reference</small>REFERENCE_PLAYER<small>New take</small>NEW_PLAYER</header>
 <main>PASSAGES</main>
@@ -158,6 +167,6 @@ for(const b of document.querySelectorAll('button')) b.onclick=()=>{
 };
 </script></html>"""
     page=project/'out'/'voice-review.html'
-    page.write_text(template.replace('REFERENCE_PLAYER',player(reference,'reference'))
+    page.write_text(template.replace('NARRATOR_NAME',narrator).replace('REFERENCE_PLAYER',player(reference,'reference'))
                     .replace('NEW_PLAYER',player(wav,'candidate')).replace('PASSAGES',''.join(sections)),encoding='utf-8')
     return page

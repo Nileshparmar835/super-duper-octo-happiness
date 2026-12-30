@@ -1,12 +1,12 @@
-# Rebuild the M5 short or make a new episode
+# Rebuild the Ryan short or make a new episode
 
-**[Voice and character workflow](docs/VOICE-AND-CAST.md)** takes precedence for this series. Use the selected Supertonic 3 M5 voice, audition connected phrases, then lock the reviewed take. Keep the same owner and rival designs across new worlds. Check the actual shots before release.
+**[Voice and character workflow](docs/VOICE-AND-CAST.md)** takes precedence for this series. Use the selected Qwen3-TTS Ryan voice, audition connected phrases, then lock the reviewed take. Keep the same owner and rival designs across new worlds. Check the actual shots before release.
 
 **[Technical and educational videos](docs/TECHNICAL.md)** · [Example 3D sheet](docs/examples/perspective/sheet.jpg)
 
 Use `/topic-scout` for research and ranked ideas. Use `/technical-explainer` for a puzzle, experiment, evidence and visual payoff in a custom 3D world. For technical briefs, follow these skills through short-director before building scenes.
 
-The reference build is [This Shape Saved Roller Coasters](projects/coaster/release/coaster-M5-720p.mp4). Watch it alongside the [32-shot comparison](projects/coaster/release/world-M5.jpg), [cast](projects/coaster/release/characters.png) and [lighting study](projects/coaster/release/lighting-v7.jpg). The editable version uses illustrated actors on 3D sets. The original channel footage was unavailable. Use the included film as the production baseline.
+The reference build is [This Shape Saved Roller Coasters](projects/coaster/release/Coaster-Qwen3-Ryan.mp4). Watch it alongside the [32-shot comparison](projects/coaster/release/world-M5.jpg), [cast](projects/coaster/release/characters.png) and [lighting study](projects/coaster/release/lighting-v7.jpg). The editable version uses illustrated actors on 3D sets. The original channel footage was unavailable. Use the included film as the production baseline.
 
 ## Install once
 
@@ -19,26 +19,26 @@ On Windows install 64-bit Python 3.12 with the py launcher, FFmpeg with ffprobe 
 .\COASTER.bat verify
 ```
 
-Setup installs dependencies and Chromium, prepares the split M5 files with checksum verification and checks graphics, speech and timeline. Internet is needed for package installation. Keep several GB free for the model cache, scenes and renders. On Linux install the same dependencies plus EGL, Chromium system libraries and Mesa or GPU drivers. Run `bash setup.sh`, then `source .venv-coaster/bin/activate`. Replace .\COASTER.bat with python studio.py. For a preinstalled Chromium set CHROMIUM to its executable path. Always use the virtual environment for direct Python commands.
+Setup installs dependencies and Chromium, prepares the Ryan runtime and 1.57 GB voice model with checksum verification and checks graphics, speech and timeline. Internet is needed for package installation. Keep several GB free for the model cache, scenes and renders. On Linux install the same dependencies plus EGL, Chromium system libraries and Mesa or GPU drivers. Run `bash setup.sh`, then `source .venv-coaster/bin/activate`. Replace .\COASTER.bat with python studio.py. For a preinstalled Chromium set CHROMIUM to its executable path. Always use the virtual environment for direct Python commands.
 
 ## Reproduce the example
 
-Use the existing MP4 for the exact encoded picture. The first command below remixes the clean score, effects and recorded M5 take, copying the picture. The next three commands are the editable 3D path. Run each separately and review the sheet and proof before rendering.
+Use the existing MP4 for the exact encoded picture. The first command below remixes the clean score, effects and recorded Ryan take, copying the picture. The next three commands are the editable 3D path. Run each separately and review the sheet and proof before rendering.
 
 ```powershell
-.\COASTER.bat voice coaster --voice projects/coaster/audio/M5-master.wav
+.\COASTER.bat voice coaster --voice projects/coaster/audio/Qwen3-Ryan.wav
 .\COASTER.bat sheet coaster
-.\COASTER.bat proof coaster --voice projects/coaster/audio/M5-master.wav
-.\COASTER.bat render coaster --voice projects/coaster/audio/M5-master.wav
+.\COASTER.bat proof coaster --voice projects/coaster/audio/Qwen3-Ryan.wav
+.\COASTER.bat render coaster --voice projects/coaster/audio/Qwen3-Ryan.wav
 ```
 
 Look in projects/coaster/out. Review poses.png, characters.png and world.jpg. The proof produces a timestamped 180 × 320 narrated MP4. The final produces a timestamped 720 × 1280 MP4. Files named movie180 and movie720 are silent intermediates. Keep the approved WAV separate from generated out files. Rerendering on different hardware may change pixels. Regenerating speech can change phrasing.
 
 ## Give Claude Code this prompt
 
-> /short-director Make a 55-second English short about [TOPIC]. Read CLAUDE.md and PRODUCTION.md. Use a fresh project slug. Match the included M5 film's cast, proportions, 3D detailing, caption treatment and pacing. Write an original verified story. Build the sets and animate each action. Use the lighting and weather appropriate to each scene. Generate M5 speech and prepare a clean sound bed. Show the character sheet, comparison sheet and narrated motion proof first. Wait for my corrections before the final render.
+> /short-director Make a 55-second English short about [TOPIC]. Read CLAUDE.md and PRODUCTION.md. Use a fresh project slug. Match the included Ryan film's cast, proportions, 3D detailing, caption treatment and pacing. Write an original verified story. Build the sets and animate each action. Use the lighting and weather appropriate to each scene. Generate Ryan speech and prepare a clean sound bed. Show the character sheet, comparison sheet and narrated motion proof first. Wait for my corrections before the final render.
 
-After approval use `/short-release SLUG`. Add a GitHub destination only if publication is wanted. For revisions use `/park-visuals SLUG shots 3–6` or `/m5-narration SLUG`. If slash commands are unavailable, instruct the agent to read the corresponding .claude/skills/NAME/SKILL.md and follow it directly.
+After approval use `/short-release SLUG`. Add a GitHub destination only if publication is wanted. For revisions use `/park-visuals SLUG shots 3–6` or `/ryan-narration SLUG`. If slash commands are unavailable, instruct the agent to read the corresponding .claude/skills/NAME/SKILL.md and follow it directly.
 
 ## Script and environment from a topic
 
@@ -60,7 +60,7 @@ This creates script.txt, story.json, narration.json and world.json. Doctor check
 1. Create the folder once with `.\COASTER.bat new next-ride`. Replace the sample text, scenery, camera paths and props. The command copies a starting template. Claude or the artist must author the new episode. Preserve projects/coaster.
 2. Save a shot plan with columns for start, spoken words, subject, action, camera, lighting, caption, sound cue and exit. Aim for one clear action per shot. See [the visual guide](docs/SERIES-LOOK.md).
 3. Edit story.json. Each shot starts in seconds, beginning at zero. The next start or total duration ends it. Use at least ten frames per shot. Use distinct implemented scene IDs 0–31. For more, extend the validator, export list, camera table and scene logic together. Optional captions must join with spaces to exactly match text. caption_seconds controls how quickly the groups advance. The last group holds to the cut.
-4. Write narration.json as rows like `[[0,"Why did he bend the loop?"],[2.6,"Look at the bottom."]]`. Combine neighboring shots into complete thoughts. Match all spoken words to the storyboard. Use [M5.md](M5.md) for retakes. The command narrate writes out/M5.wav. Review out/voice-review.html and use lock-voice to save both the accepted take and its receipt.
+4. Write narration.json as rows like `[[0,"Why did he bend the loop?"],[2.6,"Look at the bottom."]]`. Combine neighboring shots into complete thoughts. Match all spoken words to the storyboard. Use [docs/QWEN-RYAN.md](docs/QWEN-RYAN.md) for retakes. The command narrate writes out/Qwen3-Ryan.wav. Review out/voice-review.html and use lock-voice to save both the accepted take and its receipt.
 5. Add a new original or licensed stereo audio/bed.wav timed to the full episode. Keep separate stems and source credits. Mark cues at lift, impact, reveal and resolution. Leave space before the reveal. Listen for speech over the loudest hit. With no bed a new episode is voice only. The coaster example uses its own FLAC stems and mix.py.
 6. Run the following in order, pausing at each review. Re-run narration and copy the new take if the words or timing change.
 

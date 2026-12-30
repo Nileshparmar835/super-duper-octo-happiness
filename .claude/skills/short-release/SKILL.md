@@ -9,7 +9,7 @@ Use this release request and read PRODUCTION.md.
 
 $ARGUMENTS
 
-Follow docs/VOICE-AND-CAST.md for the M5 audition, locked audio and recurring lead checks. Preserve the owner and rival in new settings unless the brief asks for a different cast. Use lead_roles explicitly for a two-lead or actor-free plan.
+Follow docs/VOICE-AND-CAST.md for the Ryan audition, locked audio and recurring lead checks. Preserve the owner and rival in new settings unless the brief asks for a different cast. Use lead_roles explicitly for a two-lead or actor-free plan.
 
 For planned episodes run python tools/plan_episode.py SLUG and include episode.json, script.txt, world.json and sources.md with the editable release.
 
