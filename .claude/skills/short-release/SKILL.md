@@ -1,0 +1,15 @@
+---
+name: short-release
+description: Check and deliver an approved episode with editable inputs, verified 720p render and optional authorized GitHub publication.
+argument-hint: "[episode slug and release destination]"
+disable-model-invocation: true
+---
+
+Use this release request and read PRODUCTION.md.
+
+$ARGUMENTS
+
+1. Check approval history, the shot sheet, proof, script and audio. If a review decision is pending, deliver the requested proof and stop before final rendering. Keep the prior release intact.
+2. Run `python studio.py render SLUG --voice projects/SLUG/out/M5.wav` with the approved stem. For a different supplied recording pass its path. Run `python tools/check_release.py SLUG FILE`. Examine the motion report, listen for pumping and clipped speech, and inspect every midpoint. Preserve actual failure reports.
+3. Save the MP4, sheet, audio master, shot plan, cue map, changed reusable assets and exact source under the episode folder. Include the dependencies and any license notices. Never stage secrets, browser profiles, local environments or temporary scene caches.
+4. When the user has requested a push, verify the repository URL and branch first. Fetch and integrate upstream edits without force. Review the diff and named ignored release files. Commit, push normally and verify the remote SHA. If unavailable, use the offline handoff in PRODUCTION.md. Do not claim a local test updated GitHub.

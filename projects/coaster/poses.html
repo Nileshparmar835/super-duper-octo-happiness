@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><canvas id="sheet" width="1440" height="1056"></canvas>
+<script>onunhandledrejection=e=>window.err=String(e.reason);onerror=e=>window.err=String(e)</script>
+<script type="module">
+import {portrait} from './web/toon.js'
+const g=document.querySelector('canvas').getContext('2d')
+const rows=[
+ ['owner',['grin',{R:'hip'}],['bored',{headTilt:6}],['think',{L:'hip',R:'hold'}],['nervous',{R:'hip'}],['ride',{L:'up',R:'wave'}],['smirk',{look:1,headTilt:-9}]],
+ ['rival',['challenge',{R:'hip',L:'point',look:-.6}],['plot',{look:-1,L:'hold',R:'hip',headTilt:-12}],['stern',{R:'hip'}],['shock',{L:'up'}],['smile',{R:'wave'}],['challenge',{blink:true,L:'hold',R:'hold'}]]
+]
+g.fillStyle='#101827';g.fillRect(0,0,1440,1056)
+for(const [j,[role,...poses]] of rows.entries()){
+ const y=528*j
+ g.fillStyle='#eff6ff';g.font='bold 25px sans-serif'
+ g.fillText(j?'THE RIVAL':'THE COASTER OWNER',21,y+39)
+ for(const [i,[expr,pose]] of poses.entries()){
+  const x=12+i*238
+  g.fillStyle=i%2?'#b9cfe3':'#e0ebf3';g.fillRect(x,y+56,226,418)
+  g.drawImage(portrait(role,{expr,...pose}),x+3,y+40,220,440)
+  g.fillStyle='#a3eed5';g.font='bold 18px sans-serif'
+  g.fillText((pose.blink?'blink':expr).toUpperCase(),x+6,y+504)
+ }
+}
+window.ready=true
+</script>

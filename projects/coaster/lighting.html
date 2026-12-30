@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><canvas id="sheet" width="1716" height="2280"></canvas>
+<script>
+onunhandledrejection=e=>window.err=String(e.reason)
+async function gallery(){
+  const g=document.querySelector('canvas').getContext('2d')
+  g.fillStyle='#091222';g.fillRect(0,0,1716,2280)
+  const label=(s,x,y,font,color)=>{g.font=font;g.fillStyle=color;g.fillText(s,x,y)}
+  label('THIS SHAPE SAVED ROLLER COASTERS',32,52,'bold 23px sans-serif','#89e4d2')
+  label('Trackside light & weather',29,127,'bold 68px sans-serif','#f5f7ff')
+  label('3D LOOK STUDY    /    07',1351,122,'bold 24px sans-serif','#9cb4ce')
+  const shots=[[5,'Wet platform'],[13,'Loop lights'],[22,'Headlights & asphalt'],[0,'Steel truss'],[8,'Rain & mist'],[19,'Valley light']]
+  for(const [k,[id,name]] of shots.entries()){
+    const img=new Image()
+    img.src='out/s'+String(id).padStart(2,'0')+'.jpg'
+    await img.decode()
+    const x=30+k%3*558,y=164+1048*Math.floor(k/3)
+    g.drawImage(img,x,y,540,960)
+    label(String(id+1).padStart(2,'0'),x,y+1005,'bold 25px monospace','#89e4d2')
+    label(name,x+58,y+1005,'bold 28px sans-serif','#f5f7ff')
+  }
+  window.ready=true
+}
+gallery()
+</script>

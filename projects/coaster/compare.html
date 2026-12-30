@@ -1,0 +1,32 @@
+<!doctype html><meta charset="utf-8"><canvas id="sheet" width="2320" height="4390"></canvas>
+<script>
+onunhandledrejection=e=>window.err=String(e.reason)
+async function load(src){
+  const im=new Image();im.src=src;await im.decode();return im
+}
+async function compare(){
+  const story=await (await fetch('story.json')).json()
+  const count=story.shots.length
+  document.getElementById('sheet').height=142+531*Math.ceil(count/4)
+  const ref=await load('../../reference/ricks-study/coaster_sheet.jpg')
+  const g=document.getElementById('sheet').getContext('2d')
+  g.fillStyle='#101822';g.fillRect(0,0,2320,g.canvas.height)
+  g.fillStyle='#f2f4ff';g.font='bold 41px sans-serif'
+  g.fillText(story.title.toUpperCase(),35,62,1680)
+  g.font='bold 25px sans-serif';g.fillStyle='#99b3d8'
+  g.fillText(count+' SHOTS     •     '+story.duration+' SECONDS',1846,60,420)
+  g.imageSmoothingQuality='high'
+  for(let i=0;i<count;i++){
+    const x=35+i%4*568,y=136+Math.floor(i/4)*531
+    const frame=await load('out/f'+String(i).padStart(2,'0')+'.jpg')
+    g.fillStyle='#73e0c6';g.font='bold 20px sans-serif'
+    g.fillText(String(i+1).padStart(2,'0')+'    FILM',x,y-11)
+    g.fillStyle='#aebed1';g.fillText('REFERENCE',x+278,y-11)
+    g.drawImage(frame,x,y,270,480)
+    const scene=story.shots[i].scene
+    g.drawImage(ref,scene%8*270,Math.floor(scene/8)*480,270,480,x+278,y,270,480)
+  }
+  window.ready=true
+}
+compare()
+</script>

@@ -1,0 +1,15 @@
+---
+name: m5-narration
+description: Produce connected, timed English narration with Supertonic 3 M5 and mix it against a clean soundtrack, or replace a film's existing narration.
+argument-hint: "[project slug and optional video path]"
+---
+
+Read M5.md. Use the following project request.
+
+$ARGUMENTS
+
+1. Preserve supplied recordings when requested. Otherwise use M5 with 12 steps. Group short shots into spoken phrases in narration.json. The first item of each row is its start in seconds. The following start closes that window. Set the last end using story.json duration.
+2. Write contractions, short clauses and words instead of digits. Put a breath only at a natural break. For the same script match spoken and caption text, excluding delivery tags. Run `python studio.py doctor SLUG` to catch stale text.
+3. Run `python studio.py narrate SLUG`. Listen to out/M5.wav. Fix rushed, misread or skipped words in the script. If timing fails, shorten the phrase or change the shot plan. Never trim words. Use the accepted WAV with --voice for both proof and render to freeze a take.
+4. Mix against a clean, authorized bed. Add sound cues at real on-screen impacts, with space through dialogue. Never layer a new voice over the audio of an already voiced film. For new episodes prepare audio/bed.wav separately. With no bed the episode is voice only.
+5. Use `python studio.py voice SLUG --video PATH --voice projects/SLUG/out/M5.wav` only when the existing picture already matches the words. This keeps video packets unchanged. Otherwise use the render path after approval. Inspect the loudness report and listen on a small speaker as available.

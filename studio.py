@@ -1,0 +1,153 @@
+"""Build, preview and render a project with the coaster pipeline."""
+import argparse
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+from datetime import datetime
+
+root = Path(__file__).resolve().parent
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('action', choices=['new','cast','preview','render','check','verify','narrate','voice','sheet','proof','doctor'])
+parser.add_argument('name', nargs='?', default='coaster')
+audio=parser.add_mutually_exclusive_group()
+audio.add_argument('--voice',type=Path,help='Use supplied timed narration instead of M5')
+audio.add_argument('--no-voice',action='store_true',help='Export without narration')
+parser.add_argument('--video',type=Path,help='Existing picture for the voice command')
+args = parser.parse_args()
+if not re.fullmatch('[a-z0-9][a-z0-9_-]*',args.name):
+    parser.error('Use a short project name with letters, digits, hyphens or underscores.')
+project = root / 'projects' / args.name
+sample = root / 'projects' / 'coaster'
+out = project / 'out'
+tools = root / 'tools'
+py = sys.executable
+
+def run(*cmd, width=180, capture=False):
+    print('>', *cmd, flush=True)
+    return subprocess.run(cmd, cwd=project, env={**os.environ,'WIDTH':str(width),'PYTHONUTF8':'1'},
+        check=True, text=True, encoding='utf-8', stdout=subprocess.PIPE if capture else None).stdout
+
+def qa(video):
+    report = run(py,tools/'study/qa_motion.py',video,capture=True)
+    print(report)
+    video.with_suffix('.txt').write_text(report,encoding='utf-8')
+    if 'RESULT: PASS' not in report:
+        raise SystemExit('Motion thresholds failed. Review the report before another render.')
+
+def duration(path):
+    return float(run('ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',path,capture=True))
+
+def build():
+    if args.action=='narrate':
+        run(py,tools/'m5.py')
+        return
+    if args.action=='voice':
+        source=args.video.resolve() if args.video else project/'release'/'coaster-M5-720p.mp4'
+        if not source.is_file():
+            raise SystemExit('Supply --video with a matching video file')
+        print(master(source))
+        return
+    run(py,tools/'build_toon.py',project)
+    run(py,tools/'preview_sheet.py',args.name,out/'poses.png','--poses')
+    if args.action=='verify':
+        run(py,tools/'check_poses.py',out/'poses.png')
+        return
+    run(py,tools/'preview_sheet.py',args.name,out/'characters.png','--cast')
+    if args.action=='cast':
+        return
+    run(py,'export.py')
+    if args.action=='sheet':
+        run(py,'preview_world.py',width=540)
+        print(out/'world.jpg')
+        return
+    run(py,'movie.py')
+    preview=out/'movie180.mp4'
+    qa(preview)
+    run(py,tools/'preview_sheet.py',args.name,out/'comparison.jpg','--compare')
+    if args.action=='proof':
+        print(master(preview))
+        return
+    if args.action=='preview':
+        return
+    run(py,'movie.py',width=720)
+    video=out/'movie720.mp4'
+    target=master(video)
+    qa(target)
+    run(py,tools/'preview_sheet.py',args.name,target.with_suffix('.jpg'),'--compare')
+    print(target)
+
+def master(video):
+    length=duration(video)
+    bed=project/'audio'/'bed.wav'
+    if args.name=='coaster' and not bed.exists():
+        run(py,'mix.py','audio/score.flac','audio/effects.flac')
+        bed=out/'mix.wav'
+    voice=None
+    if not args.no_voice:
+        if args.voice:
+            voice=args.voice.resolve()
+        else:
+            run(py,tools/'m5.py')
+            voice=out/'M5.wav'
+        if abs(duration(voice)-length)>.04:
+            raise SystemExit('Narration and video must match within 40 milliseconds.')
+    target=out/(args.name+datetime.now().strftime('-%Y%m%d-%H%M%S-%f')+'.mp4')
+    cmd=['ffmpeg','-v','error','-n','-i',video]
+    if voice:
+        cmd+=['-i',voice]
+    if bed.exists():
+        cmd+=['-i',bed]
+    if voice and bed.exists():
+        fx=('[1:a]aresample=48000,aformat=channel_layouts=mono,asplit=2[speech][key];'
+            "[key]aeval='if(gt(abs(val(0)),0.004),0.135,0)':c=mono,apad=pad_dur=0.1[gate];"
+            '[2:a]aresample=48000,aformat=channel_layouts=stereo,volume=-3dB,equalizer=f=2400:t=q:w=1:g=-2,apad[bed];'
+            '[bed][gate]sidechaincompress=threshold=0.0135:ratio=10:attack=3:release=510:knee=1:detection=peak[under];'
+            '[speech]pan=stereo|c0=c0|c1=c0[st];[under][st]amix=inputs=2:duration=shortest:normalize=0,'
+            'alimiter=limit=0.89:attack=5:release=80:level=0:latency=1,apad,atrim=duration='+str(length)+'[mix]')
+        cmd+=['-filter_complex',fx,'-map','0:v:0','-map','[mix]']
+    elif voice or bed.exists():
+        cmd+=['-map','0:v:0','-map','1:a:0','-af','apad']
+    else:
+        cmd+=['-map','0:v:0','-an']
+    run(*cmd,'-t',str(length),'-c:v','copy','-c:a','aac','-b:a','192k','-ar','48000','-movflags','+faststart',target)
+    return target
+
+if args.action=='new':
+    project.mkdir(exist_ok=False)
+    (project/'audio').mkdir()
+    for src in sample.iterdir():
+        if src.name!="narration.json" and src.is_file() and (src.suffix in [".py",".html",".js",".json",".md"] or src.name==".gitignore"):
+            shutil.copy2(src,project/src.name.replace('coaster_cast',args.name+'_cast'))
+    story = json.loads((project/'story.json').read_text(encoding='utf-8'))
+    story['title']=args.name
+    for shot in story['shots']:
+        shot.pop('captions',None)
+        shot.pop('caption_seconds',None)
+    (project/'story.json').write_text(json.dumps(story,indent=2)+'\n',encoding='utf8')
+    shutil.copytree(sample/'maps',project/'maps')
+    print('Created a separate editable copy. Replace the storyboard and build the new sets before delivery.',project)
+    sys.exit()
+if not project.is_dir():
+    parser.error('Unknown project')
+for tool in ['ffmpeg','ffprobe']:
+    if not shutil.which(tool):parser.error('Install '+tool+' on PATH')
+out.mkdir(exist_ok=True)
+if args.action=='doctor':
+    run(py,tools/'m5_models.py')
+    run(py,tools/'doctor.py')
+elif args.action=='check':
+    run(py,'-c','import timeline,render,playwright.sync_api,PIL;print(render.ctx.info["GL_RENDERER"],len(timeline.shots),"shots")')
+else:
+    lock=out/'studio.lock'
+    try:
+        lock.mkdir()
+    except FileExistsError:
+        sys.exit('This project is busy. After a crash, check for active jobs before removing '+str(lock))
+    try:
+        build()
+    finally:
+        lock.rmdir()

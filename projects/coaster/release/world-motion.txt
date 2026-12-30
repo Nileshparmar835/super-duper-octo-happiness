@@ -1,0 +1,12 @@
+world-preview-v6.mp4 1889 frames
+PASS  anything moving %               100.00   (target >= 95)
+PASS  local (non-camera) moving %     100.00   (target >= 91)
+PASS  dead frames %                     0.00   (target <= 4.5)
+PASS  longest dead stretch s            0.00   (target <= 0.7)
+PASS  avg moving area %                39.67   (target >= 30)
+PASS  composition change every s        2.17   (target <= 2.2)
+PASS  hard cuts                         0.00   (target <= 2)
+ok    camera roll frames %             65.96   (advisory >= 25)
+ok    pull-back frames %               32.56   (advisory >= 14)
+
+RESULT: PASS

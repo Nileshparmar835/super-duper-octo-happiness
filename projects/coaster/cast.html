@@ -1,0 +1,30 @@
+<!doctype html><meta charset="utf-8"><canvas id="sheet" width="1540" height="1050"></canvas>
+<script>onunhandledrejection=e=>window.err=String(e.reason);onerror=e=>window.err=String(e)</script>
+<script type="module">
+import {portrait} from './web/toon.js'
+const sheet=document.querySelector('#sheet'),g=sheet.getContext('2d')
+const ref=new Image();ref.src='../../reference/ricks-study/coaster_sheet.jpg';await ref.decode()
+g.fillStyle='#101827';g.fillRect(0,0,1540,1050)
+function label(t,x,y,size=24,color='#eff6ff'){
+  g.fillStyle=color;g.font='bold '+size+'px sans-serif';g.fillText(t,x,y)
+}
+label('THE COASTER OWNER',42,74,36)
+label('THE RIVAL',806,74,36)
+for(const [j,role] of ['owner','rival'].entries()){
+ const x=42+j*764
+ const crop=j?[1205,221,118,222]:[656,179,118,265]
+ const height=780,width=height*crop[2]/crop[3]
+ label('REFERENCE',x,139,23,'#b5c7e1')
+ label('REDRAWN',x+361,139,23,'#78e1bf')
+ const draw=portrait(role,j?{expr:'challenge',L:'point',R:'hip',look:-.6}:{expr:'grin',R:'hip'})
+ const boxWidth=347
+ g.fillStyle='#dae6ef';g.fillRect(x,166,boxWidth,780);g.fillRect(x+361,166,boxWidth,780)
+ const fit=Math.min(width,boxWidth)
+ const h=height*fit/width
+ g.drawImage(ref,...crop,x+(boxWidth-fit)/2,166+(height-h)/2,fit,h)
+ const size=j?556:648
+ g.drawImage(draw,x+361+(boxWidth-size*.6)/2-(j?14:6),166+(height-size*1.2)/2-(j?57:38),size*.6,size*1.2)
+}
+label('Source frames 03 and 05     /     Reference crops enlarged for comparison',42,1010,22,'#b5c7e1')
+window.ready=true
+</script>
