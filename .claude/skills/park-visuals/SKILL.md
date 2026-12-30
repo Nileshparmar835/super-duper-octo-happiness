@@ -8,6 +8,8 @@ Use PRODUCTION.md and the requested episode. Work from this brief.
 
 $ARGUMENTS
 
+Read world.json if present. Implement every location and shot with the corresponding scene ID. Document visual departures before approval.
+
 - Compare characters/park-poses.png, projects/coaster/release/characters.png and lighting-v7.jpg. Preserve the owner and rival through the shared parkLead function. Change actor placement and pose in scene.js. Avoid independent horizontal and vertical scale changes.
 - Build real foreground, middle and distant meshes. Add trim, hardware, tactile surfaces and scale cues. Use the cast cards for illustrated people. The reference sheet belongs in compare.html only. Check the front, side and overhead views for gaps beyond the set.
 - Stage motion in scene.js with moving groups and named pivots. Implement each corresponding transform in render.py. Reuse the same geometry and timing for the reflection pass. Check contact with rails and floors throughout travel. Use a deliberate camera move that reveals information.

@@ -34,6 +34,21 @@ Look in projects/coaster/out. Review poses.png, characters.png and world.jpg. Th
 
 After approval use `/short-release SLUG`. Add a GitHub destination only if publication is wanted. For revisions use `/park-visuals SLUG shots 3–6` or `/m5-narration SLUG`. If slash commands are unavailable, instruct the agent to read the corresponding .claude/skills/NAME/SKILL.md and follow it directly.
 
+## Script and environment from a topic
+
+In Claude Code run `/short-director Why do elevators have safety catches? 55 seconds. Show the script, locations and sheet before rendering.` This uses both skills below. For writing only, start with `/script-writer How a mechanical clock keeps time, 50 seconds`. For a setting revision try `/world-builder next-ride Move the demonstration to a dry indoor workshop at dusk. Preserve the narration.`
+
+The agent authors projects/SLUG/episode.json following [this eight-second fictional example](docs/examples/episode.json). Keep sources.md for facts. Each shot names a location and defines action, camera, blocking, motion, sound and exit. Store recurring place details once. Choose the world to match the topic. The existing cast and visual style provide continuity.
+
+Run these commands from the repository root with the studio environment active. The first replaces the reviewed template files. Preserve wanted edits before using it.
+
+```bash
+python tools/plan_episode.py SLUG --write --replace
+python tools/plan_episode.py SLUG
+```
+
+This creates script.txt, story.json, narration.json and world.json. Doctor checks that they match episode.json. Change the plan and rebuild after revisions. The agent still needs to implement and inspect the scenes in 3D. The planner does not synthesize a 3D environment by itself. The manual steps below cover projects without episode.json. For planned projects keep the generated inputs in sync.
+
 ## Build another story
 
 1. Create the folder once with `.\COASTER.bat new next-ride`. Replace the sample text, scenery, camera paths and props. The command copies a starting template. Claude or the artist must author the new episode. Preserve projects/coaster.

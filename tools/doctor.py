@@ -8,6 +8,9 @@ import os
 
 project=Path.cwd()
 root=project.parents[1]
+if (project/'episode.json').exists():
+    from plan_episode import process
+    process(project)
 sys.path.insert(0,str(project))
 from timeline import shots, starts
 from playwright.sync_api import sync_playwright

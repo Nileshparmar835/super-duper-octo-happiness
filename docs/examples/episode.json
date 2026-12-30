@@ -1,0 +1,47 @@
+{
+  "title": "The Lift That Lost Its Rope",
+  "premise": "A fictional miniature lift drops during a tabletop demonstration.",
+  "payoff": "The camera reveals a catch resting on a tooth beside the car.",
+  "duration": 8,
+  "style": "Illustrated actors on a detailed 3D miniature set. Use the M5 series caption styling.",
+  "cast": "The owner, in his usual costume, watches a model car. Keep his hands outside the shaft.",
+  "locations": {
+    "bench": {
+      "place": "A model maker's bench with an open-sided lift tower centered on the work mat",
+      "era": "Present day",
+      "time": "Late afternoon",
+      "weather": "Clear outside, dry interior",
+      "light": "Warm task lamp at camera left, cool window rim from behind",
+      "palette": "Walnut brown, slate blue and a yellow catch",
+      "materials": "Brushed steel guides, painted wood car and braided cord",
+      "foreground": "A blurred caliper frames the lower left",
+      "midground": "The lift runs vertically between two toothed rails, owner to the right",
+      "background": "Out-of-focus drawers and a sunlit workshop window",
+      "atmosphere": "Sparse dust near the window. Keep the cutaway clear and the floor dry.",
+      "ambience": "Quiet room tone and faint clock ticks"
+    }
+  },
+  "shots": [
+    {
+      "scene": 0, "start": 0, "location": "bench",
+      "text": "The rope snaps. The little lift drops.",
+      "captions": ["The rope snaps.", "The little lift", "drops."],
+      "action": "Cord parts above the model car. The car starts down.",
+      "camera": "Begin tight on the fraying cord, then tilt down following the car.",
+      "blocking": "Owner at screen right recoils. Keep both guides visible.",
+      "motion": "Separate cord ends recoil. The car slides vertically without rotating.",
+      "sound": "Dry twang on snaps, then a short slide",
+      "exit": "Follow the car into the next close-up."
+    },
+    {
+      "scene": 1, "start": 3.1, "location": "bench", "new_phrase": true,
+      "text": "But look here. This tiny catch stops it on the very next tooth.",
+      "action": "Yellow catch meets a tooth. The model stops.",
+      "camera": "Match the downward motion, ease to a stop, then push toward the contact point.",
+      "blocking": "Hold the car left of the right rail. Owner leans closer behind it.",
+      "motion": "Pivot the catch outward. Stop travel on contact. Let the loose cord settle.",
+      "sound": "A single metal click on contact, then room tone",
+      "exit": "Hold the tooth and catch together through the final word."
+    }
+  ]
+}

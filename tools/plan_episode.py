@@ -1,0 +1,104 @@
+"""Compile a Claude-authored episode plan into the studio's timed inputs."""
+import argparse
+import json
+import math
+from pathlib import Path
+import re
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def fields(obj, keys, label):
+    require(isinstance(obj, dict), f'{label} must be an object')
+    for key in keys.split():
+        value = obj.get(key)
+        require(isinstance(value, str) and value.strip() and
+                value.strip().lower() not in {'tbd', 'todo', '...'}, f'{label} needs {key}')
+
+
+def number(value):
+    return type(value) in (int, float) and math.isfinite(value)
+
+
+def compile_plan(plan):
+    fields(plan, 'title premise payoff style cast', 'Episode')
+    duration = plan.get('duration')
+    require(number(duration) and duration > 0, 'Specify duration in seconds')
+    sets = plan.get('locations')
+    require(isinstance(sets, dict) and sets, 'Declare locations')
+    for name, loc in sets.items():
+        require(name.strip(), 'Empty location ID')
+        fields(loc, 'place era time weather light palette materials foreground midground background atmosphere ambience', name)
+    beats = plan.get('shots')
+    require(isinstance(beats, list) and 1 <= len(beats) <= 32, 'Use 1–32 shots')
+    story, lines, cues, ids = [], [], [], set()
+    for i, beat in enumerate(beats):
+        label = f'Shot {i+1}'
+        fields(beat, 'location text action camera blocking motion sound exit', label)
+        scene, start = beat.get('scene'), beat.get('start')
+        require(type(scene) is int and 0 <= scene <= 31 and scene not in ids, label+' needs a unique scene ID 0–31')
+        ids.add(scene)
+        require(beat['location'] in sets, label+' references an unknown location')
+        require(number(start) and (i > 0 or start == 0), label+' needs a start time, beginning at zero')
+        shot = dict(scene=scene, start=start, text=beat['text'])
+        if 'captions' in beat:
+            parts = beat['captions']
+            require(isinstance(parts, list) and all(isinstance(p,str) and p.strip() for p in parts)
+                    and ' '.join(parts) == beat['text'], label+' captions must match speech')
+            shot['captions'] = parts
+        story.append(shot)
+        require(type(beat.get('new_phrase', False)) is bool, label+' new_phrase must be boolean')
+        if not i or beat.get('new_phrase'):
+            lines.append([start, beat['text']])
+        else:
+            lines[-1][1] += ' ' + beat['text']
+        cues.append({k:v for k,v in beat.items() if k not in ('captions','new_phrase')})
+    for i, (shot, end) in enumerate(zip(story, [s['start'] for s in story[1:]]+[duration])):
+        start = shot['start']
+        require(round(end*30)-round(start*30) >= 10, f'Shot {i+1} needs at least ten frames')
+        cues[i]['end'] = end
+        if 'caption_seconds' in beats[i]:
+            t = beats[i]['caption_seconds']
+            require(number(t) and 0 < t <= end-start+.001, f'Shot {i+1} invalid caption_seconds')
+            shot['caption_seconds'] = t
+    world = {k:v for k,v in plan.items() if k != 'shots'}
+    world['shots'] = cues
+    return {'story.json':dict(title=plan['title'], duration=duration, shots=story),
+            'narration.json':lines, 'world.json':world,
+            'script.txt':'\n\n'.join(row[1] for row in lines)+'\n'}
+
+
+def process(folder, write=False, replace=False):
+    outputs = compile_plan(json.loads((folder/'episode.json').read_text(encoding='utf-8')))
+    changes = {}
+    for name, obj in outputs.items():
+        path = folder/name
+        data = obj if isinstance(obj,str) else json.dumps(obj, ensure_ascii=False, indent=2)+'\n'
+        if not path.exists() or path.read_text(encoding='utf-8') != data:
+            changes[path] = data
+    if changes:
+        names = ', '.join(p.name for p in changes)
+        require(write, 'Missing or stale outputs. Rebuild from episode.json after review: '+names)
+        require(replace or not any(p.exists() for p in changes), 'Review existing files before --replace: '+names)
+        for path, data in changes.items():
+            path.write_text(data, encoding='utf-8')
+    print('Plan verified:',len(outputs['story.json']['shots']),'shots,',len(outputs['narration.json']),'voice passages')
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('slug')
+    parser.add_argument('--write', action='store_true')
+    parser.add_argument('--replace', action='store_true', help='Replace reviewed generated outputs')
+    args = parser.parse_args()
+    if not re.fullmatch('[a-z0-9][a-z0-9_-]*',args.slug) or args.slug=='coaster':
+        parser.error('Choose a new episode slug. The coaster baseline is protected.')
+    try:
+        process(ROOT/'projects'/args.slug, args.write, args.replace)
+    except (OSError, ValueError) as error:
+        parser.error(str(error))

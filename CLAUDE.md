@@ -4,7 +4,7 @@
 
 For this series use PRODUCTION.md and M5.md wherever legacy examples differ. The current baseline is projects/coaster/release/coaster-M5-720p.mp4. Use its saved M5-master.wav for exact narration. Keep earlier releases for comparison.
 
-Project workflows live under .claude/skills. Read short-director/SKILL.md for a new brief, park-visuals/SKILL.md for staging, m5-narration/SKILL.md for sound and short-release/SKILL.md for delivery. Run the project virtual environment from the repo root. Show the sheet and narrated proof before final rendering when review is requested.
+Project workflows live under .claude/skills. Read short-director/SKILL.md for a new brief, script-writer/SKILL.md for dialogue and timing, world-builder/SKILL.md for the setting and each shot, park-visuals/SKILL.md for staging, m5-narration/SKILL.md for sound and short-release/SKILL.md for delivery. Run the project virtual environment from the repo root. Show the sheet and narrated proof before final rendering when review is requested.
 
 Read M5.md first. M5 is the selected narrator for this series. Use python studio.py narrate to check the voice before the final. Use python studio.py voice for the existing film. Do not layer narration on a previously voiced soundtrack.
 Start with the version 7 lighting and weather section of projects/coaster/README.md. Check release/lighting-v7.jpg and release/lighting-reel.mp4 before the full motion preview. Keep the illustrated cast. For new scenes adapt the material rules, weather shot IDs, lamp positions, wet plane height and timing to the actual new set. Review reflections and avoid covering the cast with rain. The source runs these effects at render time.

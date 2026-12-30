@@ -8,6 +8,8 @@ Read M5.md. Use the following project request.
 
 $ARGUMENTS
 
+When episode.json exists, edit its text, starts and new_phrase flags. Recompile with tools/plan_episode.py after review. Direct changes to generated files will fail the consistency check.
+
 1. Preserve supplied recordings when requested. Otherwise use M5 with 12 steps. Group short shots into spoken phrases in narration.json. The first item of each row is its start in seconds. The following start closes that window. Set the last end using story.json duration.
 2. Write contractions, short clauses and words instead of digits. Put a breath only at a natural break. For the same script match spoken and caption text, excluding delivery tags. Run `python studio.py doctor SLUG` to catch stale text.
 3. Run `python studio.py narrate SLUG`. Listen to out/M5.wav. Fix rushed, misread or skipped words in the script. If timing fails, shorten the phrase or change the shot plan. Never trim words. Use the accepted WAV with --voice for both proof and render to freeze a take.

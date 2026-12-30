@@ -4,7 +4,7 @@
 
 For this series use PRODUCTION.md and M5.md wherever legacy examples differ. The current baseline is projects/coaster/release/coaster-M5-720p.mp4. Use its saved M5-master.wav for exact narration. Keep earlier releases for comparison.
 
-Project workflows live under .claude/skills. Read short-director/SKILL.md for a new brief, park-visuals/SKILL.md for staging, m5-narration/SKILL.md for sound and short-release/SKILL.md for delivery. Run the project virtual environment from the repo root. Show the sheet and narrated proof before final rendering when review is requested.
+Project workflows live under .claude/skills. Read short-director/SKILL.md for a new brief, script-writer/SKILL.md for dialogue and timing, world-builder/SKILL.md for the setting and each shot, park-visuals/SKILL.md for staging, m5-narration/SKILL.md for sound and short-release/SKILL.md for delivery. Run the project virtual environment from the repo root. Show the sheet and narrated proof before final rendering when review is requested.
 
 **Selected narrator** · [Final M5 film](projects/coaster/release/coaster-M5-720p.mp4) · [M5 setup and voice commands](M5.md)
 
