@@ -22,7 +22,7 @@ def paths(project, narrator=RYAN):
     return project/'out'/(narrator+'.wav'), project/'audio'/('M5-master.wav' if narrator=='M5' else 'Qwen3-Ryan.wav')
 
 
-def signature(project, narrator=RYAN):
+def signature(project, narrator=RYAN, model_sha256=None):
     story = read(project/'story.json')
     narration = project/'narration.json'
     if not narration.exists():
@@ -36,6 +36,8 @@ def signature(project, narrator=RYAN):
                [[s['start'],s['text']] for s in story['shots']]]
     if narrator==RYAN:
         payload[0]='Qwen3-TTS-1.7B-Q5_K/ryan/en'
+        if model_sha256 and model_sha256!='c75ace85fa79a897d2b0f6fa05aa9e5ffd6abb869e556f7cf66b35cf87ad12f1':
+            payload[0]='Qwen3-TTS-1.7B/ryan/en/'+model_sha256
         spec=project/'ryan.json'
         payload.append(read(spec) if spec.exists() else {})
         cues=[[s['start'],s.get('tone'),s.get('beat')] for s in story['shots'] if 'tone' in s or 'beat' in s]
@@ -45,7 +47,7 @@ def signature(project, narrator=RYAN):
 
 def stamp(project, wav, **extra):
     narrator='M5' if wav.name.startswith('M5') else RYAN
-    data = {'voice':narrator,'input':signature(project,narrator),'audio':digest(wav),**extra}
+    data = {'voice':narrator,'input':signature(project,narrator,extra.get("model_sha256")),'audio':digest(wav),**extra}
     wav.with_suffix('.json').write_text(json.dumps(data,indent=2)+'\n',encoding='utf-8')
 
 
@@ -55,7 +57,7 @@ def validate(project, wav):
         raise ValueError(f'Missing voice take or receipt for {wav}. Run narrate and review it.')
     record = read(receipt)
     narrator='M5' if wav.name.startswith('M5') else RYAN
-    if record.get('voice')!=narrator or record.get('input')!=signature(project,narrator) or record.get('audio')!=digest(wav):
+    if record.get('voice')!=narrator or record.get('input')!=signature(project,narrator,record.get("model_sha256")) or record.get('audio')!=digest(wav):
         raise ValueError('Voice take or script changed. Run narrate, listen and use lock-voice again.')
     return record
 

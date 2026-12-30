@@ -163,7 +163,10 @@ for tool in ['ffmpeg','ffprobe']:
     if not shutil.which(tool):parser.error('Install '+tool+' on PATH')
 out.mkdir(exist_ok=True)
 if args.action=='doctor':
-    run(py,tools/('ryan_setup.py' if narrator==series_style.RYAN else 'm5_models.py'))
+    if narrator==series_style.RYAN and os.getenv('RYAN_BUNDLED')=='1':
+        run(py,root/'qwen3-tts'/'ryan.py','--prepare')
+    else:
+        run(py,tools/('ryan_setup.py' if narrator==series_style.RYAN else 'm5_models.py'))
     run(py,tools/'doctor.py')
 elif args.action=='check':
     run(py,'-c','import timeline,render,playwright.sync_api,PIL;print(render.ctx.info["GL_RENDERER"],len(timeline.shots),"shots")')

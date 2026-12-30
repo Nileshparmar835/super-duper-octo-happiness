@@ -1,5 +1,7 @@
 # Ricks Clips Style Kit
 
+**[Use the included Qwen3 Ryan model](docs/BUNDLED-RYAN.md)** · For new episodes with the full 1.7B weights, set `RYAN_BUNDLED=1` before setup and narration. Keep that setting in new terminals. With it unset, the original Q5_K workflow remains available.
+
 **[Qwen3-TTS Ryan film](projects/coaster/release/Coaster-Qwen3-Ryan.mp4)** · [Clean Ryan narration](projects/coaster/audio/Qwen3-Ryan.wav) · [Rebuild instructions](docs/QWEN-RYAN.md)
 
 Use Qwen3-TTS Ryan for every new episode, including technical explainers. Keep the same warm, energetic English delivery as the approved coaster film. Only switch narrators on explicit request.

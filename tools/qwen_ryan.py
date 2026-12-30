@@ -1,5 +1,7 @@
 """Generate timed Qwen3-TTS Ryan passages and master the reviewed performance."""
 import argparse
+import os
+import sys
 import hashlib
 import json
 import re
@@ -52,7 +54,14 @@ def tempo(y,k):
 
 def synth(args,project,work,lines,duration):
     spec=json.loads((project/'ryan.json').read_text()) if (project/'ryan.json').exists() else {}
-    if hashlib.file_digest(args.model.open('rb'),'sha256').hexdigest()!=MODEL_SHA:
+    model_id=MODEL_SHA
+    loaded=None
+    if args.bundled:
+        sys.path.insert(0,str(ROOT/'qwen3-tts'))
+        import ryan
+        ryan.restore()
+        model_id=json.loads((ryan.ROOT/'checksums.json').read_text())['customvoice-1.7b/model.safetensors']
+    elif hashlib.file_digest(args.model.open('rb'),'sha256').hexdigest()!=MODEL_SHA:
         raise ValueError('Expected the speech.cpp Q5_K 1.7B CustomVoice model')
     story=json.loads((project/'story.json').read_text(encoding='utf8'))
     for i,row in enumerate(lines):
@@ -69,14 +78,20 @@ def synth(args,project,work,lines,duration):
         direction=performance['direction']
         seed=cfg.get('seed',row[3] if len(row)>3 else 4710+j)
         dest=work/f'{j:02}.wav'
-        config=dict(text=text,seed=seed,direction=direction,model=MODEL_SHA)
+        config=dict(text=text,seed=seed,direction=direction,model=model_id)
         record=dest.with_suffix('.json')
         if not dest.exists() or not record.exists() or json.loads(record.read_text())!=config:
             start=time.time()
             tmp=dest.with_suffix('.new.wav')
-            sp.run([args.speech,'tts',args.model,'--voice','ryan','--language','en','--device','cpu',
-                    '--threads',str(args.threads),'--instructions',direction,'--temperature','0.75',
-                    '--seed',str(seed),'--max-seconds',str(max(8,window*2)),'-o',tmp,text],check=True)
+            if args.bundled:
+                if loaded is None:
+                    loaded=ryan.load_model('auto')
+                takes=list(ryan.plan([dict(text=text,direction=direction,seed=seed,pause_ms=0)],seed))
+                ryan.render(takes,tmp,'auto',model=loaded)
+            else:
+                sp.run([args.speech,'tts',args.model,'--voice','ryan','--language','en','--device','cpu',
+                        '--threads',str(args.threads),'--instructions',direction,'--temperature','0.75',
+                        '--seed',str(seed),'--max-seconds',str(max(8,window*2)),'-o',tmp,text],check=True)
             clean(read(tmp))
             tmp.replace(dest)
             record.write_text(json.dumps(config,indent=2))
@@ -118,12 +133,14 @@ def master(project,work,lines,duration):
     for entry,row in zip(stats,lines):
         cfg=json.loads((work/f"{entry['line']:02}.json").read_text())
         passages.append(dict(tone=entry['tone'],start=row[0],text=row[1],rate=entry['speed'],gap_seconds=entry['gap'],seed=cfg['seed']))
-    stamp(project,dest,passages=passages)
+    stamp(project,dest,passages=passages,model_sha256=cfg["model"])
     print(dest)
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('project',nargs='?',default='coaster')
+    p.add_argument('--bundled',action='store_true',default=os.getenv('RYAN_BUNDLED')=='1',
+                   help='Read local CustomVoice weights instead of downloading GGUF')
     p.add_argument('--model',type=Path)
     p.add_argument('--speech')
     p.add_argument('--threads',type=int,default=6)
@@ -133,7 +150,7 @@ if __name__=='__main__':
     project=ROOT/'projects'/args.project
     from series_style import signature
     signature(project)
-    if args.model is None:
+    if not args.bundled and args.model is None:
         from ryan_setup import prepare
         binary,args.model=prepare()
         args.speech=args.speech or binary

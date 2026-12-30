@@ -1,5 +1,7 @@
 # Working in this repo (instructions for the agent)
 
+**[Use the included Qwen3 Ryan model](docs/BUNDLED-RYAN.md)** · For new episodes with the full 1.7B weights, set `RYAN_BUNDLED=1` before setup and narration. Keep that setting in new terminals. With it unset, the original Q5_K workflow remains available.
+
 **[Voice and character workflow](docs/VOICE-AND-CAST.md)** takes precedence for this series. Use the selected Qwen3-TTS Ryan voice, audition connected phrases, then lock the reviewed take. Keep the same owner and rival designs across new worlds. Check the actual shots before release.
 
 ## Coaster series workflow

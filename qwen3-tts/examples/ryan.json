@@ -1,0 +1,6 @@
+[
+  {"tone":"hook","text":"Which of these signs is bigger?","pause_ms":230},
+  {"tone":"suspense","text":"They look the same, right? Watch what happens when we move.","pause_ms":310},
+  {"tone":"reveal","text":"There! The blue sign was twice as far away.","pause_ms":220},
+  {"tone":"payoff","text":"Put them side by side, and it's twice as wide.","pause_ms":300}
+]

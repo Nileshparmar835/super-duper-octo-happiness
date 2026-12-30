@@ -1,0 +1,4 @@
+-r requirements-studio-common.txt
+-r qwen3-tts/requirements-ryan.txt
+# Gradio 6.17.3 requires Pillow below 13.
+pillow==12.3.0

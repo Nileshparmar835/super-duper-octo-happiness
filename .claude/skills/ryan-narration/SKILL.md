@@ -4,7 +4,7 @@ description: Produce connected, timed English narration with Qwen3-TTS Ryan and 
 argument-hint: "[project slug and optional video path]"
 ---
 
-Read docs/QWEN-RYAN.md. Use the following project request.
+Read docs/BUNDLED-RYAN.md and docs/QWEN-RYAN.md. Prefer the included full Ryan model for new projects on capable machines. Set RYAN_BUNDLED=1 for setup, doctor and narration. For the approved lower-memory Q5_K runtime leave it unset. Mention the runtime used. Never change the speaker silently. Keep standalone ryan.py scripts separate from studio narration.json. Use the following project request.
 
 $ARGUMENTS
 

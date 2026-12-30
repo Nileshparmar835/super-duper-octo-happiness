@@ -1,0 +1,3 @@
+/customvoice-1.7b/model.safetensors
+/tokenizer/model.safetensors
+/customvoice-1.7b/speech_tokenizer/model.safetensors

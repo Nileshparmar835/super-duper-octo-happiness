@@ -1,5 +1,7 @@
 # Qwen3-TTS Ryan edition
 
+**[Use the included Qwen3 Ryan model](BUNDLED-RYAN.md)** · For new episodes with the full 1.7B weights, set `RYAN_BUNDLED=1` before setup and narration. Keep that setting in new terminals. With it unset, the original Q5_K workflow remains available.
+
 The approved default English mix uses the existing 63-second picture and the original clean score and effects stems. M5 stays available. The narration WAV and corresponding JSON timing report are in projects/coaster/audio. No cloud API or voice cloning is required.
 
 ## Default for all future videos

@@ -1,5 +1,7 @@
 # Keep the selected voice and cast
 
+**[Use the included Qwen3 Ryan model](BUNDLED-RYAN.md)** · For new episodes with the full 1.7B weights, set `RYAN_BUNDLED=1` before setup and narration. Keep that setting in new terminals. With it unset, the original Q5_K workflow remains available.
+
 Start with the [clean Ryan performance](../projects/coaster/audio/Qwen3-Ryan.wav), [finished mix](../projects/coaster/release/Coaster-Qwen3-Ryan.mp4) and [twelve approved poses](../characters/park-poses.png). Use the clean voice file to judge delivery. The music, sound effects and compression in the finished video change how it sounds.
 
 ## Direct the performance
