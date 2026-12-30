@@ -55,7 +55,7 @@ class SeriesTests(unittest.TestCase):
         src['shots'][0].update(rate=.99,seed=35)
         data=compile_plan(src)
         self.assertEqual(data['narration.json'][0][2:],[.99,35])
-        self.assertEqual(data['story.json']['lead_roles'],['owner'])
+        self.assertEqual(data['story.json']['lead_roles'],['engineer'])
         src['shots'][0]['rate']=1.3
         with self.assertRaises(ValueError):compile_plan(src)
 

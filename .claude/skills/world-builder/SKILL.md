@@ -4,7 +4,7 @@ description: Define topic-specific locations, era, weather, lighting, 3D layers,
 argument-hint: "[project slug and optional visual brief]"
 ---
 
-**[Every new episode needs an original cast and world](../../../docs/NEW-DESIGNS.md)**. Keep Ryan and the series visual style. Design new people and a topic-specific 3D set. Run `cast`, inspect the sheet, then `lock-cast` before `verify`. The coaster characters and locations are reference material only.
+**[Let the script decide the cast and world](../../../docs/NEW-DESIGNS.md)**. Keep Ryan and the series visual style. Choose any characters the script needs, or none. Build an original 3D setting. Run `cast`, inspect the sheet, then `lock-cast` before `verify`. The coaster characters and locations are reference material only.
 
 Read docs/RYAN-DIRECTION.md for the series style, automatic expression and complete delivery checks. Preserve the approved cast, 3D visual treatment and Ryan performance across the episode.
 
@@ -12,7 +12,7 @@ Read docs/SERIES-LOOK.md, docs/08_SET_QUALITY_STUDY.md and docs/examples/episode
 
 $ARGUMENTS
 
-Follow docs/VOICE-AND-CAST.md for the Ryan audition, locked audio and episode lead checks. Design new lead characters for each story, including technical videos. Use lead_roles explicitly for a two-lead plan.
+Follow docs/VOICE-AND-CAST.md for the Ryan audition, locked audio and episode lead checks. Choose the cast after writing the script. List only needed portrait roles in lead_roles. Use [] for mesh-only subjects or actor-free scenes.
 
 1. Read projects/SLUG/episode.json, sources.md and the creative brief. If there is only a topic, use script-writer steps 1–5 first. Keep approved dialogue. Map each spoken event to a visible cause, actor, object and place. Decide where an establishing view, close-up, cutaway or change of scale makes the explanation clearer.
 2. Define style and cast once. Preserve the approved illustrated faces, line work, palette relationships and caption style. Choose clothing, machinery, buildings, signs and props appropriate to the period. Mark any deliberate schematic simplification. Establish a consistent scale, travel direction and landmarks.

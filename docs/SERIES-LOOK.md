@@ -1,12 +1,12 @@
 # The coaster visual recipe
 
-**[Every new episode needs an original cast and world](../docs/NEW-DESIGNS.md)**. Keep Ryan and the series visual style. Design new people and a topic-specific 3D set. Run `cast`, inspect the sheet, then `lock-cast` before `verify`. The coaster characters and locations are reference material only.
+**[Let the script decide the cast and world](../docs/NEW-DESIGNS.md)**. Keep Ryan and the series visual style. Choose any characters the script needs, or none. Build an original 3D setting. Run `cast`, inspect the sheet, then `lock-cast` before `verify`. The coaster characters and locations are reference material only.
 
 Use projects/coaster as the working example. Review release/world-M5.jpg from left to right. Each pair shows the studio film and a study frame. Compare the silhouette first, then depth, lighting, motion and captions. Keep the study images out of final frames.
 
 ## Stage the action
 
-- Start close on the new lead against a distinctive landmark. Keep face proportions, line weight and uniform scaling. Compare against this episode’s approved-poses.png.
+- Start close on the subject against a distinctive landmark. Keep face proportions, line weight and uniform scaling. Compare against this episode’s approved-poses.png.
 - In scene.js put a near rail or tool in front, the actor or moving car in the middle, and a full horizon behind. Continue the scaffolding beyond the frame. Keep the crane, crowd clusters, booths and fairground lights readable at phone size. Use fewer high-contrast details behind faces. Check the world from both travel directions.
 - For a different subject replace each old landmark with something that establishes scale and explains the action. Use different depths for foreground occlusion, action and skyline. Give supports thickness, bevels, bracing and visible anchors. Keep elevated objects connected to their bases.
 - Name and group moving pieces in scene.js. Match their pivot in render.py. A wheel turns at its axle. A car follows the rail tangent. A hook swings at the cable attachment. For the station see scenes 5–6 and the test transform. For the loop see ride in 18–20, 26–27 and 29–30. Review entrance and exit poses in addition to the midpoint.

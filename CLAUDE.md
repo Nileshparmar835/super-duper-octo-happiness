@@ -1,6 +1,6 @@
 # Produce a short from this repository
 
-**[Every new episode needs an original cast and world](docs/NEW-DESIGNS.md)**. Keep Ryan and the series visual style. Design new people and a topic-specific 3D set. Run `cast`, inspect the sheet, then `lock-cast` before `verify`. The coaster characters and locations are reference material only.
+**[Let the script decide the cast and world](docs/NEW-DESIGNS.md)**. Keep Ryan and the series visual style. Choose any characters the script needs, or none. Build an original 3D setting. Run `cast`, inspect the sheet, then `lock-cast` before `verify`. The coaster characters and locations are reference material only.
 
 **[Automatic Ryan delivery and complete video workflow](docs/RYAN-DIRECTION.md)** · Use this for new series episodes. Leave tone unset for automatic expression, review the directions against the script and keep the approved Ryan voice, episode-specific cast and visual style through final export.
 
@@ -10,7 +10,7 @@
 
 Use Qwen3-TTS Ryan for every new episode, including technical explainers. Keep the same warm, energetic English delivery as the approved coaster film. Only switch narrators on explicit request.
 
-**[Voice and character workflow](docs/VOICE-AND-CAST.md)** takes precedence for this series. Use the selected Qwen3-TTS Ryan voice, audition connected phrases, then lock the reviewed take. Create new characters for each project and keep their designs consistent within it. Check the actual shots before release.
+**[Voice and character workflow](docs/VOICE-AND-CAST.md)** takes precedence for this series. Use the selected Qwen3-TTS Ryan voice, audition connected phrases, then lock the reviewed take. Choose only the characters the script needs and keep their designs consistent within the episode. Check the actual shots before release.
 
 **[Technical and educational videos](docs/TECHNICAL.md)** · [Example 3D sheet](docs/examples/perspective/sheet.jpg)
 
@@ -42,7 +42,7 @@ Open projects/coaster/release/characters.png, coaster-comparison-v5.jpg and coas
 
 ## Produce another episode
 
-Run python studio.py new my-story. This creates a separate editable copy with a generated cast and a placeholder shot library. Read projects/coaster/README.md. The clone starts as the example. It does not invent or stage another story automatically. Work inside projects/my-story.
+Run python studio.py new my-story. This creates a separate editable copy with an empty cast and a placeholder shot library. Read projects/coaster/README.md. The clone starts as the example. It does not invent or stage another story automatically. Work inside projects/my-story.
 
 - Rewrite story.json with the title, duration and ordered shots. Each shot has start in seconds, a numeric scene ID and spoken text. Use the approved narration to set times. Do not leave the example captions behind. Keep an action and a camera move for every clause. Use small caption groups and check their spoken alignment.
 - Build the new setting in technical.js and its motion in render.py. Replace every sample shot.
@@ -62,4 +62,4 @@ For an offline handoff use `python tools/package_studio.py origin/main ../studio
 
 ## Starter prompt for another episode
 
-> Create a new 9:16 episode about [TOPIC] using this repository. Read CLAUDE.md and the coaster setup guide first. Create new people, costumes, silhouettes and a unique world for this script. Create a new project, review its cast, lock it and verify the 12 poses. Write an original timed script, stage its actions in 3D and build a camera path for each scene. Replace the sample's sets and captions wherever the story changes. Use only my approved narration if supplied and make a fresh audio bed for this episode. Show the character sheet and a contact sheet of every new shot first. Wait for my feedback before rendering the final. Then check the finished video, preserve the editable project and publish the requested changes to [REPOSITORY URL] using signed-in Git. Verify the remote commit and list anything that differs from the brief.
+> Create a new 9:16 episode about [TOPIC] using this repository. Read CLAUDE.md and the coaster setup guide first. Choose the cast from the script, including no characters when appropriate. Build a unique world. Create a new project, review its cast, lock it and verify six poses per portrait when applicable. Write an original timed script, stage its actions in 3D and build a camera path for each scene. Replace the sample's sets and captions wherever the story changes. Use only my approved narration if supplied and make a fresh audio bed for this episode. Show the character sheet and a contact sheet of every new shot first. Wait for my feedback before rendering the final. Then check the finished video, preserve the editable project and publish the requested changes to [REPOSITORY URL] using signed-in Git. Verify the remote commit and list anything that differs from the brief.

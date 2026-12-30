@@ -16,15 +16,51 @@ class EpisodeDesign(unittest.TestCase):
             for name in ("poses.html", "compare.html"):
                 (folder / name).write_text("")
             design.initialize(folder)
+            self.assertEqual(design.read(folder / "cast.json"), {})
+            (folder / "cast.json").write_text(
+                json.dumps(design.make_cast(folder, ["welder"]))
+            )
 
     def test_cast(self):
         for folder in (self.a, self.b):
             design.check_cast(folder)
         actors = design.read(self.a / "cast.json")
-        actors["owner"]["top"] = "#000000"
+        actors["welder"]["top"] = "#000000"
         (self.b / "cast.json").write_text(json.dumps(actors))
         with self.assertRaisesRegex(ValueError, "Repeated character"):
             design.check_cast(self.b)
+
+    def test_script_roles(self):
+        from plan_episode import ROOT, process
+
+        episode = design.read(ROOT / "docs/examples/episode.json")
+        for roles in (
+            [],
+            ["owl"],
+            ["owl", "engineer", "星"],
+            [f"crew-{n}" for n in range(10)],
+        ):
+            episode["lead_roles"] = roles
+            (self.a / "episode.json").write_text(json.dumps(episode))
+            process(self.a, True, True)
+            actors = design.read(self.a / "cast.json")
+            self.assertEqual(list(actors), roles)
+            design.check_cast(self.a)
+            if "owl" in roles:
+                actors["owl"] = {"design": "nightOwl"}
+                (self.a / "cast.json").write_text(json.dumps(actors))
+                process(self.a)
+                self.assertEqual(design.make_cast(self.a, roles)["owl"], actors["owl"])
+
+    def test_no_required_character(self):
+        from plan_episode import ROOT, compile_plan
+
+        episode = design.read(ROOT / "docs/examples/episode.json")
+        del episode["lead_roles"], episode["cast"]
+        self.assertEqual(compile_plan(episode)["story.json"]["lead_roles"], [])
+        episode.update(cast="Birds", lead_roles=["owl", "owl"])
+        with self.assertRaises(ValueError):
+            compile_plan(episode)
 
     def test_set(self):
         with self.assertRaises(ValueError):

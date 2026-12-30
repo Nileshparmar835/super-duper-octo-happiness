@@ -4,7 +4,7 @@ description: Stage or revise 3D scenes, camera movement, illustrated actors, mat
 argument-hint: "[episode slug and shot numbers]"
 ---
 
-**[Every new episode needs an original cast and world](../../../docs/NEW-DESIGNS.md)**. Keep Ryan and the series visual style. Design new people and a topic-specific 3D set. Run `cast`, inspect the sheet, then `lock-cast` before `verify`. The coaster characters and locations are reference material only.
+**[Let the script decide the cast and world](../../../docs/NEW-DESIGNS.md)**. Keep Ryan and the series visual style. Choose any characters the script needs, or none. Build an original 3D setting. Run `cast`, inspect the sheet, then `lock-cast` before `verify`. The coaster characters and locations are reference material only.
 
 Read docs/RYAN-DIRECTION.md for the series style, automatic expression and complete delivery checks. Preserve the approved cast, 3D visual treatment and Ryan performance across the episode.
 
@@ -12,7 +12,7 @@ Use PRODUCTION.md and the requested episode. Work from this brief.
 
 $ARGUMENTS
 
-Follow docs/VOICE-AND-CAST.md for the Ryan audition, locked audio and episode lead checks. Design new lead characters for each story, including technical videos. Use lead_roles explicitly for a two-lead plan.
+Follow docs/VOICE-AND-CAST.md for the Ryan audition, locked audio and episode lead checks. Choose the cast after writing the script. List only needed portrait roles in lead_roles. Use [] for mesh-only subjects or actor-free scenes.
 
 Read world.json if present. Implement every location and shot with the corresponding scene ID. Document visual departures before approval.
 

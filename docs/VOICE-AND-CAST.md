@@ -1,6 +1,6 @@
 # Keep the selected voice and cast
 
-**[Every new episode needs an original cast and world](../docs/NEW-DESIGNS.md)**. Keep Ryan and the series visual style. Design new people and a topic-specific 3D set. Run `cast`, inspect the sheet, then `lock-cast` before `verify`. The coaster characters and locations are reference material only.
+**[Let the script decide the cast and world](../docs/NEW-DESIGNS.md)**. Keep Ryan and the series visual style. Choose any characters the script needs, or none. Build an original 3D setting. Run `cast`, inspect the sheet, then `lock-cast` before `verify`. The coaster characters and locations are reference material only.
 
 **[Use the included Qwen3 Ryan model](BUNDLED-RYAN.md)** · For new episodes with the full 1.7B weights, set `RYAN_BUNDLED=1` before setup and narration. Keep that setting in new terminals. With it unset, the original Q5_K workflow remains available.
 
@@ -41,7 +41,7 @@ For an existing film, `python studio.py voice SLUG --video PATH` reuses the lock
 
 ## Match the actors in the film
 
-- Use a new lead for every video. Set lead_roles to ["owner"] or ["owner","rival"] for the characters in cast.json.
-- In technical.js use `actor('owner', 0, 0, 0, 'think', {R:'hip'}, 1)` with coordinates adapted to the set. Stage the rival with the same helper. Keep recognizable clothing, silhouette, hands, eyes, brow and line weight. Uniform scale keeps the 1:2 portrait proportions. Keep the face visible beyond the lower captions.
-- Run the sheet first. Compare opening, reaction and reveal with the twelve poses. Inspect out/cast-report.json for actual roles by scene. Check the visible result for occlusion, size and action. The automatic check verifies the portrait sheet, exported actor metadata, frame count per expression set and proportions. It cannot determine if a person is hidden behind another object.
+- Set lead_roles from the script. For example, use ["courier"], ["fox","raven","owl"] or []. There are no required roles.
+- In technical.js use `actor('courier', 0, 0, 0, 'think', {R:'hip'}, 1)` with coordinates adapted to the set. Use the exact role name from cast.json. For a 3D subject, model it directly in technical.js. Keep recognizable clothing, silhouette, hands, eyes, brow and line weight. Uniform scale keeps the 1:2 portrait proportions. Keep the face visible beyond the lower captions.
+- Run the sheet first. Compare opening, reaction and reveal with the approved poses for each declared portrait. Inspect out/cast-report.json for actual roles by scene. Check the visible result for occlusion, size and action. The automatic check verifies the portrait sheet, exported actor metadata, frame count per expression set and proportions. It cannot determine if a person is hidden behind another object.
 - For a mismatched existing film, obtain the exact MP4 and editable episode. A voice-only remux cannot repair faces, expressions or timing burned into the picture. Rebuild the affected scenes before rendering.

@@ -103,18 +103,17 @@ def choose(project, final=False, narrator=RYAN):
 
 def check_cast(project):
     story=read(project/'story.json')
-    required=story.get('lead_roles',['owner'])
-    if not isinstance(required,list) or any(r not in ('owner','rival') for r in required):
-        raise ValueError('lead_roles must list owner, rival, both or neither.')
     fresh=(project/'cast.json').exists()
+    required=story.get('lead_roles',[] if fresh else ['owner'])
+    if not isinstance(required,list) or any(not isinstance(r,str) or not r.strip() for r in required):
+        raise ValueError('lead_roles must list the script roles.')
     if fresh:
         if __package__:
             from . import episode_design
         else:
             import episode_design
+        episode_design.check_cast(project)
         fingerprints=set()
-    if fresh and not required:
-        raise ValueError('New episodes need at least one original lead.')
     seen=set()
     report=[]
     for shot in story['shots']:
@@ -128,7 +127,11 @@ def check_cast(project):
         roles=[]
         for group in data['groups']:
             role=(group.get('cast') or {}).get('role')
-            if role not in ('owner','rival'):
+            if role is None:
+                continue
+            if role not in required:
+                if fresh:
+                    raise ValueError(f'Scene {scene} has undeclared actor {role}')
                 continue
             if len(group['frames'])<4:
                 raise ValueError(f'Scene {scene} has incomplete expressions for {role}')

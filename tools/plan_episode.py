@@ -30,7 +30,9 @@ def number(value):
 
 
 def compile_plan(plan):
-    fields(plan, 'title premise payoff style cast', 'Episode')
+    fields(plan, 'title premise payoff style', 'Episode')
+    if plan.get('lead_roles'):
+        fields(plan,'cast','Episode')
     duration = plan.get('duration')
     require(number(duration) and duration > 0, 'Specify duration in seconds')
     sets = plan.get('locations')
@@ -93,8 +95,8 @@ def compile_plan(plan):
     world = {k:v for k,v in plan.items() if k != 'shots'}
     world['shots'] = cues
     timeline = dict(title=plan['title'], duration=duration, shots=story)
-    roles=plan.get('lead_roles',['owner'])
-    require(isinstance(roles,list) and all(r in ('owner','rival') for r in roles),'Check lead_roles')
+    roles=plan.get('lead_roles',[])
+    require(isinstance(roles,list) and all(isinstance(r,str) and r.strip()==r and r and r!='__proto__' for r in roles) and len(set(roles))==len(roles),'Check lead_roles')
     timeline['lead_roles']=roles
     if technical:
         order=[s['beat'] for s in story]
@@ -108,10 +110,18 @@ def compile_plan(plan):
 
 def process(folder, write=False, replace=False):
     outputs = compile_plan(json.loads((folder/'episode.json').read_text(encoding='utf-8')))
+    if (folder/'cast.json').exists():
+        if __package__:
+            from .episode_design import make_cast
+        else:
+            from episode_design import make_cast
+        outputs['cast.json']=make_cast(folder,outputs['story.json']['lead_roles'])
     changes = {}
     for name, obj in outputs.items():
         path = folder/name
         data = obj if isinstance(obj,str) else json.dumps(obj, ensure_ascii=False, indent=2)+'\n'
+        if name=='cast.json' and json.loads(path.read_text(encoding='utf8'))==obj:
+            continue
         if not path.exists() or path.read_text(encoding='utf-8') != data:
             changes[path] = data
     if changes:

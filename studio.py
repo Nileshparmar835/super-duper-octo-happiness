@@ -172,6 +172,7 @@ if args.action=='new':
             shutil.copy2(src,project/src.name.replace('coaster_cast',args.name+'_cast'))
     story = json.loads((project/'story.json').read_text(encoding='utf-8'))
     story['title']=args.name
+    story['lead_roles']=[]
     for shot in story['shots']:
         shot.pop('captions',None)
         shot.pop('caption_seconds',None)

@@ -3,6 +3,7 @@
 import json
 import random
 import re
+from pathlib import Path
 
 from PIL import Image, ImageChops, ImageStat
 
@@ -12,6 +13,8 @@ def read(path):
 
 
 def silhouette(actor):
+    if actor.get("design"):
+        return ("custom", actor["design"])
     return tuple(actor.get(k) for k in ("hat", "hairStyle", "outfit", "glasses"))
 
 
@@ -26,12 +29,39 @@ def previous(project):
             yield from read(path).values()
 
 
-def initialize(project):
+def make_cast(project, roles):
+    path = project / "cast.json"
+    existing = read(path) if path.exists() else {}
+
     rng = random.Random(project.name)
     used = {silhouette(a) for a in previous(project)}
-    cast = {}
-    hats = ["fedora", "hardhat", "straw", "pilot", "beanie", "tophat", "bun", "long", "curly", "spiky", "pigtails", "hair"]
-    outfits = ["overalls", "suit", "trench", "lab", "hoodie", "vest", "pilot", "school", "tee"]
+    cast = {r: existing[r] for r in roles if r in existing}
+    used.update(silhouette(a) for a in cast.values())
+    hats = [
+        "fedora",
+        "hardhat",
+        "straw",
+        "pilot",
+        "beanie",
+        "tophat",
+        "bun",
+        "long",
+        "curly",
+        "spiky",
+        "pigtails",
+        "hair",
+    ]
+    outfits = [
+        "overalls",
+        "suit",
+        "trench",
+        "lab",
+        "hoodie",
+        "vest",
+        "pilot",
+        "school",
+        "tee",
+    ]
     choices = [
         (h, o, g)
         for h in hats
@@ -39,9 +69,20 @@ def initialize(project):
         for g in (None, "round", "goggles", "aviator")
     ]
     rng.shuffle(choices)
-    colors = ["#e25135", "#208276", "#4a61ac", "#a24a82", "#d79126", "#457338", "#613787", "#176387"]
+    colors = [
+        "#e25135",
+        "#208276",
+        "#4a61ac",
+        "#a24a82",
+        "#d79126",
+        "#457338",
+        "#613787",
+        "#176387",
+    ]
     rng.shuffle(colors)
-    for role in ("owner", "rival", "guest", "visitor", "kid", "fan"):
+    for role in roles:
+        if role in cast:
+            continue
         for hat, outfit, glasses in choices:
             actor = {"outfit": outfit, "glasses": glasses}
             actor["hairStyle" if hat in hats[6:] else "hat"] = hat
@@ -51,13 +92,18 @@ def initialize(project):
             raise ValueError("Add new silhouettes to the design palette.")
         used.add(silhouette(actor))
         actor.update(
-            top=colors.pop(),
+            top=colors[len(cast) % len(colors)],
             hair=rng.choice(["#91492c", "#37212b", "#cc8846", "#665253"]),
             hatCol=rng.choice(colors),
             pants="#36405c",
             tie="#da5941",
         )
         cast[role] = actor
+    return {role: cast[role] for role in roles}
+
+
+def initialize(project):
+    cast = {}
     (project / "technical.js").write_text(
         "// Implement a custom 3D set for every scene before rendering. See docs/NEW-DESIGNS.md.\nexport default null\n"
     )
@@ -70,19 +116,22 @@ def initialize(project):
   const g=c.getContext('2d')
   g.translate(400,1550);g.scale(2,2)
   const aliases={ride:'beam',challenge:'stern',plot:'sly',worried:'nervous'}
-  if(!outfits[role]) throw new Error('Unknown actor '+role)
+  if(!Object.hasOwn(outfits,role)) throw new Error('Unknown actor '+role)
+  if(outfits[role].design){
+    // Add script-specific drawing functions above portrait and register them here.
+    const drawings = {}
+    const draw=drawings[outfits[role].design]
+    if(typeof draw!=='function') throw new Error('Implement custom drawing for '+role)
+    draw(g,pose,outfits[role])
+    return c
+  }
   rick(g,outfits[role],{weight:.82,...pose,expr:aliases[pose.expr]||pose.expr})
   return c
 }
 """)
-    poses = (
-        (project / "poses.html")
-        .read_text()
-        .replace("THE COASTER OWNER", "LEAD")
-        .replace("THE RIVAL", "SECOND LEAD")
-    )
+    poses = Path(__file__).with_name("role_sheet.html").read_text(encoding="utf8")
     for name in ("poses.html", "cast.html"):
-        (project / name).write_text(poses)
+        (project / name).write_text(poses, encoding="utf8")
     comparison = project / "compare.html"
     html = comparison.read_text()
     html = re.sub(r"const ref=story.explainer.*", "const ref=null", html)
@@ -99,8 +148,11 @@ def initialize(project):
 
 def check_cast(project):
     actors = read(project / "cast.json")
-    if not all(role in actors for role in ("owner", "rival")):
-        raise ValueError("Define both lead slots in cast.json")
+    if not isinstance(actors, dict):
+        raise TypeError("cast.json must map roles to designs")
+    story = read(project / "story.json") if (project / "story.json").exists() else {}
+    if "lead_roles" in story and set(story["lead_roles"]) != set(actors):
+        raise ValueError("Match cast.json to the roles in episode.json and recompile.")
     used = {silhouette(a) for a in previous(project)}
     for role, actor in actors.items():
         key = silhouette(actor)
@@ -133,32 +185,52 @@ def check_world(project):
 
 
 def review(project, lock=False):
-    from tools.check_poses import check
-
+    roles = list(read(project / "cast.json"))
+    if not roles:
+        print("No portrait roles. Review the world sheet instead.")
+        return
     current = project / "out/poses.png"
     master = project / "approved-poses.png"
+
+    def tiles(path):
+        with Image.open(path) as im:
+            if im.width != 1440 or im.height % 528:
+                raise ValueError(f"Invalid pose sheet {path}")
+            for y in range(56, im.height, 528):
+                yield im.crop((12, y, 1428, y + 418)).convert("RGB")
+
+    def difference(a, b):
+        return sum(ImageStat.Stat(ImageChops.difference(a, b)).mean) / 3
+
+    rows = list(tiles(current))
+    if len(rows) != len(roles):
+        raise ValueError("Pose sheet must show every script role")
     if lock:
-        with Image.open(current) as im:
-            image = im.convert("RGB")
+        for i, row in enumerate(rows):
+            if any(difference(row, other) < 1.25 for other in rows[:i]):
+                raise ValueError("Repeated character drawing for " + roles[i])
         sheets = [project.parents[1] / "characters/park-poses.png"]
         sheets.extend(p / "approved-poses.png" for p in others(project))
-        for row in (0, 1):
-            y = row * 528 + 56
-            tile = image.crop((12, y, 1428, y + 418))
-            for path in sheets:
-                if path.exists():
-                    with Image.open(path) as old:
-                        diff = ImageChops.difference(
-                            tile, old.convert("RGB").crop((12, y, 1428, y + 418))
-                        )
-                    if sum(ImageStat.Stat(diff).mean) / 3 < 1.25:
-                        raise ValueError("Repeated lead drawing from " + str(path))
-        image.save(master)
+        for path in sheets:
+            if path.exists() and any(
+                difference(row, old) < 1.25 for old in tiles(path) for row in rows
+            ):
+                raise ValueError("Repeated character drawing from " + str(path))
+        master.write_bytes(current.read_bytes())
     if not master.exists():
-        raise ValueError(
-            "Inspect out/poses.png from studio.py cast, then run studio.py lock-cast SLUG."
-        )
-    check(current, master)
+        raise ValueError("Inspect out/poses.png then run studio.py lock-cast SLUG.")
+    baseline = list(tiles(master))
+    if len(baseline) != len(rows):
+        raise ValueError("Cast size changed. Review and lock again.")
+    for role, row, old in zip(roles, rows, baseline):
+        for i in range(6):
+            x = i * 238
+            box = (x, 0, x + 226, 418)
+            if difference(row.crop(box), old.crop(box)) > 1.25:
+                raise ValueError(
+                    f"Changed drawing for {role}, pose {i + 1}. Review before relocking."
+                )
+    print("Verified", len(rows) * 6, "poses for", roles)
 
 
 def set_fingerprint(groups):

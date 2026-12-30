@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8"><canvas id="sheet" width="1440"></canvas>
+<script>onunhandledrejection=e=>window.err=String(e.reason);onerror=e=>window.err=String(e)</script>
+<script type="module">
+import {portrait,outfits} from './web/toon.js'
+const canvas=document.querySelector('#sheet'),roles=Object.keys(outfits)
+canvas.height=roles.length*528||140
+const g=canvas.getContext('2d')
+g.fillStyle='#101827';g.fillRect(0,0,1440,canvas.height)
+g.fillStyle='#eff6ff';g.font='bold 25px sans-serif'
+if(!roles.length)g.fillText('No portrait actors — review the 3D subject on the scene sheet.',30,80)
+const poses=[['grin',{R:'hip'}],['stern',{headTilt:6}],['think',{L:'hip',R:'hold'}],
+ ['nervous',{look:-.6}],['shock',{L:'up',R:'wave'}],['smirk',{blink:true,headTilt:-9}]]
+for(const [j,role] of roles.entries()){
+ const y=528*j
+ g.fillStyle='#eff6ff';g.font='bold 25px sans-serif'
+ g.fillText(role,21,y+39,1380)
+ for(const [i,[expr,pose]] of poses.entries()){
+  const x=12+i*238
+  g.fillStyle=i%2?'#b9cfe3':'#e0ebf3';g.fillRect(x,y+56,226,418)
+  const image=portrait(role,{expr,...pose})
+  if(!image.getContext('2d').getImageData(0,0,image.width,image.height).data.some((a,i)=>i%4===3&&a>0))
+    throw new Error('Empty drawing for '+role)
+  g.drawImage(image,x+3,y+40,220,440)
+  g.fillStyle='#a3eed5';g.font='bold 18px sans-serif'
+  g.fillText((pose.blink?'blink':expr).toUpperCase(),x+6,y+504)
+ }
+}
+window.ready=true
+</script>

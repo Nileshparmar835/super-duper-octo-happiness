@@ -1,6 +1,6 @@
 # Ricks Clips Style Kit
 
-**[Every new episode needs an original cast and world](docs/NEW-DESIGNS.md)**. Keep Ryan and the series visual style. Design new people and a topic-specific 3D set. Run `cast`, inspect the sheet, then `lock-cast` before `verify`. The coaster characters and locations are reference material only.
+**[Let the script decide the cast and world](docs/NEW-DESIGNS.md)**. Keep Ryan and the series visual style. Choose any characters the script needs, or none. Build an original 3D setting. Run `cast`, inspect the sheet, then `lock-cast` before `verify`. The coaster characters and locations are reference material only.
 
 **[Automatic Ryan delivery and complete video workflow](docs/RYAN-DIRECTION.md)** · Use this for new series episodes. Leave tone unset for automatic expression, review the directions against the script and keep the approved Ryan voice, episode-specific cast and visual style through final export.
 
@@ -10,7 +10,7 @@
 
 Use Qwen3-TTS Ryan for every new episode, including technical explainers. Keep the same warm, energetic English delivery as the approved coaster film. Only switch narrators on explicit request.
 
-**[Voice and character workflow](docs/VOICE-AND-CAST.md)** takes precedence for this series. Use the selected Qwen3-TTS Ryan voice, audition connected phrases, then lock the reviewed take. Create new characters for each project and keep their designs consistent within it. Check the actual shots before release.
+**[Voice and character workflow](docs/VOICE-AND-CAST.md)** takes precedence for this series. Use the selected Qwen3-TTS Ryan voice, audition connected phrases, then lock the reviewed take. Choose only the characters the script needs and keep their designs consistent within the episode. Check the actual shots before release.
 
 **[Technical and educational videos](docs/TECHNICAL.md)** · [Example 3D sheet](docs/examples/perspective/sheet.jpg)
 
@@ -32,7 +32,7 @@ Project workflows live under .claude/skills. Read short-director/SKILL.md for a 
 
 Open [the Claude workflow](CLAUDE.md) and [setup guide](projects/coaster/README.md). The [redrawn leads](projects/coaster/release/characters.png), [32-shot comparison](projects/coaster/release/coaster-comparison-v5.jpg) and [finished film](projects/coaster/release/coaster-v5.mp4) are included. On Windows run SETUP.bat, then COASTER.bat preview. After review use COASTER.bat render.
 
-For a new episode, ask Claude to read CLAUDE.md, create a separate project with python studio.py new my-story, design two new leads and stage the new script in 3D. Ask it to show the character and shot comparisons first.
+For a new episode, ask Claude to read CLAUDE.md, create a separate project with python studio.py new my-story, choose roles from the script and stage the new script in 3D. Ask it to show the character and shot comparisons first.
 
 ## Original style kit
 

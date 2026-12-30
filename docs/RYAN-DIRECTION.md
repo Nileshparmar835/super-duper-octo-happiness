@@ -1,6 +1,6 @@
 # Direct a complete Ryan series video
 
-**[Every new episode needs an original cast and world](../docs/NEW-DESIGNS.md)**. Keep Ryan and the series visual style. Design new people and a topic-specific 3D set. Run `cast`, inspect the sheet, then `lock-cast` before `verify`. The coaster characters and locations are reference material only.
+**[Let the script decide the cast and world](../docs/NEW-DESIGNS.md)**. Keep Ryan and the series visual style. Choose any characters the script needs, or none. Build an original 3D setting. Run `cast`, inspect the sheet, then `lock-cast` before `verify`. The coaster characters and locations are reference material only.
 
 For every new series video, use the [approved film](../projects/coaster/release/Coaster-Qwen3-Ryan.mp4), [clean voice](../projects/coaster/audio/Qwen3-Ryan.wav), [expressive sample](examples/ryan/Ryan-Expressive.mp3) and [visual guide](SERIES-LOOK.md) together. Use the same speaker across every scene. When asked for a complete episode, produce the editable project, preview sheet, narrated motion proof and final vertical MP4. Honor any review stop the creator requested.
 
