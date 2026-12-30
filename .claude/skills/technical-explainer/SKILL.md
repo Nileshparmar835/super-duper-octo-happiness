@@ -4,16 +4,18 @@ description: Build a technical or educational 3D short that poses a puzzle, test
 argument-hint: "[topic or discover, audience and length]"
 ---
 
+**[Every new episode needs an original cast and world](../../../docs/NEW-DESIGNS.md)**. Keep Ryan and the series visual style. Design new people and a topic-specific 3D set. Run `cast`, inspect the sheet, then `lock-cast` before `verify`. The coaster characters and locations are reference material only.
+
 Read docs/RYAN-DIRECTION.md for the series style, automatic expression and complete delivery checks. Preserve the approved cast, 3D visual treatment and Ryan performance across the episode.
 
 $ARGUMENTS
 
-Follow docs/VOICE-AND-CAST.md for the Ryan audition, locked audio and recurring lead checks. Preserve the owner and rival in new settings unless the brief asks for a different cast. Use lead_roles explicitly for a two-lead or actor-free plan.
+Follow docs/VOICE-AND-CAST.md for the Ryan audition, locked audio and episode lead checks. Design new lead characters for each story, including technical videos. Use lead_roles explicitly for a two-lead plan.
 
 Use CLAUDE.md, PRODUCTION.md and docs/TECHNICAL.md. If no topic is fixed, follow topic-scout first. For a precise request keep the subject. Create a fresh project with studio.py new once. Never replace another episode.
 
 1. Write a one-sentence learning objective. Establish the real system, inputs, state, constraints, cause and measurable output. Verify facts and numerical examples in sources.md. For software trace a concrete example through the algorithm. For a process show the before and after states. For a physical mechanism define dimensions, contact, forces and the variable being changed. Separate model behavior from claims about real devices.
 2. Use script-writer steps 1–5. Open with an action or question that works without sound. Offer a fair prediction. Show an event that makes the prediction testable, reveal the hidden cause, then replay the opening with one controlled change. Use a clue visible on rewatch. If the hypothesis holds, find a surprising boundary case instead of fabricating a failure. Name a technical term only after showing what it does.
-3. Add the explainer object and shot beats specified in docs/TECHNICAL.md before calling world-builder. Make each location express a specific part of the mechanism. For each shift in scale retain one identifiable landmark. Represent abstractions with stable shapes and a visible legend. Mark illustrative metaphors and slow motion. Design a signature prop, transition and viewpoint for this episode. Retain series typography and Ryan. Use the recurring owner as presenter unless an actor-free demonstration is requested.
+3. Add the explainer object and shot beats specified in docs/TECHNICAL.md before calling world-builder. Make each location express a specific part of the mechanism. For each shift in scale retain one identifiable landmark. Represent abstractions with stable shapes and a visible legend. Mark illustrative metaphors and slow motion. Design a signature prop, transition and viewpoint for this episode. Retain series typography and Ryan. Design an original presenter for the experiment.
 4. Implement the scene in technical.js as described in docs/TECHNICAL.md. Define all shot IDs and camera paths. Use distinct real meshes, close-ups, cutaways, layer separation, or matched controls. Never ship the sample gallery or the park as a substitute for the new set. Use park-visuals for finish and ryan-narration for speech. Verify math, visible labels, cause before effect, continuity and the narrated words against the simulated result.
 5. Run the planner, doctor, pose check, sheet and proof. Inspect the hook muted, the test frame by frame, and the final comparison at phone size. Fix accidental clues, clipping, captions covering the mechanism, or missing evidence. Show the selected idea, script, set plan, sheet and voiced proof. Respect requested approval gates. Follow short-release for an approved render. For planning-only briefs stop after the requested materials.

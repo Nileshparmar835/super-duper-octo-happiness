@@ -1,8 +1,10 @@
 # Rebuild the Ryan short or make a new episode
 
-**[Automatic Ryan delivery and complete video workflow](docs/RYAN-DIRECTION.md)** · Use this for new series episodes. Leave tone unset for automatic expression, review the directions against the script and keep the approved Ryan voice, recurring cast and visual style through final export.
+**[Every new episode needs an original cast and world](docs/NEW-DESIGNS.md)**. Keep Ryan and the series visual style. Design new people and a topic-specific 3D set. Run `cast`, inspect the sheet, then `lock-cast` before `verify`. The coaster characters and locations are reference material only.
 
-**[Voice and character workflow](docs/VOICE-AND-CAST.md)** takes precedence for this series. Use the selected Qwen3-TTS Ryan voice, audition connected phrases, then lock the reviewed take. Keep the same owner and rival designs across new worlds. Check the actual shots before release.
+**[Automatic Ryan delivery and complete video workflow](docs/RYAN-DIRECTION.md)** · Use this for new series episodes. Leave tone unset for automatic expression, review the directions against the script and keep the approved Ryan voice, episode-specific cast and visual style through final export.
+
+**[Voice and character workflow](docs/VOICE-AND-CAST.md)** takes precedence for this series. Use the selected Qwen3-TTS Ryan voice, audition connected phrases, then lock the reviewed take. Create new characters for each project and keep their designs consistent within it. Check the actual shots before release.
 
 **[Technical and educational videos](docs/TECHNICAL.md)** · [Example 3D sheet](docs/examples/perspective/sheet.jpg)
 
@@ -46,7 +48,7 @@ After approval use `/short-release SLUG`. Add a GitHub destination only if publi
 
 In Claude Code run `/short-director Why do elevators have safety catches? 55 seconds. Show the script, locations and sheet before rendering.` This uses both skills below. For writing only, start with `/script-writer How a mechanical clock keeps time, 50 seconds`. For a setting revision try `/world-builder next-ride Move the demonstration to a dry indoor workshop at dusk. Preserve the narration.`
 
-The agent authors projects/SLUG/episode.json following [this eight-second fictional example](docs/examples/episode.json). Keep sources.md for facts. Each shot names a location and defines action, camera, blocking, motion, sound and exit. Store recurring place details once. Choose the world to match the topic. The existing cast and visual style provide continuity.
+The agent authors projects/SLUG/episode.json following [this eight-second fictional example](docs/examples/episode.json). Keep sources.md for facts. Each shot names a location and defines action, camera, blocking, motion, sound and exit. Store recurring place details once. Choose the world to match the topic. Keep the visual language while changing the actors and setting.
 
 Run these commands from the repository root with the studio environment active. The first replaces the reviewed template files. Preserve wanted edits before using it.
 

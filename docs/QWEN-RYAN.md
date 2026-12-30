@@ -1,6 +1,8 @@
 # Qwen3-TTS Ryan edition
 
-**[Automatic Ryan delivery and complete video workflow](RYAN-DIRECTION.md)** · Use this for new series episodes. Leave tone unset for automatic expression, review the directions against the script and keep the approved Ryan voice, recurring cast and visual style through final export.
+**[Every new episode needs an original cast and world](../docs/NEW-DESIGNS.md)**. Keep Ryan and the series visual style. Design new people and a topic-specific 3D set. Run `cast`, inspect the sheet, then `lock-cast` before `verify`. The coaster characters and locations are reference material only.
+
+**[Automatic Ryan delivery and complete video workflow](RYAN-DIRECTION.md)** · Use this for new series episodes. Leave tone unset for automatic expression, review the directions against the script and keep the approved Ryan voice, episode-specific cast and visual style through final export.
 
 **[Use the included Qwen3 Ryan model](BUNDLED-RYAN.md)** · For new episodes with the full 1.7B weights, set `RYAN_BUNDLED=1` before setup and narration. Keep that setting in new terminals. With it unset, the original Q5_K workflow remains available.
 

@@ -1,6 +1,8 @@
 # Natural English narration with Qwen3 Ryan
 
-**[Automatic Ryan delivery and complete video workflow](RYAN-DIRECTION.md)** · Use this for new series episodes. Leave tone unset for automatic expression, review the directions against the script and keep the approved Ryan voice, recurring cast and visual style through final export.
+**[Every new episode needs an original cast and world](../docs/NEW-DESIGNS.md)**. Keep Ryan and the series visual style. Design new people and a topic-specific 3D set. Run `cast`, inspect the sheet, then `lock-cast` before `verify`. The coaster characters and locations are reference material only.
+
+**[Automatic Ryan delivery and complete video workflow](RYAN-DIRECTION.md)** · Use this for new series episodes. Leave tone unset for automatic expression, review the directions against the script and keep the approved Ryan voice, episode-specific cast and visual style through final export.
 
 Use [ryan.py](../qwen3-tts/ryan.py) to turn a script into one mono PCM WAV with **Qwen3-TTS CustomVoice 1.7B, English, Ryan**. Each passage gets its own acting direction, timing and seed. The [example](../qwen3-tts/examples/ryan.json) takes Ryan from curiosity to anticipation, surprise and a relaxed finish.
 

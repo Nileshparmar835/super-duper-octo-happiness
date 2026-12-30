@@ -1,5 +1,7 @@
 # THE RICKS CLIPS STYLE RULEBOOK
 
+**[Every new episode needs an original cast and world](docs/NEW-DESIGNS.md)**. Keep Ryan and the series visual style. Design new people and a topic-specific 3D set. Run `cast`, inspect the sheet, then `lock-cast` before `verify`. The coaster characters and locations are reference material only.
+
 ## Coaster series workflow
 
 For the editable coaster example and its sequels use CLAUDE.md and projects/coaster/README.md for setup, cast verification, captions, audio and delivery. Use COASTER.bat on Windows or studio.py with Python 3.12 on a compatible host. The example uses illustrated leads on 3D sets, the selected Ryan narrator, a score and effects. PRODUCTION.md governs this series, including voice generation and licensed audio. Preserve each release in Git. Use fresh audio for new stories. Where earlier instructions specify RENDER.bat, local-only rendering, new characters or the legacy folder layout, follow the series workflow instead for these projects. Continue to show the requested previews and disclose any unmet checklist items.

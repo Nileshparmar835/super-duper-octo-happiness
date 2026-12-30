@@ -5,13 +5,15 @@ argument-hint: "[episode slug and release destination]"
 disable-model-invocation: true
 ---
 
+**[Every new episode needs an original cast and world](../../../docs/NEW-DESIGNS.md)**. Keep Ryan and the series visual style. Design new people and a topic-specific 3D set. Run `cast`, inspect the sheet, then `lock-cast` before `verify`. The coaster characters and locations are reference material only.
+
 Read docs/RYAN-DIRECTION.md for the series style, automatic expression and complete delivery checks. Preserve the approved cast, 3D visual treatment and Ryan performance across the episode.
 
 Use this release request and read PRODUCTION.md.
 
 $ARGUMENTS
 
-Follow docs/VOICE-AND-CAST.md for the Ryan audition, locked audio and recurring lead checks. Preserve the owner and rival in new settings unless the brief asks for a different cast. Use lead_roles explicitly for a two-lead or actor-free plan.
+Follow docs/VOICE-AND-CAST.md for the Ryan audition, locked audio and episode lead checks. Design new lead characters for each story, including technical videos. Use lead_roles explicitly for a two-lead plan.
 
 For planned episodes run python tools/plan_episode.py SLUG and include episode.json, script.txt, world.json and sources.md with the editable release.
 

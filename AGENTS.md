@@ -1,10 +1,12 @@
 # Working in this repo (instructions for the agent)
 
-**[Automatic Ryan delivery and complete video workflow](docs/RYAN-DIRECTION.md)** · Use this for new series episodes. Leave tone unset for automatic expression, review the directions against the script and keep the approved Ryan voice, recurring cast and visual style through final export.
+**[Every new episode needs an original cast and world](docs/NEW-DESIGNS.md)**. Keep Ryan and the series visual style. Design new people and a topic-specific 3D set. Run `cast`, inspect the sheet, then `lock-cast` before `verify`. The coaster characters and locations are reference material only.
+
+**[Automatic Ryan delivery and complete video workflow](docs/RYAN-DIRECTION.md)** · Use this for new series episodes. Leave tone unset for automatic expression, review the directions against the script and keep the approved Ryan voice, episode-specific cast and visual style through final export.
 
 **[Use the included Qwen3 Ryan model](docs/BUNDLED-RYAN.md)** · For new episodes with the full 1.7B weights, set `RYAN_BUNDLED=1` before setup and narration. Keep that setting in new terminals. With it unset, the original Q5_K workflow remains available.
 
-**[Voice and character workflow](docs/VOICE-AND-CAST.md)** takes precedence for this series. Use the selected Qwen3-TTS Ryan voice, audition connected phrases, then lock the reviewed take. Keep the same owner and rival designs across new worlds. Check the actual shots before release.
+**[Voice and character workflow](docs/VOICE-AND-CAST.md)** takes precedence for this series. Use the selected Qwen3-TTS Ryan voice, audition connected phrases, then lock the reviewed take. Create new characters for each project and keep their designs consistent within it. Check the actual shots before release.
 
 ## Coaster series workflow
 
@@ -17,9 +19,9 @@ For owner-requested remakes, match the supplied cast, script and shots. Show the
 Read RULEBOOK.md, then docs/01, docs/05 and docs/07 (the measured 19-video Ricks study) before doing anything.
 **Before any full render, run `python3 tools/study/qa_motion.py <preview.mp4>` and fix it until it passes.** Then:
 
-1. **Style is locked.** Every character uses the characters/rick.js bundle including characters/park_leads.js in the approved Ricks-style look. Compare against
+1. **Style is locked.** Every character uses the characters/rick.js bundle with episode-specific portraits in the approved Ricks-style look. Compare against
    reference/ricks-study/ before showing anything. Never fall back to the kit's default characters.
-2. **Cast continuity.** For requested sequels and remakes, reuse the shared lead drawings in characters/park_leads.js. Create a new cast for unrelated stories. Show a design sheet before building the video.
+2. **Cast continuity.** Create a new cast and world for every new video. Preserve them throughout that episode.
 3. **Something moves every frame.** Plan a word-by-word action timeline: every clause gets a story action and a camera move. Stack ≥ 4 of the
    7 motion layers per shot (docs/07 §3). Transitions are camera moves, and the composition changes every ≤ 2.2 s.
    No empty shots, no parked or slow straight-line camera, no hat-only or cropped-face frames, no over-zoom, no camera through walls.

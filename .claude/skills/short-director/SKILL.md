@@ -1,8 +1,10 @@
 ---
 name: short-director
-description: Create an original vertical short from a topic using this repository's recurring cast, 3D sets, Ryan voice and preview-first review process.
+description: Create an original vertical short from a topic using this repository's episode-specific cast, 3D sets, Ryan voice and preview-first review process.
 argument-hint: "[topic and optional length]"
 ---
+
+**[Every new episode needs an original cast and world](../../../docs/NEW-DESIGNS.md)**. Keep Ryan and the series visual style. Design new people and a topic-specific 3D set. Run `cast`, inspect the sheet, then `lock-cast` before `verify`. The coaster characters and locations are reference material only.
 
 Read docs/RYAN-DIRECTION.md for the series style, automatic expression and complete delivery checks. Preserve the approved cast, 3D visual treatment and Ryan performance across the episode.
 
@@ -12,7 +14,7 @@ $ARGUMENTS
 
 Direct Ryan as one person telling a friend a surprising story. Write for speech, use contractions and let complete thoughts span cuts. Omit tone initially. Run python tools/qwen_ryan.py SLUG --plan after compilation. Read the script in context and correct mismatched expressions on the first shot of a phrase. See docs/QWEN-RYAN.md. Vary emphasis only where the meaning changes. Check for rushed consonants, pitch jumps, awkward pauses and an announcer-like rhythm in the audition before locking.
 
-Follow docs/VOICE-AND-CAST.md for the Ryan audition, locked audio and recurring lead checks. Preserve the owner and rival in new settings unless the brief asks for a different cast. Use lead_roles explicitly for a two-lead or actor-free plan.
+Follow docs/VOICE-AND-CAST.md for the Ryan audition, locked audio and episode lead checks. Design new lead characters for each story, including technical videos. Use lead_roles explicitly for a two-lead plan.
 
 For a broad discovery request, read .claude/skills/topic-scout/SKILL.md first. For technical, educational or explanatory videos read .claude/skills/technical-explainer/SKILL.md and follow its workflow instead of the generic steps below. Keep the selected topic and avoid calling the director again.
 

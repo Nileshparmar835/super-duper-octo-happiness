@@ -1,5 +1,7 @@
 # Technical shorts that let viewers test an idea
 
+**[Every new episode needs an original cast and world](../docs/NEW-DESIGNS.md)**. Keep Ryan and the series visual style. Design new people and a topic-specific 3D set. Run `cast`, inspect the sheet, then `lock-cast` before `verify`. The coaster characters and locations are reference material only.
+
 Use Claude Code from the repository root with the studio environment active. See [setup](../PRODUCTION.md). Ask for a shortlist or an episode.
 
 - `/topic-scout Find three counterintuitive everyday engineering questions for beginners. Avoid mechanisms from earlier episodes. Give me the opening shot, the reveal, evidence and a different setting for each.`

@@ -4,19 +4,21 @@ description: Stage or revise 3D scenes, camera movement, illustrated actors, mat
 argument-hint: "[episode slug and shot numbers]"
 ---
 
+**[Every new episode needs an original cast and world](../../../docs/NEW-DESIGNS.md)**. Keep Ryan and the series visual style. Design new people and a topic-specific 3D set. Run `cast`, inspect the sheet, then `lock-cast` before `verify`. The coaster characters and locations are reference material only.
+
 Read docs/RYAN-DIRECTION.md for the series style, automatic expression and complete delivery checks. Preserve the approved cast, 3D visual treatment and Ryan performance across the episode.
 
 Use PRODUCTION.md and the requested episode. Work from this brief.
 
 $ARGUMENTS
 
-Follow docs/VOICE-AND-CAST.md for the Ryan audition, locked audio and recurring lead checks. Preserve the owner and rival in new settings unless the brief asks for a different cast. Use lead_roles explicitly for a two-lead or actor-free plan.
+Follow docs/VOICE-AND-CAST.md for the Ryan audition, locked audio and episode lead checks. Design new lead characters for each story, including technical videos. Use lead_roles explicitly for a two-lead plan.
 
 Read world.json if present. Implement every location and shot with the corresponding scene ID. Document visual departures before approval.
 
-- Compare characters/park-poses.png, projects/coaster/release/characters.png and lighting-v7.jpg. Preserve the owner and rival through the shared parkLead function. Change actor placement and pose in scene.js. Avoid independent horizontal and vertical scale changes.
+- Compare characters/park-poses.png, projects/coaster/release/characters.png and lighting-v7.jpg. Create distinct silhouettes in cast.json. Change actor placement and pose in scene.js. Avoid independent horizontal and vertical scale changes.
 - Build real foreground, middle and distant meshes. Add trim, hardware, tactile surfaces and scale cues. Use the cast cards for illustrated people. The reference sheet belongs in compare.html only. Check the front, side and overhead views for gaps beyond the set.
 - Stage motion in scene.js with moving groups and named pivots. Implement each corresponding transform in render.py. Reuse the same geometry and timing for the reflection pass. Check contact with rails and floors throughout travel. Use a deliberate camera move that reveals information.
 - Retain the lighting treatment in surfaces.py, atmosphere.py and render.py. For new locations remap the scene IDs, ground heights, lamp cones, material assignments and shelter mask. Read docs/SERIES-LOOK.md. Do not automatically put rain in every shot.
-- Run `python studio.py verify SLUG` for the recurring leads. Run `python studio.py sheet SLUG` and inspect all midpoints. From the project folder run `python test_surfaces.py` after full export when the same test scenes exist. For new sets update the test sample IDs first.
+- Run `python studio.py verify SLUG` for the episode leads. Run `python studio.py sheet SLUG` and inspect all midpoints. From the project folder run `python test_surfaces.py` after full export when the same test scenes exist. For new sets update the test sample IDs first.
 - Watch camera starts, ends and transitions in the proof. Compare the actual rendered picture with the brief. Fix clipping, unreadable text, wrong colors, dead time and geometry gaps. Never weaken thresholds to make a report green.

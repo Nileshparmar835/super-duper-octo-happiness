@@ -4,6 +4,8 @@ description: Write or revise an original timed English short for the selected Ry
 argument-hint: "[topic, duration, optional existing slug]"
 ---
 
+**[Every new episode needs an original cast and world](../../../docs/NEW-DESIGNS.md)**. Keep Ryan and the series visual style. Design new people and a topic-specific 3D set. Run `cast`, inspect the sheet, then `lock-cast` before `verify`. The coaster characters and locations are reference material only.
+
 Read docs/RYAN-DIRECTION.md for the series style, automatic expression and complete delivery checks. Preserve the approved cast, 3D visual treatment and Ryan performance across the episode.
 
 Read CLAUDE.md, PRODUCTION.md, docs/QWEN-RYAN.md, docs/02_SCRIPT_WRITING.md and docs/03_HOOK_WRITING.md. Use docs/examples/episode.json for the structure. Apply the following brief.

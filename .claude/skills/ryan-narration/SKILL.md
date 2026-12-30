@@ -4,6 +4,8 @@ description: Produce connected, timed English narration with Qwen3-TTS Ryan and 
 argument-hint: "[project slug and optional video path]"
 ---
 
+**[Every new episode needs an original cast and world](../../../docs/NEW-DESIGNS.md)**. Keep Ryan and the series visual style. Design new people and a topic-specific 3D set. Run `cast`, inspect the sheet, then `lock-cast` before `verify`. The coaster characters and locations are reference material only.
+
 Read docs/RYAN-DIRECTION.md for the series style, automatic expression and complete delivery checks. Preserve the approved cast, 3D visual treatment and Ryan performance across the episode.
 
 Read docs/BUNDLED-RYAN.md and docs/QWEN-RYAN.md. Prefer the included full Ryan model for new projects on capable machines. Set RYAN_BUNDLED=1 for setup, doctor and narration. For the approved lower-memory Q5_K runtime leave it unset. Mention the runtime used. Never change the speaker silently. Keep standalone ryan.py scripts separate from studio narration.json. Use the following project request.
@@ -12,7 +14,7 @@ $ARGUMENTS
 
 Direct Ryan as one person telling a friend a surprising story. Write for speech, use contractions and let complete thoughts span cuts. Omit tone initially. Run python tools/qwen_ryan.py SLUG --plan after compilation. Read the script in context and correct mismatched expressions on the first shot of a phrase. See docs/QWEN-RYAN.md. Vary emphasis only where the meaning changes. Check for rushed consonants, pitch jumps, awkward pauses and an announcer-like rhythm in the audition before locking.
 
-Follow docs/VOICE-AND-CAST.md for the Ryan audition, locked audio and recurring lead checks. Preserve the owner and rival in new settings unless the brief asks for a different cast. Use lead_roles explicitly for a two-lead or actor-free plan.
+Follow docs/VOICE-AND-CAST.md for the Ryan audition, locked audio and episode lead checks. Design new lead characters for each story, including technical videos. Use lead_roles explicitly for a two-lead plan.
 
 When episode.json exists, edit its text, starts and new_phrase flags. Recompile with tools/plan_episode.py after review. Direct changes to generated files will fail the consistency check.
 

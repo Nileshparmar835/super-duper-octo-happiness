@@ -106,12 +106,25 @@ def check_cast(project):
     required=story.get('lead_roles',['owner'])
     if not isinstance(required,list) or any(r not in ('owner','rival') for r in required):
         raise ValueError('lead_roles must list owner, rival, both or neither.')
+    fresh=(project/'cast.json').exists()
+    if fresh:
+        if __package__:
+            from . import episode_design
+        else:
+            import episode_design
+        fingerprints=set()
+    if fresh and not required:
+        raise ValueError('New episodes need at least one original lead.')
     seen=set()
     report=[]
     for shot in story['shots']:
         scene=shot['scene']
         with gzip.open(project/'out'/f'{scene}.gz','rt',encoding='utf-8') as stream:
             data=json.load(stream)
+        if fresh and not data.get('technical'):
+            raise ValueError('Expected an episode-specific 3D set for every shot.')
+        if fresh:
+            fingerprints.add(episode_design.set_fingerprint(data['groups']))
         roles=[]
         for group in data['groups']:
             role=(group.get('cast') or {}).get('role')
@@ -130,6 +143,8 @@ def check_cast(project):
     (project/'out'/'cast-report.json').write_text(json.dumps(report,indent=2)+'\n')
     if set(required)-seen:
         raise ValueError('Missing series actors in exported scenes: '+', '.join(sorted(set(required)-seen)))
+    if fresh:
+        episode_design.register_sets(project,fingerprints)
     print('Exported cast verified:',sorted(seen))
 
 

@@ -1,6 +1,8 @@
 # Produce a short from this repository
 
-**[Automatic Ryan delivery and complete video workflow](docs/RYAN-DIRECTION.md)** · Use this for new series episodes. Leave tone unset for automatic expression, review the directions against the script and keep the approved Ryan voice, recurring cast and visual style through final export.
+**[Every new episode needs an original cast and world](docs/NEW-DESIGNS.md)**. Keep Ryan and the series visual style. Design new people and a topic-specific 3D set. Run `cast`, inspect the sheet, then `lock-cast` before `verify`. The coaster characters and locations are reference material only.
+
+**[Automatic Ryan delivery and complete video workflow](docs/RYAN-DIRECTION.md)** · Use this for new series episodes. Leave tone unset for automatic expression, review the directions against the script and keep the approved Ryan voice, episode-specific cast and visual style through final export.
 
 **[Use the included Qwen3 Ryan model](docs/BUNDLED-RYAN.md)** · For new episodes with the full 1.7B weights, set `RYAN_BUNDLED=1` before setup and narration. Keep that setting in new terminals. With it unset, the original Q5_K workflow remains available.
 
@@ -8,7 +10,7 @@
 
 Use Qwen3-TTS Ryan for every new episode, including technical explainers. Keep the same warm, energetic English delivery as the approved coaster film. Only switch narrators on explicit request.
 
-**[Voice and character workflow](docs/VOICE-AND-CAST.md)** takes precedence for this series. Use the selected Qwen3-TTS Ryan voice, audition connected phrases, then lock the reviewed take. Keep the same owner and rival designs across new worlds. Check the actual shots before release.
+**[Voice and character workflow](docs/VOICE-AND-CAST.md)** takes precedence for this series. Use the selected Qwen3-TTS Ryan voice, audition connected phrases, then lock the reviewed take. Create new characters for each project and keep their designs consistent within it. Check the actual shots before release.
 
 **[Technical and educational videos](docs/TECHNICAL.md)** · [Example 3D sheet](docs/examples/perspective/sheet.jpg)
 
@@ -24,7 +26,7 @@ Read docs/QWEN-RYAN.md first. Ryan is the selected narrator for this series. Use
 Start with the version 7 lighting and weather section of projects/coaster/README.md. Check release/lighting-v7.jpg and release/lighting-reel.mp4 before the full motion preview. Keep the illustrated cast. For new scenes adapt the material rules, weather shot IDs, lamp positions, wet plane height and timing to the actual new set. Review reflections and avoid covering the cast with rain. The source runs these effects at render time.
 For the underlying 3D sets start with projects/coaster/release/coaster-3d-v6.jpg and world-preview-v6.mp4. Read the version 6 review section in projects/coaster/README.md. Preserve the opening truss, station curve, side terrain and camera-mounted car. The v5 film is historical.
 
-Read AGENTS.md, RULEBOOK.md and the relevant visual and sound guides. The owner requested the same two leads and visual style for this series. Preserve those leads in sequels whenever requested. Keep the owner as the default presenter even when the world changes. Follow the user's current brief if it differs.
+Read AGENTS.md, RULEBOOK.md and docs/NEW-DESIGNS.md. Use a new cast and 3D setting for each video.
 
 ## First look
 
@@ -40,19 +42,17 @@ Open projects/coaster/release/characters.png, coaster-comparison-v5.jpg and coas
 
 ## Produce another episode
 
-Run python studio.py new my-story. This creates a separate editable copy with the same cast and shot library. Read projects/coaster/README.md. The clone starts as the example. It does not invent or stage another story automatically. Work inside projects/my-story.
+Run python studio.py new my-story. This creates a separate editable copy with a generated cast and a placeholder shot library. Read projects/coaster/README.md. The clone starts as the example. It does not invent or stage another story automatically. Work inside projects/my-story.
 
 - Rewrite story.json with the title, duration and ordered shots. Each shot has start in seconds, a numeric scene ID and spoken text. Use the approved narration to set times. Do not leave the example captions behind. Keep an action and a camera move for every clause. Use small caption groups and check their spoken alignment.
-- For a new location, implement its geometry in scene.js and its movement in render.py. Reassign unused scene IDs or extend timeline.py and the camera-distance table. The example's 32 scenes include a workshop, looping track, crane, fairground, station, road and explosion. Replace those elements if a different story calls for it. Update compare.html and cast.html if a different reference is supplied.
-- For the same leads, import the shared parkLead through the toon bundle. Keep head dimensions, cap, hair, clothing and coloring in characters/park_leads.js. Write additional roles in the project's *_cast.js. Keep named poses consistent across shots. Rebuild with python studio.py cast my-story whenever the cast changes.
+- Build the new setting in technical.js and its motion in render.py. Replace every sample shot.
+- Use cast.json and the project portrait function. Inspect cast and run lock-cast before verification.
 - For new projects provide a fresh original or authorized timed audio bed at audio/bed.wav. Pass a separate voice with --voice only when approved. Without a bed the new copy renders with Ryan narration alone. The original sample's audio belongs to this coaster story.
 - Run python studio.py preview my-story, review, then python studio.py render my-story. Test the final file with FFprobe and inspect every shot for artifacts. Report remaining discrepancies. Do not call an approximate recreation identical.
 
-## Preserve the recurring cast
+## Keep each episode consistent
 
-Before changing a sequel, run `python studio.py verify my-story` on the new copy and inspect `characters/park-poses.png`. Repeat after staging. This checks twelve separate drawings against the v5 baseline. It detects drift from the stored artwork, not fidelity to an unseen source. For an unrelated story replace the roles and make its own baseline separately.
-
-The shared drawing lives in `characters/park_leads.js`. The project portrait function places the origin at the feet. Change the actor's world position and uniform scale to adjust framing. Never stretch one axis to fill the frame. In `scene.js`, castFrames selects the expression variants. Maintain the owner's toothy grin through turns, with the right hand on the hip in shot 03. For shot 05 use the rival's left pointing hand, raised jacket collar, swept hair and angled brow. Check the shadows against the set in the rendered comparison. For an intentional redesign, keep the previous baseline for review and show both versions first.
+Follow docs/NEW-DESIGNS.md. Use approved-poses.png from this project and keep set-signatures.json with the editable release. Use the coaster pose reference only for the original project.
 
 ## Deliver a requested GitHub update
 
@@ -62,4 +62,4 @@ For an offline handoff use `python tools/package_studio.py origin/main ../studio
 
 ## Starter prompt for another episode
 
-> Create a new 9:16 episode about [TOPIC] using this repository. Read CLAUDE.md and the coaster setup guide first. Use the recurring owner and rival, preserving their faces, clothing, proportions and linework. Create a new project and verify the 12 poses. Write an original timed script, stage its actions in 3D and build a camera path for each scene. Replace the sample's sets and captions wherever the story changes. Use only my approved narration if supplied and make a fresh audio bed for this episode. Show the character sheet and a contact sheet of every new shot first. Wait for my feedback before rendering the final. Then check the finished video, preserve the editable project and publish the requested changes to [REPOSITORY URL] using signed-in Git. Verify the remote commit and list anything that differs from the brief.
+> Create a new 9:16 episode about [TOPIC] using this repository. Read CLAUDE.md and the coaster setup guide first. Create new people, costumes, silhouettes and a unique world for this script. Create a new project, review its cast, lock it and verify the 12 poses. Write an original timed script, stage its actions in 3D and build a camera path for each scene. Replace the sample's sets and captions wherever the story changes. Use only my approved narration if supplied and make a fresh audio bed for this episode. Show the character sheet and a contact sheet of every new shot first. Wait for my feedback before rendering the final. Then check the finished video, preserve the editable project and publish the requested changes to [REPOSITORY URL] using signed-in Git. Verify the remote commit and list anything that differs from the brief.

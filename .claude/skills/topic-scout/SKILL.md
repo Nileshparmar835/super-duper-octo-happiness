@@ -4,6 +4,8 @@ description: Find distinctive, verifiable technical and explanatory short ideas 
 argument-hint: "[domain, audience, optional constraints]"
 ---
 
+**[Every new episode needs an original cast and world](../../../docs/NEW-DESIGNS.md)**. Keep Ryan and the series visual style. Design new people and a topic-specific 3D set. Run `cast`, inspect the sheet, then `lock-cast` before `verify`. The coaster characters and locations are reference material only.
+
 $ARGUMENTS
 
 1. Read CLAUDE.md and docs/03_HOOK_WRITING.md. Inspect prior projects/*/episode.json, story titles and existing pitches. If the creator already chose a precise topic, keep it and try three angles on that topic. Otherwise generate eight candidates spanning different mechanisms or subfields.

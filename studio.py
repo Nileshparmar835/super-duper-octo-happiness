@@ -1,6 +1,6 @@
 """Build, preview and render a project with the coaster pipeline."""
 import argparse
-from tools import series_style
+from tools import series_style, episode_design
 import json
 import os
 from pathlib import Path
@@ -12,7 +12,7 @@ from datetime import datetime
 
 root = Path(__file__).resolve().parent
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument('action', choices=['new','audition','lock-voice','cast','preview','render','check','verify','narrate','voice','sheet','proof','doctor'])
+parser.add_argument('action', choices=['new','lock-cast','audition','lock-voice','cast','preview','render','check','verify','narrate','voice','sheet','proof','doctor'])
 parser.add_argument('name', nargs='?', default='coaster')
 parser.add_argument('--narrator',choices=['ryan','m5'],default='ryan')
 audio=parser.add_mutually_exclusive_group()
@@ -75,9 +75,22 @@ def build():
             raise SystemExit('Supply --video with a matching video file')
         print(master(source))
         return
+    fresh=(project/'cast.json').exists() or (project.name!='coaster' and profile.exists())
+    if fresh:
+        episode_design.check_cast(project)
+        if args.action in ('sheet','preview','proof','render'):
+            episode_design.check_world(project)
+    elif args.action=='lock-cast':
+        parser.error('This reference project already has a fixed cast.')
     run(py,tools/'build_toon.py',project)
     run(py,tools/'preview_sheet.py',args.name,out/'poses.png','--poses')
-    run(py,tools/'check_poses.py',out/'poses.png')
+    if fresh:
+        if args.action!='cast':
+            episode_design.review(project,lock=args.action=='lock-cast')
+        if args.action=='lock-cast':
+            return
+    else:
+        run(py,tools/'check_poses.py',out/'poses.png')
     if args.action=='verify':
         return
     run(py,tools/'preview_sheet.py',args.name,out/'characters.png','--cast')
@@ -164,6 +177,8 @@ if args.action=='new':
         shot.pop('caption_seconds',None)
     (project/'story.json').write_text(json.dumps(story,indent=2)+'\n',encoding='utf8')
     shutil.copytree(sample/'maps',project/'maps')
+    episode_design.initialize(project)
+    print('Edit cast.json, run cast and lock-cast, then build a new technical.js world.')
     print('Created a separate editable copy. Replace the storyboard and build the new sets before delivery.',project)
     sys.exit()
 if not project.is_dir():

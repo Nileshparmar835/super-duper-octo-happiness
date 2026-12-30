@@ -32,14 +32,8 @@ python studio.py render
 
 ## Adapt the project
 
-```powershell
-.\COASTER.bat new next-ride
-.\COASTER.bat cast next-ride
-.\COASTER.bat preview next-ride
-.\COASTER.bat render next-ride --voice "D:\Audio\approved.wav"
-```
+For every new project follow [the new cast and world guide](../../docs/NEW-DESIGNS.md). The coaster-specific character comparisons below describe the original film only. Use the new project's cast.json, approved-poses.png and technical.js. Keep Ryan throughout.
 
-Before previewing, replace the placeholder story and adapt the sets in the new folder. Ryan is the default. Use --no-voice to omit it. Its length must match the visual timeline within 40 milliseconds. A fresh project can use a pre-mixed audio/bed.wav. Keep it as long as the project. When a voice is supplied, the mixer ducks the bed during speech. If the new project has no bed or voice, its export is silent.
 
 ## How it works
 
@@ -91,7 +85,7 @@ python ../../tools/study/qa_motion.py out/finished.mp4
 
 ## Character review in v5
 
-Run `COASTER.bat verify` on Windows or `python studio.py verify` on Linux. For a sequel append its project name. This rebuilds the JavaScript and renders twelve drawings from poses.html into out/poses.png. The checker measures the mean absolute RGB difference per pose against characters/park-poses.png, excluding captions. Differences above 1.25 levels on the 0–255 scale flag that pose. Check for browser rasterization differences before assuming a design change. This test checks consistency with the stored design. It cannot assess likeness to the original artist's files.
+Run `COASTER.bat verify` on Windows or `python studio.py verify` on Linux. New episodes use their own locked reference instead. This rebuilds the JavaScript and renders twelve drawings from poses.html into out/poses.png. The checker measures the mean absolute RGB difference per pose against characters/park-poses.png, excluding captions. Differences above 1.25 levels on the 0–255 scale flag that pose. Check for browser rasterization differences before assuming a design change. This test checks consistency with the stored design. It cannot assess likeness to the original artist's files.
 
 To reproduce the review, inspect shot 03 for the cap brim, eye spacing, teeth, waistband and legs. Compare shot 05 for the narrower jacket, hairline, eyes and arm. Next inspect the opening smirk, worried expression, inversion and final head tilt in motion. The film uses flat illustrated characters placed in 3D scenes. It does not contain fully modeled 3D character meshes.
 
