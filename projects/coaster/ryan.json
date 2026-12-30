@@ -1,0 +1,63 @@
+{
+  "1": {
+    "direction": "Speak clearly in energetic American English with a warm low voice. Tell an exciting story with a sense of surprise.",
+    "seed": 7473
+  },
+  "2": {
+    "direction": "Speak quickly and clearly, like an excited American science narrator.",
+    "seed": 5183
+  },
+  "3": {
+    "direction": "Speak clearly in an excited, confident voice, at a fast pace.",
+    "seed": 5184
+  },
+  "4": {
+    "direction": "American English documentary narrator, natural medium-fast pace, clear and precise diction. Emphasize hammer, base and curve.",
+    "seed": 4325
+  },
+  "5": {
+    "direction": "A fast, playful rhetorical question in an American male voice.",
+    "delivery": "Did he know why, not really!",
+    "seed": 8177
+  },
+  "6": {
+    "direction": "Speak in natural American English like an energetic science storyteller. Warm resonant male voice, brisk fluid delivery, crisp consonants and minimal pauses. Lower the tone slightly, telling a secret."
+  },
+  "7": {
+    "direction": "Speak quickly and clearly, like an excited American science narrator.",
+    "seed": 5188
+  },
+  "8": {
+    "direction": "Speak clearly in American English, with a confident storytelling tone and fluid rhythm.",
+    "delivery": "Next morning crowds gathered at the rival's perfect circle.",
+    "seed": 2218
+  },
+  "9": {
+    "direction": "Speak clearly in natural American English. Conversational, energetic and brisk.",
+    "seed": 8178
+  },
+  "10": {
+    "direction": "Speak in natural American English like an energetic science storyteller. Warm resonant male voice, very fast fluid delivery, crisp consonants and minimal pauses. Sound worried as the danger becomes clear."
+  },
+  "11": {
+    "direction": "Speak in natural American English like an energetic science storyteller. Warm resonant male voice, brisk fluid delivery, crisp consonants and minimal pauses. Make this short and urgent."
+  },
+  "12": {
+    "direction": "Speak in natural American English like an energetic science storyteller. Warm resonant male voice, very fast fluid delivery, crisp consonants and minimal pauses. Challenge the listener, then punch the last two words."
+  },
+  "13": {
+    "direction": "Explain the science clearly with a warm American male documentary voice at a moderate pace. Emphasize peak speed and bottom.",
+    "seed": 4334
+  },
+  "14": {
+    "direction": "Speak in natural American English like an energetic science storyteller. Warm resonant male voice, brisk fluid delivery, crisp consonants and minimal pauses. Explain the cause with conviction."
+  },
+  "15": {
+    "direction": "Speak in clear American English very quickly and fluently, with urgency and energy.",
+    "delivery": "But his hammer had widened the base, the tight turn up top at low speed!",
+    "seed": 4773
+  },
+  "16": {
+    "direction": "Speak in natural American English like an energetic science storyteller. Warm resonant male voice, very fast fluid delivery, crisp consonants and minimal pauses. Land the punchline with a wry smile."
+  }
+}

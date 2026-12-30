@@ -138,7 +138,7 @@ if args.action=='new':
     project.mkdir(exist_ok=False)
     (project/'audio').mkdir()
     for src in sample.iterdir():
-        if src.name not in ('narration.json','episode.json','world.json') and src.is_file() and (src.suffix in [".py",".html",".js",".json",".md"] or src.name==".gitignore"):
+        if src.name not in ('narration.json','episode.json','world.json','ryan.json') and src.is_file() and (src.suffix in [".py",".html",".js",".json",".md"] or src.name==".gitignore"):
             shutil.copy2(src,project/src.name.replace('coaster_cast',args.name+'_cast'))
     story = json.loads((project/'story.json').read_text(encoding='utf-8'))
     story['title']=args.name

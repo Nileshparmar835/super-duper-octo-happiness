@@ -1,5 +1,9 @@
 # Produce a short from this repository
 
+**[Qwen3-TTS Ryan film](projects/coaster/release/Coaster-Qwen3-Ryan.mp4)** · [Clean Ryan narration](projects/coaster/audio/Qwen3-Ryan.wav) · [Rebuild instructions](docs/QWEN-RYAN.md)
+
+When asked for Qwen3-TTS use the Ryan workflow above and its own reviewed WAV. Keep M5 available as the default for other requests.
+
 **[Voice and character workflow](docs/VOICE-AND-CAST.md)** takes precedence for this series. Use the selected Supertonic 3 M5 voice, audition connected phrases, then lock the reviewed take. Keep the same owner and rival designs across new worlds. Check the actual shots before release.
 
 **[Technical and educational videos](docs/TECHNICAL.md)** · [Example 3D sheet](docs/examples/perspective/sheet.jpg)
