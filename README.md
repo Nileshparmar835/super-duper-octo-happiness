@@ -20,7 +20,7 @@ For this series use PRODUCTION.md and docs/QWEN-RYAN.md wherever legacy examples
 
 Project workflows live under .claude/skills. Read short-director/SKILL.md for a new brief, script-writer/SKILL.md for dialogue and timing, world-builder/SKILL.md for the setting and each shot, park-visuals/SKILL.md for staging, ryan-narration/SKILL.md for sound and short-release/SKILL.md for delivery. Run the project virtual environment from the repo root. Show the sheet and narrated proof before final rendering when review is requested.
 
-**Optional legacy voice** · [Supertonic instructions](M5.md)
+**Archived M5 recording and optional external voice** · [Supertonic instructions](M5.md)
 
 
 **Version 7 lighting study** · [Six cameras](projects/coaster/release/lighting-v7.jpg) · [Detail reel](projects/coaster/release/lighting-reel.mp4) · [Full motion preview](projects/coaster/release/wet-park-v7.mp4) · [Material maps](projects/coaster/maps)

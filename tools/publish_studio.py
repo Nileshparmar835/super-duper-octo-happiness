@@ -10,8 +10,6 @@ ROOT=Path(__file__).resolve().parents[1]
 
 def publish(local_test=None):
     manifest=json.loads((ROOT/'release-manifest.json').read_text(encoding='utf8'))
-    if not (ROOT/'vendor/supertonic-3/voice_styles/M5.json').is_file():
-        raise SystemExit('Extract the companion M5 assets ZIP into the same parent folder before publishing.')
     target=manifest['remote']
     if not re.fullmatch(r'(https://github\.com/|git@github\.com:)[\w.-]+/[\w.-]+',target):
         raise ValueError('Unexpected destination')

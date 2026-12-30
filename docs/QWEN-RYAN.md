@@ -4,7 +4,7 @@
 
 **[Use the included Qwen3 Ryan model](BUNDLED-RYAN.md)** · For new episodes with the full 1.7B weights, set `RYAN_BUNDLED=1` before setup and narration. Keep that setting in new terminals. With it unset, the original Q5_K workflow remains available.
 
-The approved default English mix uses the existing 63-second picture and the original clean score and effects stems. M5 stays available. The narration WAV and corresponding JSON timing report are in projects/coaster/audio. No cloud API or voice cloning is required.
+The approved default English mix uses the existing 63-second picture and the original clean score and effects stems. The archived M5 recording remains available. New M5 synthesis requires [external setup](../M5.md). The narration WAV and corresponding JSON timing report are in projects/coaster/audio. No cloud API or voice cloning is required.
 
 ## Default for all future videos
 
@@ -19,7 +19,7 @@ python studio.py proof SLUG
 python studio.py render SLUG
 ```
 
-Before locking, open out/voice-review.html to compare the new take with the approved Ryan recording. Locking copies the reviewed take and receipt to audio/Qwen3-Ryan.wav and audio/Qwen3-Ryan.json. Keep both files in Git. Final rendering checks the locked WAV, narration, timing and directions. For an intentional Supertonic choice add --narrator m5 on each command.
+Before locking, open out/voice-review.html to compare the new take with the approved Ryan recording. Locking copies the reviewed take and receipt to audio/Qwen3-Ryan.wav and audio/Qwen3-Ryan.json. Keep both files in Git. Final rendering checks the locked WAV, narration, timing and directions. See [legacy M5 notes](../M5.md) for older projects.
 
 Use natural American English with a warm, confident, energetic science-storytelling delivery. Open with curiosity, build suspense, slow slightly for the explanation and land the twist with a smile. Keep the speaker fixed. Refer to projects/coaster/ryan.json for phrasing examples. Write new directions for new passages. Rate in narration.json is a legacy M5 control. For Ryan use the direction field for pacing and a new seed for a different take.
 

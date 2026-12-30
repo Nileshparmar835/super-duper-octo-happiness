@@ -24,7 +24,7 @@ for path in ['characters/park_leads.js','characters/park-poses.png','tools/fonts
 for name in ['scene.js','export.html','movie.py','surfaces.py','atmosphere.py',project.name+'_cast.js']:
     if not Path(name).is_file():raise SystemExit('Missing '+name)
 print('Graphics',ctx.info['GL_RENDERER'])
-print('Speech',version('supertonic'),version('onnxruntime'))
+print('ONNX Runtime',version('onnxruntime'))
 encoders=subprocess.check_output(['ffmpeg','-v','error','-encoders'],text=True)
 for codec in ('libx264','aac'):
     if codec not in encoders:raise SystemExit('Missing codec '+codec)

@@ -72,7 +72,7 @@ def publish(local_test=None):
         args=['commit-tree',tree]
         if parent:
             args+=['-p',parent]
-        commit=git('-c','user.name=Coaster Studio','-c','user.email=studio@example.invalid',*args,'-m','Install M5 studio, production skills, source assets and verified film')
+        commit=git('-c','user.name=Coaster Studio','-c','user.email=studio@example.invalid',*args,'-m','Install Ryan studio, production skills, source assets and verified film')
         git('push','origin',commit+':'+ref)
         if git('ls-remote','origin',ref).split()[0]!=commit:
             raise SystemExit('Cannot verify remote commit')

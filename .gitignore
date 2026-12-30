@@ -17,3 +17,4 @@ __pycache__/
 
 /samples/
 /.venv*/
+/vendor/supertonic-3/
