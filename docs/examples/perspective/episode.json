@@ -1,0 +1,133 @@
+{
+  "title": "Which sign is wider?",
+  "premise": "Two different widths give the same image.",
+  "payoff": "Move both signs to one plane and compare rulers.",
+  "duration": 14,
+  "style": "Vertical optical exhibit with navy tiles, coral and cyan enamel.",
+  "cast": "Two marked signs, no presenter needed",
+  "locations": {
+    "gallery": {
+      "place": "Optics gallery",
+      "era": "Present",
+      "time": "Day",
+      "weather": "Indoors, dry",
+      "light": "Directional daylight from upper left",
+      "palette": "Coral, cyan, navy",
+      "materials": "Painted steel and enamel",
+      "foreground": "Meter grid",
+      "midground": "Two signs on stands",
+      "background": "Tall fins and cyan strips",
+      "atmosphere": "Clear air",
+      "ambience": "Soft room tone"
+    }
+  },
+  "shots": [
+    {
+      "scene": 0,
+      "location": "gallery",
+      "start": 0,
+      "beat": "hook",
+      "text": "Which sign is wider?",
+      "action": "Compare the two faces. Their edges appear equally wide.",
+      "camera": "Slide vertically to the reference height with the lens axis parallel to the floor.",
+      "blocking": "A remains on the left and B on the right.",
+      "motion": "Tilt the gallery shutters. Keep both sign faces parallel to the sensor.",
+      "sound": "Two soft ticks",
+      "exit": "Keep the same starting angle.",
+      "new_phrase": true
+    },
+    {
+      "scene": 4,
+      "location": "gallery",
+      "start": 2,
+      "beat": "prediction",
+      "text": "They look identical.",
+      "action": "Inspect the red face before testing.",
+      "camera": "Close in on A and move right.",
+      "blocking": "A fills the center.",
+      "motion": "Follow the edge of A.",
+      "sound": "Sliding rail",
+      "exit": "Return to the test view.",
+      "new_phrase": true
+    },
+    {
+      "scene": 1,
+      "location": "gallery",
+      "start": 3.5,
+      "beat": "test",
+      "text": "Now step to the right.",
+      "action": "Separate the signs by parallax without changing either size.",
+      "camera": "Dolly right and rise.",
+      "blocking": "A remains on the left and B on the right.",
+      "motion": "Reveal the floor grid.",
+      "sound": "Sliding rail",
+      "exit": "Cut to an elevated view.",
+      "new_phrase": false
+    },
+    {
+      "scene": 2,
+      "location": "gallery",
+      "start": 5.6,
+      "beat": "reveal",
+      "text": "The blue sign was twice as far away.",
+      "action": "Expose the six floor tiles between the signs.",
+      "camera": "Look down the tiled floor.",
+      "blocking": "A remains on the left and B on the right.",
+      "motion": "Continue the orbit to separate both bases.",
+      "sound": "Count clicks",
+      "exit": "Cut to a reset with both bases aligned.",
+      "new_phrase": true
+    },
+    {
+      "scene": 5,
+      "location": "gallery",
+      "start": 8.2,
+      "beat": "evidence",
+      "text": "The distance hid its size.",
+      "action": "Count the extra six tiles from overhead.",
+      "camera": "Rise above the scale.",
+      "blocking": "Keep all six marks in frame.",
+      "motion": "Pull away along the ruler.",
+      "sound": "Count clicks",
+      "exit": "Cut to a reset with both bases aligned.",
+      "new_phrase": false
+    },
+    {
+      "scene": 6,
+      "location": "gallery",
+      "start": 10.3,
+      "beat": "payoff",
+      "text": "Look at blue.",
+      "action": "Read the two-meter mark on B.",
+      "camera": "Inspect the ruler from the front.",
+      "blocking": "B fills the center.",
+      "motion": "Slide back from B.",
+      "sound": "Ruler click",
+      "exit": "Pull back to show both rulers.",
+      "new_phrase": true
+    },
+    {
+      "scene": 3,
+      "location": "gallery",
+      "start": 11.65,
+      "beat": "payoff",
+      "text": "Twice as wide.",
+      "action": "Compare one meter with two meters at equal depth.",
+      "camera": "Center both rulers at the same depth.",
+      "blocking": "A remains on the left and B on the right.",
+      "motion": "Push in along the optical axis.",
+      "sound": "Ruler click",
+      "exit": "End on the measurements.",
+      "new_phrase": false
+    }
+  ],
+  "explainer": {
+    "question": "How wide is B compared with A?",
+    "prediction": "They look equally wide.",
+    "mechanism": "Apparent width scales with width divided by depth for parallel front faces.",
+    "twist": "B is twice as wide.",
+    "evidence": "1/6 = 2/12. The control shot sets both depths equal.",
+    "limitation": "Fixed focal length, parallel faces, ideal pinhole projection.",
+    "signature": "A tiled optical gallery that turns into a measuring bench."
+  }
+}

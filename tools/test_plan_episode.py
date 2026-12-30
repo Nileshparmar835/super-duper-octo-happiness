@@ -28,6 +28,24 @@ class PlanTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     compile_plan(plan)
 
+    def test_explainer(self):
+        plan = json.loads((ROOT/'docs/examples/perspective/episode.json').read_text(encoding='utf-8'))
+        files = compile_plan(plan)
+        self.assertTrue(files['story.json']['explainer'])
+        self.assertEqual(files['world.json']['explainer'], plan['explainer'])
+        self.assertEqual(files['story.json']['shots'][-1]['beat'], 'payoff')
+        del plan['explainer']['evidence']
+        with self.assertRaisesRegex(ValueError, 'evidence'):
+            compile_plan(plan)
+
+    def test_reveal_needs_test(self):
+        plan = json.loads((ROOT/'docs/examples/perspective/episode.json').read_text(encoding='utf-8'))
+        for shot in plan['shots']:
+            if shot['beat']=='test':
+                shot['beat']='close-up'
+        with self.assertRaisesRegex(ValueError, 'in order'):
+            compile_plan(plan)
+
     def test_missing_light(self):
         del self.plan['locations']['bench']['light']
         with self.assertRaisesRegex(ValueError,'light'):

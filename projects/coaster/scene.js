@@ -1,3 +1,4 @@
+import buildWorld from './technical.js'
 import * as T from '../../engine/web/lib/three.module.js'
 import {portrait} from './web/toon.js'
 
@@ -210,6 +211,14 @@ export function still(id){
   seed=777;shot=id;animated=[]
   night=id>=5&&id<=13
   scene=new T.Scene()
+  if(buildWorld && window.exportMovie){
+    night=false
+    const path=buildWorld({id,T,scene,box,ball,beam,sign,actor,place,V})
+    if(!path || path.scene!==id || !(path.fov>0 && path.fov<180))
+      throw new Error('Check the technical camera for scene '+id)
+    view(path.eye,path.target,path.fov)
+    return pack(path)
+  }
   park()
   switch(id){
     case 3:
@@ -790,7 +799,7 @@ function extra(id){
   }
 }
 
-function pack(){
+function pack(technical){
   const groups={},images={}
   let seq=0
   const save=(c,w)=>{
@@ -818,7 +827,7 @@ function pack(){
     groups[key].items.push([...m.matrix.elements,...mat.color.clone().convertLinearToSRGB().toArray(),mat.isMeshBasicMaterial?1:0,mat.opacity])
   }
   camera.updateMatrixWorld()
-  const result={night,groups:Object.values(groups),images,sky:save(scene.background.image,540),cam:camera.matrixWorld.elements,fov:camera.fov}
+  const result={technical,night,groups:Object.values(groups),images,sky:save(scene.background.image,540),cam:camera.matrixWorld.elements,fov:camera.fov}
   scene.traverse(o=>{
     if(o.geometry && ![cube,sphere].includes(o.geometry))o.geometry.dispose()
     if(o.material?.map){o.material.map.dispose();o.material.dispose()}

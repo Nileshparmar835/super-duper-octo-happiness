@@ -1,5 +1,5 @@
-import os,sys,pathlib,threading,functools,gzip,http.server
-from timeline import shots
+import json,os,sys,pathlib,threading,functools,gzip,http.server
+from timeline import shots, story
 from playwright.sync_api import sync_playwright
 root=pathlib.Path(__file__).resolve().parents[2]
 out=pathlib.Path('out');out.mkdir(exist_ok=True)
@@ -12,6 +12,8 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(http.serv
     page.wait_for_function('!!window.shot')
     for i in (map(int,sys.argv[1:]) if len(sys.argv)>1 else sorted({shot["scene"] for shot in shots})):
         data=page.evaluate('i=>window.shot(i)',i)
+        if story.get('explainer') and not json.loads(data).get('technical'):
+            raise ValueError('Implement the explainer world in technical.js before rendering.')
         with gzip.open(out/f'{i}.gz','wb',compresslevel=1) as f:f.write(data.encode())
         print(i,len(data),flush=True)
     b.close()

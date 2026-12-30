@@ -1,5 +1,9 @@
 # Ricks Clips Style Kit
 
+**[Technical and educational videos](docs/TECHNICAL.md)** · [Example 3D sheet](docs/examples/perspective/sheet.jpg)
+
+Use `/topic-scout` for research and ranked ideas. Use `/technical-explainer` for a puzzle, experiment, evidence and visual payoff in a custom 3D world. For technical briefs, follow these skills through short-director before building scenes.
+
 **[Start with the production guide](PRODUCTION.md)** · [Visual recipe](docs/SERIES-LOOK.md) · [32-shot M5 sheet](projects/coaster/release/world-M5.jpg)
 
 For this series use PRODUCTION.md and M5.md wherever legacy examples differ. The current baseline is projects/coaster/release/coaster-M5-720p.mp4. Use its saved M5-master.wav for exact narration. Keep earlier releases for comparison.

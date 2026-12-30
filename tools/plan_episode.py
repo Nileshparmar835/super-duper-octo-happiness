@@ -36,6 +36,10 @@ def compile_plan(plan):
         fields(loc, 'place era time weather light palette materials foreground midground background atmosphere ambience', name)
     beats = plan.get('shots')
     require(isinstance(beats, list) and 1 <= len(beats) <= 32, 'Use 1–32 shots')
+    technical = 'explainer' in plan
+    if technical:
+        fields(plan['explainer'], 'question prediction mechanism twist evidence limitation signature', 'Explainer')
+        require(len(beats)>=4, 'An explainer needs a hook, test, reveal and payoff')
     story, lines, cues, ids = [], [], [], set()
     for i, beat in enumerate(beats):
         label = f'Shot {i+1}'
@@ -46,6 +50,9 @@ def compile_plan(plan):
         require(beat['location'] in sets, label+' references an unknown location')
         require(number(start) and (i > 0 or start == 0), label+' needs a start time, beginning at zero')
         shot = dict(scene=scene, start=start, text=beat['text'])
+        if technical:
+            fields(beat, 'beat', label)
+            shot.update(beat=beat['beat'],action=beat['action'])
         if 'captions' in beat:
             parts = beat['captions']
             require(isinstance(parts, list) and all(isinstance(p,str) and p.strip() for p in parts)
@@ -68,7 +75,13 @@ def compile_plan(plan):
             shot['caption_seconds'] = t
     world = {k:v for k,v in plan.items() if k != 'shots'}
     world['shots'] = cues
-    return {'story.json':dict(title=plan['title'], duration=duration, shots=story),
+    timeline = dict(title=plan['title'], duration=duration, shots=story)
+    if technical:
+        order=[s['beat'] for s in story]
+        require(order[0]=='hook' and order[-1]=='payoff' and 'test' in order and 'reveal' in order
+                and order.index('test') < order.index('reveal'), 'Use hook, test, reveal and payoff in order')
+        timeline['explainer']=True
+    return {'story.json':timeline,
             'narration.json':lines, 'world.json':world,
             'script.txt':'\n\n'.join(row[1] for row in lines)+'\n'}
 

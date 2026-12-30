@@ -157,15 +157,36 @@ def sparks(img,u,i):
         def loc(v):return (int(x+W*v*r*cos(a)),int(y+W*(v*r*sin(a)+v*v)))
         cv2.line(img,loc(u*.8),loc(u),(72,188,255),max(1,W//300),cv2.LINE_AA)
     cv2.circle(img,(x,y),max(1,int(W*.08*(1-u/.42))),(175,245,255),-1)
+def technical_camera(path, t):
+    # Use a fixed world up and independent eye/target tracks for optical demonstrations.
+    def track(name):
+        a=np.array(path[name],float)
+        b=np.array(path.get(name+'End',a),float)
+        return a+(b-a)*t
+    eye=track('eye')
+    def unit(v):
+        n=np.linalg.norm(v)
+        if n<1e-7:raise ValueError("Degenerate camera path")
+        return v/n
+    z=unit(eye-track('target'))
+    x=unit(np.cross([0.,1.,0.],z))
+    m=np.eye(4)
+    m[:3,:3]=np.column_stack([x,np.cross(z,x),z])
+    m[:3,3]=eye
+    return m
+
 def drawset(i):
     with gzip.open(out/f'{i}.gz') as f:data=json.load(f)
+    path=data.get('technical')
+    if path:
+        i=-1  # Disable all park-specific effects, props, weather and character overrides.
     surfaces.dress(data['groups'],i)
     cam=np.array(data['cam']).reshape(4,4).T
     night=int(data['night']);prog['night']=float(night)
     prog['spot']=(-.51,2.84,.33) if i in [5,6,7] else (0.,1.34,.37)
     tex={k:texture(decode(v)) for k,v in data['images'].items() if k!=data['sky']}
     sky=cv2.resize(decode(data['images'][data['sky']])[:,:,:3],res)
-    sky=clouds(sky,night,i)
+    if not path:sky=clouds(sky,night,i)
     groups=[];resources=list(tex.values())
     sh.use();sh.clear();ctx.enable(gl.DEPTH_TEST)
     for g in data['groups']:
@@ -185,27 +206,31 @@ def drawset(i):
     for channel,texture_map in enumerate(maps,2):texture_map.use(channel)
     plane=.5 if 5<=i<=7 else -.01
     prog['planeY']=plane
-    index=next(j for j,item in enumerate(shots) if item['scene']==i)
+    index=next(j for j,item in enumerate(shots) if item['scene']==(path['scene'] if path else i))
     duration=starts[index+1]-starts[index]
     ctx.enable(gl.BLEND);ctx.blend_func=gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA
     def frame(u):
         prog['t']=u;prog['shot']=float(i)
         q=u-.5;a=2*pi*u
-        sign=1 if i%2==0 else -1
-        flight=cam.copy()
-        distance={0:6.7,1:12,2:5.9,3:1.88,4:7.35,5:6.6,6:6.35,7:3.6,8:5.9,9:8.8,10:3.61,11:5.8,12:20,13:8.3,14:6.3,15:8.5,16:7,17:5.8,18:17,19:19,20:18,21:9.45,22:4.8,23:28,24:16,25:6.6,26:7.9,27:6.3,28:5.7,29:6.5,30:27,31:4.57}[i]
-        pan=(.32*q-.038*sin(a))*sign
-        if i in (0,3,5,6,7,10,11,14,16,17,28,31):pan*=.58
-        if i in (18,19,20,23,24,26,27,29):pan*=1.88
-        shift={4:.012,11:-.01,16:.038,28:.035,29:-.082}.get(i,0.)
-        push=.31*q*sign
-        # Follow the test car as it arrives and close in on the second aerial.
-        if i==6:push+=.16-.09*q
-        if i==10:push+=.17-.12*q
-        if i in (3,4,11,16,21,22,28,29):push=push*.55-.11
-        if i in (18,19,20):push=.32*q
-        # Orbit the point of interest and dolly toward it with slight roll.
-        flight=flight@move(shift*distance,0,-distance)@rot(pan,0,2)@rot(.049*sin(a+.4),1,2)@move(0,0,distance*(1-push))@rot(.045*sin(a*.84))
+        if path:
+            travel=min(1.,u*(duration+8/30)/duration)
+            flight=technical_camera(path,travel)
+        else:
+            sign=1 if i%2==0 else -1
+            flight=cam.copy()
+            distance={0:6.7,1:12,2:5.9,3:1.88,4:7.35,5:6.6,6:6.35,7:3.6,8:5.9,9:8.8,10:3.61,11:5.8,12:20,13:8.3,14:6.3,15:8.5,16:7,17:5.8,18:17,19:19,20:18,21:9.45,22:4.8,23:28,24:16,25:6.6,26:7.9,27:6.3,28:5.7,29:6.5,30:27,31:4.57}[i]
+            pan=(.32*q-.038*sin(a))*sign
+            if i in (0,3,5,6,7,10,11,14,16,17,28,31):pan*=.58
+            if i in (18,19,20,23,24,26,27,29):pan*=1.88
+            shift={4:.012,11:-.01,16:.038,28:.035,29:-.082}.get(i,0.)
+            push=.31*q*sign
+            # Follow the test car as it arrives and close in on the second aerial.
+            if i==6:push+=.16-.09*q
+            if i==10:push+=.17-.12*q
+            if i in (3,4,11,16,21,22,28,29):push=push*.55-.11
+            if i in (18,19,20):push=.32*q
+            # Orbit the point of interest and dolly toward it with slight roll.
+            flight=flight@move(shift*distance,0,-distance)@rot(pan,0,2)@rot(.049*sin(a+.4),1,2)@move(0,0,distance*(1-push))@rot(.045*sin(a*.84))
         k=1/math.tan(math.radians(data['fov'])*.5)
         proj=np.array([[k*H/W,0,0,0],[0,k,0,0],[0,0,-1.0006,-.07],[0,0,-1,0]])
         seconds=starts[index]+u*(duration+8/30)
@@ -224,6 +249,10 @@ def drawset(i):
                 m=m@around(b-[0,h*.42,0],rot(.039*sin(p*1.31)))
             if 'motion' in g:
                 name=g['motion']['name'];b=g['motion']['pivot']
+                if path and name.startswith('spin:'):
+                    m=around(b,rot((seconds-g['motion'].get('origin',0))*float(g['motion']['rate']),*g['motion'].get('axes',[0,1])))
+                if path and name.startswith('slide:'):
+                    m=move(*(np.array(g['motion']['delta'])*travel))
                 if name=='nose':m=flight@np.linalg.inv(cam)
                 if name=='test':
                     # Walk the approach by arc length and align with its tangent.

@@ -1,5 +1,9 @@
 # Rebuild the M5 short or make a new episode
 
+**[Technical and educational videos](docs/TECHNICAL.md)** · [Example 3D sheet](docs/examples/perspective/sheet.jpg)
+
+Use `/topic-scout` for research and ranked ideas. Use `/technical-explainer` for a puzzle, experiment, evidence and visual payoff in a custom 3D world. For technical briefs, follow these skills through short-director before building scenes.
+
 The reference build is [This Shape Saved Roller Coasters](projects/coaster/release/coaster-M5-720p.mp4). Watch it alongside the [32-shot comparison](projects/coaster/release/world-M5.jpg), [cast](projects/coaster/release/characters.png) and [lighting study](projects/coaster/release/lighting-v7.jpg). The editable version uses illustrated actors on 3D sets. The original channel footage was unavailable. Use the included film as the production baseline.
 
 ## Install once

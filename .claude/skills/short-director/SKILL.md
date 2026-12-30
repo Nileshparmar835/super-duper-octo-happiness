@@ -8,6 +8,8 @@ Read CLAUDE.md and PRODUCTION.md. Treat the following as the creative brief.
 
 $ARGUMENTS
 
+For a broad discovery request, read .claude/skills/topic-scout/SKILL.md first. For technical, educational or explanatory videos read .claude/skills/technical-explainer/SKILL.md and follow its workflow instead of the generic steps below. Keep the selected topic and avoid calling the director again.
+
 1. Inspect the selected film, lighting sheet and storyboard. Pick a unique lowercase project slug. Run `python studio.py new SLUG` once. Work only in that episode unless a shared improvement was requested.
 2. Read .claude/skills/script-writer/SKILL.md. Use it to write the verified story and draft episode.json for the same project. Follow .claude/skills/world-builder/SKILL.md to complete the environment, staging and audio plan before generating speech or building sets.
 3. Run `python tools/plan_episode.py SLUG`. Review script.txt and world.json alongside each other. After M5 timing changes update episode.json, regenerate the inputs and verify again.

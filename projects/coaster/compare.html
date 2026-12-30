@@ -8,7 +8,7 @@ async function compare(){
   const story=await (await fetch('story.json')).json()
   const count=story.shots.length
   document.getElementById('sheet').height=142+531*Math.ceil(count/4)
-  const ref=await load('../../reference/ricks-study/coaster_sheet.jpg')
+  const ref=story.explainer?null:await load('../../reference/ricks-study/coaster_sheet.jpg')
   const g=document.getElementById('sheet').getContext('2d')
   g.fillStyle='#101822';g.fillRect(0,0,2320,g.canvas.height)
   g.fillStyle='#f2f4ff';g.font='bold 41px sans-serif'
@@ -21,9 +21,23 @@ async function compare(){
     const frame=await load('out/f'+String(i).padStart(2,'0')+'.jpg')
     g.fillStyle='#73e0c6';g.font='bold 20px sans-serif'
     g.fillText(String(i+1).padStart(2,'0')+'    FILM',x,y-11)
-    g.fillStyle='#aebed1';g.fillText('REFERENCE',x+278,y-11)
+    g.fillStyle='#aebed1';g.fillText(ref?'REFERENCE':'SHOT PLAN',x+278,y-11)
     g.drawImage(frame,x,y,270,480)
     const scene=story.shots[i].scene
+    if(!ref){
+      g.fillStyle='#f4d480';g.font='bold 21px sans-serif'
+      g.fillText(story.shots[i].beat.toUpperCase(),x+283,y+33,244)
+      let line='',row=0
+      g.font='19px sans-serif';g.fillStyle='#e2ecfc'
+      for(const word of story.shots[i].action.split(/\s+/)){
+        if(g.measureText(line+word).width>245 && line){
+          g.fillText(line,x+283,y+72+row++*27,245);line=''
+        }
+        line+=word+' '
+      }
+      g.fillText(line,x+283,y+72+row*27,245)
+      continue
+    }
     g.drawImage(ref,scene%8*270,Math.floor(scene/8)*480,270,480,x+278,y,270,480)
   }
   window.ready=true
