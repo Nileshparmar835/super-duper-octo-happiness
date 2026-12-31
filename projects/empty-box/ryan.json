@@ -1,0 +1,77 @@
+{
+ "1": {
+  "tone": "hook",
+  "direction": "Warm, conversational American English. Talk to one person. Open on real curiosity with quiet urgency. Stress 'million' and let 'empty box' land as the surprise.",
+  "seed": 101
+ },
+ "2": {
+  "tone": "story",
+  "direction": "Warm, conversational American English. Talk to one person. Brisk and amused, ticking off three quick facts at a normal talking speed.",
+  "seed": 233
+ },
+ "3": {
+  "tone": "story",
+  "direction": "Warm, conversational American English. Talk to one person. Playful and connected, like sharing gossip. Small beat after 'His rival', then stress 'sold'.",
+  "seed": 103
+ },
+ "4": {
+  "tone": "story",
+  "direction": "Warm, conversational American English. Talk to one person. Mimic the rival's smug laugh in your tone without shouting or laughing out loud. Stress 'trash'.",
+  "seed": 104
+ },
+ "5": {
+  "tone": "suspense",
+  "direction": "Warm, conversational American English. Talk to one person. Drop the energy. Quietly intrigued, leaving a small beat. Stress 'smiles'.",
+  "seed": 105
+ },
+ "6": {
+  "tone": "story",
+  "direction": "Warm, conversational American English. Talk to one person. Teasing and cocky for the quoted words, lively but not loud.",
+  "seed": 106
+ },
+ "7": {
+  "tone": "suspense",
+  "direction": "Warm, conversational American English. Talk to one person. Connected and anticipatory at a natural speaking pace, with only a short beat before 'completely empty'.",
+  "seed": 217
+ },
+ "8": {
+  "tone": "suspense",
+  "direction": "Warm, conversational American English. Talk to one person. Lower your voice, as if pointing out something nobody else saw. Stress 'flap'.",
+  "seed": 109
+ },
+ "9": {
+  "tone": "explain",
+  "direction": "Warm, conversational American English. Talk to one person. Hushed, careful and connected, matching the slow peel. Stress 'label'.",
+  "seed": 110
+ },
+ "10": {
+  "tone": "reveal",
+  "direction": "Warm, conversational American English. Talk to one person. Genuine surprise that builds through 'there it is', then stress 'upside down' clearly and relax.",
+  "seed": 111
+ },
+ "11": {
+  "tone": "wonder",
+  "direction": "Warm, conversational American English. Talk to one person. Controlled awe. Give 'forty years' some space.",
+  "seed": 112
+ },
+ "12": {
+  "tone": "reveal",
+  "direction": "Warm, conversational American English. Talk to one person. Controlled excitement, brighter, landing firmly on 'ten million dollars' without shouting.",
+  "seed": 113
+ },
+ "13": {
+  "tone": "suspense",
+  "direction": "Warm, conversational American English. Talk to one person. Dry, deadpan amusement. Unhurried.",
+  "seed": 114
+ },
+ "14": {
+  "tone": "story",
+  "direction": "Warm, conversational American English. Talk to one person. Warm and innocent at a normal, flowing talking speed. A straight face on 'sweet'.",
+  "seed": 245
+ },
+ "15": {
+  "tone": "payoff",
+  "direction": "Warm, conversational American English. Talk to one person. Friendly, cheeky and satisfied, with a slight smile and a gentle falling finish. Stress 'trash'.",
+  "seed": 116
+ }
+}
