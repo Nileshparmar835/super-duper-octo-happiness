@@ -8,6 +8,19 @@ from engine import *
 import art,world,cast
 
 HERE=Path(__file__).resolve().parent
+import sys
+sys.path.append(str(HERE.parents[1]))
+from tools.camera_moves import move_camera
+
+# Alternate scale around the narrative beats. Preserve the clues and the overhead test.
+MOVEMENT = {
+    "box":"push","laugh":"establish","rival":"push","trash":"crane",
+    "smile":"push","notlooked":"orbit","goon":"establish","open":"crane",
+    "notinside":"pullback","flap":"push","glass":"establish","years":"orbit",
+    "sunset":"establish","offer":"push","shock":"push","sweet":"orbit",
+    "give":"establish","gift":"pullback",
+}
+
 TL=json.load(open(HERE/'timing.json'))
 SHOTS=TL['shots'];WORDS=TL['words'];DUR=TL['duration'];FPS=30
 for i,s in enumerate(SHOTS): s['end']=SHOTS[i+1]['start'] if i+1<len(SHOTS) else DUR
@@ -234,6 +247,9 @@ class Film:
     def cam(self,t,dur,a,b,whip=(0,0,0)):
         u=clamp(t/dur); e=.7*smooth(u)+.3*u
         eye=lerp(a[0],b[0],e)+np.array(whip,float)*(1-out3(t/.34)); tgt=lerp(a[1],b[1],e)+np.array(whip,float)*.35*(1-out3(t/.34))
+        move=MOVEMENT.get(SHOTS[self.shot]['id'])
+        if move:
+            return move_camera(eye,tgt,a[2]*(1-e)+b[2]*e,u,dur,move,1 if self.shot%2 else -1)
         # arc round the subject for real parallax, alternating direction, with a slow breathe in/out
         side=1 if self.shot%2 else -1
         rel=(R('y',side*radians(11)*(u-.5))[:3,:3])@(eye-tgt)
@@ -264,6 +280,10 @@ class Film:
             eye,tgt,fov=self.cam(t,dur,a,a)
             k=out3((t-.36)/.45)
             eye=lerp(eye,lerp(wide[0],(.65,2.3,1.3),u),k);tgt=lerp(tgt,wide[1],k);fov=38+(50-38)*k
+            # Follow the gavel hit out to the room, keeping the price board legible.
+            eye=eye+k*np.array([-.46*u,.66,.82])
+            tgt=tgt+k*np.array([-.27,.09,0])
+            fov+=7*k
             sc=Scene(self,hall,eye,tgt,fov,T0);signs(sc)
             ang=-1.15*(1-clamp(t/hit)**3) if t<hit else -.16*abs(sin((t-hit)*17))*exp(-(t-hit)*7)
             sc.gavel(ang)
@@ -351,7 +371,7 @@ class Film:
             sc.crowd('smile','any',skip=(0,1,2,5,6,7))
             return done(sc,aperture=1.3)
         if sid=='open':
-            sc=S_(hall,((1.3,3.3,.7),(.3,1.8,-3.6),38),((.5,3.45,-.1),(.15,1.8,-3.6),35),(0,.2,.3));signs(sc)
+            sc=S_(hall,((1.3,3.3,.7),(.43,1.8,-3.6),40),((.5,3.45,-.1),(.45,1.8,-3.6),38),(0,.2,.3));signs(sc)
             side=radians(128)*smooth((t-.25)/.55); fr=radians(140)*smooth((t-.85)/.6); bk=radians(100)*smooth((t-1.35)/.8)
             op=(fr,bk,side);[sc.mesh(n,m) for n,m in box_dyn(B,op)]
             fm=dict(flap_models(B,op))['flap_b'];sc.quad(label_quad(fm),'label')
@@ -370,7 +390,7 @@ class Film:
         OPEN=(radians(140),radians(95),radians(128))
         fm=dict(flap_models(B,OPEN))['flap_b']; LC=(np.array((0,0,LZ,1))@fm.T)[:3]
         if sid=='notinside':
-            sc=S_(hall,((2.7,2.7,1.0),(.55,1.8,-3.55),34),((1.8,2.55,.4),(.6,1.85,-3.55),32),(.5,0,0));signs(sc)
+            sc=S_(hall,((2.7,2.7,1.0),(.55,1.8,-3.55),41),((1.8,2.55,.4),(.6,1.85,-3.55),38),(.5,0,0));signs(sc)
             sc.actor(owner('sly' if t>.8 else 'neutral','point','hip',look=-1,headTilt=-9*smooth((t-.7)/.3),blink=BLINK),(1.0,.4,-3.85))
             [sc.mesh(n,m) for n,m in box_dyn(B,OPEN)];sc.quad(label_quad(fm),'label');sc.spot(.8);sc.crowd('laugh','stage')
             return done(sc,aperture=1.0)
@@ -453,7 +473,7 @@ class Film:
                 q=(c[0]+(p[0]-.5)*3.0+.12*sin(t*3+i),c[1]+1.9-fall*2.9,c[2]+(p[2]-.5)*1.4)
                 sc.quad(facing_quad(q,.24,.12,sc.eye,sin(t*4+i*2)*.9),'note')
         if sid=='offer':
-            sc=S_(exam,((X+.3,2.3,5.6),(X+.1,1.6,-.8),40),((X+.12,2.15,4.3),(X+.1,1.65,-.8),38),(0,.3,0));room(sc);desk_label(sc)
+            sc=S_(exam,((X+.3,2.3,5.6),(X+.1,1.6,-.8),40),((X+.12,2.15,4.3),(X+.1,1.65,-.8),43),(0,.3,0));room(sc);desk_label(sc)
             sc.actor(col('smile','up','up'),(X+.85,0,-1.15))
             sc.actor(owner('shock' if t>1.1 else 'neutral','hip','hip'),(X-.65,0,-1.15),bob=.05*max(0,sin((t-1.1)*8))*exp(-max(0,t-1.1)*2))
             k=back((t-.5)/.35)

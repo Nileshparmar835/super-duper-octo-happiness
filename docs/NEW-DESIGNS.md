@@ -1,5 +1,7 @@
 # Let the script decide who appears
 
+Follow [the camera guide](../docs/CAMERA.md). Write `camera_move` per shot. Alternate purposeful tracking and wider establishing views with close reactions. Protect detail shots and optical demonstrations.
+
 Write the script first. Identify the actions the viewer needs to see. Choose the smallest cast that serves them. No owner, rival, presenter, human, pair or fixed number of actors is required. Keep Ryan as the off-screen narrator. Give each new video its own setting and any new characters their own silhouettes. Keep those designs consistent inside the video.
 
 ## Plan and draw the cast

@@ -2,7 +2,9 @@
 import os,sys,json,gzip,base64,math,subprocess,time
 from pathlib import Path
 import surfaces,atmosphere
-from timeline import shots,starts
+from timeline import shots,starts,story
+sys.path.append(str(Path(__file__).resolve().parents[2]))
+from tools.camera_moves import select,move_camera
 import moderngl as gl,numpy as np,cv2
 from math import pi,sin,cos
 cv2.setNumThreads(1)
@@ -157,23 +159,23 @@ def sparks(img,u,i):
         def loc(v):return (int(x+W*v*r*cos(a)),int(y+W*(v*r*sin(a)+v*v)))
         cv2.line(img,loc(u*.8),loc(u),(72,188,255),max(1,W//300),cv2.LINE_AA)
     cv2.circle(img,(x,y),max(1,int(W*.08*(1-u/.42))),(175,245,255),-1)
-def technical_camera(path, t):
+def technical_camera(path, t, duration=1, mode="exact", side=1):
     # Use a fixed world up and independent eye/target tracks for optical demonstrations.
     def track(name):
         a=np.array(path[name],float)
         b=np.array(path.get(name+'End',a),float)
         return a+(b-a)*t
-    eye=track('eye')
+    eye,target,fov=move_camera(track('eye'),track('target'),path['fov'],t,duration,mode,side)
     def unit(v):
         n=np.linalg.norm(v)
         if n<1e-7:raise ValueError("Degenerate camera path")
         return v/n
-    z=unit(eye-track('target'))
+    z=unit(eye-target)
     x=unit(np.cross([0.,1.,0.],z))
     m=np.eye(4)
     m[:3,:3]=np.column_stack([x,np.cross(z,x),z])
     m[:3,3]=eye
-    return m
+    return m,fov
 
 def drawset(i):
     with gzip.open(out/f'{i}.gz') as f:data=json.load(f)
@@ -212,9 +214,11 @@ def drawset(i):
     def frame(u):
         prog['t']=u;prog['shot']=float(i)
         q=u-.5;a=2*pi*u
+        lens=data['fov']
         if path:
             travel=min(1.,u*(duration+8/30)/duration)
-            flight=technical_camera(path,travel)
+            mode=select(shots[index],index,story.get('explainer',False))
+            flight,lens=technical_camera(path,travel,duration,mode,1 if index%2 else -1)
         else:
             sign=1 if i%2==0 else -1
             flight=cam.copy()
@@ -231,7 +235,7 @@ def drawset(i):
             if i in (18,19,20):push=.32*q
             # Orbit the point of interest and dolly toward it with slight roll.
             flight=flight@move(shift*distance,0,-distance)@rot(pan,0,2)@rot(.049*sin(a+.4),1,2)@move(0,0,distance*(1-push))@rot(.045*sin(a*.84))
-        k=1/math.tan(math.radians(data['fov'])*.5)
+        k=1/math.tan(math.radians(lens)*.5)
         proj=np.array([[k*H/W,0,0,0],[0,k,0,0],[0,0,-1.0006,-.07],[0,0,-1,0]])
         seconds=starts[index]+u*(duration+8/30)
         prog['clockTime']=seconds

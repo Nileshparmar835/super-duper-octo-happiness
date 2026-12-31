@@ -5,8 +5,10 @@ import math
 from pathlib import Path
 import re
 if __package__:
+    from .camera_moves import MOVES
     from .ryan_delivery import MODES
 else:
+    from camera_moves import MOVES
     from ryan_delivery import MODES
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -56,6 +58,10 @@ def compile_plan(plan):
         require(beat['location'] in sets, label+' references an unknown location')
         require(number(start) and (i > 0 or start == 0), label+' needs a start time, beginning at zero')
         shot = dict(scene=scene, start=start, text=beat['text'])
+        if 'camera_move' in beat:
+            mode=beat['camera_move']
+            require(isinstance(mode,str) and mode in MOVES, label+' needs a valid camera_move')
+            shot['camera_move']=mode
         if technical:
             fields(beat, 'beat', label)
             shot.update(beat=beat['beat'],action=beat['action'])

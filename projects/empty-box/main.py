@@ -36,16 +36,16 @@ if __name__=='__main__':
         for sid in ids:
             t=time.time();cv2.imwrite(f'/tmp/{sid}.jpg',still(f,sid));print(sid,round(time.time()-t,2),flush=True)
     elif cmd=='sheet':
-        (OUT/'stills').mkdir(exist_ok=True);r=Renderer(1080,1920);f=Film(r);prewarm(f,[s['start']+PICK.get(s['id'],.65)*(s['end']-s['start']) for s in SHOTS]);start=time.time()
+        (OUT/'stills-camera-v2').mkdir(exist_ok=True,parents=True);r=Renderer(1080,1920);f=Film(r);prewarm(f,[s['start']+PICK.get(s['id'],.65)*(s['end']-s['start']) for s in SHOTS]);start=time.time()
         for i,s in enumerate(SHOTS):
-            p=OUT/'stills'/f'{i+1:02}-{s["id"]}.jpg'
+            p=OUT/'stills-camera-v2'/f'{i+1:02}-{s["id"]}.jpg'
             if p.exists():continue
             if time.time()-start>240: print('MORE');sys.exit(3)
             cv2.imwrite(str(p),still(f,s['id']),[cv2.IMWRITE_JPEG_QUALITY,94]);print(p.name,flush=True)
         print('DONE')
     elif cmd=='proof' or cmd=='final':
         W=360 if cmd=='proof' else 1080
-        d=OUT/(cmd+'-parts');d.mkdir(exist_ok=True)
+        d=OUT/(cmd+'-parts-camera-v2');d.mkdir(exist_ok=True,parents=True)
         total=round(DUR*FPS);chunk=150 if cmd=='proof' else 45;r=Renderer(W,W*16//9);f=Film(r);prewarm(f,[n/FPS for n in range(total)]);start=time.time();last=0
         for a in range(0,total,chunk):
             p=d/f'{a:05}.mp4'
