@@ -371,7 +371,7 @@ class Film:
             sc.crowd('smile','any',skip=(0,1,2,5,6,7))
             return done(sc,aperture=1.3)
         if sid=='open':
-            sc=S_(hall,((1.3,3.3,.7),(.43,1.8,-3.6),40),((.5,3.45,-.1),(.45,1.8,-3.6),38),(0,.2,.3));signs(sc)
+            sc=S_(hall,((1.3,3.3,.7),(.49,1.8,-3.6),41),((1.75,3.68,.12),(.52,1.8,-3.6),39),(0,.2,.3));signs(sc)
             side=radians(128)*smooth((t-.25)/.55); fr=radians(140)*smooth((t-.85)/.6); bk=radians(100)*smooth((t-1.35)/.8)
             op=(fr,bk,side);[sc.mesh(n,m) for n,m in box_dyn(B,op)]
             fm=dict(flap_models(B,op))['flap_b'];sc.quad(label_quad(fm),'label')
@@ -473,7 +473,7 @@ class Film:
                 q=(c[0]+(p[0]-.5)*3.0+.12*sin(t*3+i),c[1]+1.9-fall*2.9,c[2]+(p[2]-.5)*1.4)
                 sc.quad(facing_quad(q,.24,.12,sc.eye,sin(t*4+i*2)*.9),'note')
         if sid=='offer':
-            sc=S_(exam,((X+.3,2.3,5.6),(X+.1,1.6,-.8),40),((X+.12,2.15,4.3),(X+.1,1.65,-.8),43),(0,.3,0));room(sc);desk_label(sc)
+            sc=S_(exam,((X+.32,2.32,5.6),(X+.1,1.6,-.8),41),((X+.44,2.18,4.65),(X+.1,1.65,-.8),44),(0,.3,0));room(sc);desk_label(sc)
             sc.actor(col('smile','up','up'),(X+.85,0,-1.15))
             sc.actor(owner('shock' if t>1.1 else 'neutral','hip','hip'),(X-.65,0,-1.15),bob=.05*max(0,sin((t-1.1)*8))*exp(-max(0,t-1.1)*2))
             k=back((t-.5)/.35)
@@ -520,7 +520,7 @@ class Film:
             sc.crowd('smile','stage',skip=(0,1,2,5,6,7))
             return done(sc,aperture=.5)
         if sid=='gift':
-            sc=S_(hall,((.1,2.0,3.9),(0,1.35,-1.0),40),((0,1.95,3.2),(-.02,1.4,-1.0),38));signs(sc)
+            sc=S_(hall,((.1,1.65,3.9),(0,1.35,-1.0),40),((.2,1.38,3.62),(-.02,1.4,-1.0),38));signs(sc)
             op=smooth((t-.15)/.4)
             base=T(-.22,.78,-.8)@S(.62);[sc.mesh(n,m) for n,m in box_dyn(base,(radians(130)*op,radians(95)*op,radians(100)*op))]
             sc.actor(rival('stern' if t<1.5 else 'bored','hold','hold',headTilt=round(7*smooth((t-1.3)/.4))),(-.48,0,-1.05))

@@ -27,7 +27,7 @@ class CameraTests(unittest.TestCase):
 
     def test_optical_alignment(self):
         self.assertEqual(select({}, 1, True), 'exact')
-        self.assertEqual(select({}, 1), 'establish')
+        self.assertTrue(all(select({}, i) == 'exact' for i in range(32)))
         base = ([2,4,8],[0,1,0],46)
         self.assertEqual(move_camera(*base,.45,2,'exact'),base)
 

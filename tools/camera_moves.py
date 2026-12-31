@@ -16,9 +16,8 @@ MOVES = {
 def select(shot,index,precision=False):
     if "camera_move" in shot:
         return shot["camera_move"]
-    if precision:
-        return "exact"
-    return ("push","establish","detail","orbit","push","crane","detail","pullback")[index%8]
+    # Preserve the authored track unless the shot explicitly requests a move.
+    return "exact"
 
 def move_camera(eye,target,fov,u,duration,move,side=1):
     if move=="exact":

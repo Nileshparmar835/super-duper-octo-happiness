@@ -14,6 +14,6 @@ In episode.json keep the prose camera direction and add a camera_move to each sh
 | detail | Stay close for small clues, hands and printed information |
 | exact | Preserve the authored camera track for matched views and optical tests |
 
-Aim for a wider setup or payoff every three to five shots where the story warrants it. Keep moving in the direction of the action. Avoid swinging the camera on every cut. Place enough real geometry beyond the shot edges for the wide pass. Use exact when the authored move is already strong. Without camera_move, story shots cycle through varied framing and technical explainers keep their authored trajectories.
+Go wide when the viewer needs to see the room, the distance between people, or the scale of the result. Keep the shot tight if the extra space would distract from a face or clue. Keep moving in the direction of the action. Avoid swinging the camera on every cut. Place enough real geometry beyond the shot edges for the wide pass. Use exact when the authored move is already strong. Without camera_move the authored trajectory stays unchanged. Never choose a move by shot number.
 
 Inspect the first, middle and last frames of each move, then watch the narrated proof at phone size. Check for cut-off hands, hidden faces, unreadable labels, exposed set edges, motion through objects and sudden direction changes. Adjust the base camera or target before widening further. Preview before the full render.
