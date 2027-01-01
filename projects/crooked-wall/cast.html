@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8">
+<script type="module">
+import {portrait,rick,draw} from './web/toon.js'
+window.make=spec=>draw(spec,portrait,rick).toDataURL().split(',')[1]
+window.ready=true
+</script>

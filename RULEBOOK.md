@@ -157,3 +157,9 @@ Never reuse a music track from a previous video. Keep a music log (video → tra
 ## 51. Every camera key stays inside the set
 A camera fitted to "include everyone" can fly backwards through a wall or above a ceiling. Clamp every camera key inside the set's
 walls and ceiling, and scan every frame for it before rendering.
+
+## 52. Length is free up to one minute
+A Short may be any length up to 60 seconds. This replaces any fixed or default duration. Never pad or rush to hit a number.
+
+## 53. Follow the 3D rules
+Read [docs/3D-RULES.md](docs/3D-RULES.md) before building any 3D episode.

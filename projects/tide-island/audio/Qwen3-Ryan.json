@@ -1,0 +1,128 @@
+{
+  "voice": "Qwen3-Ryan",
+  "input": "ffedba79daad2ba65d1f66a9b739ab8f6e46e78ab88b46b59337966339281580",
+  "audio": "aebb6ac87276177064dec3b9433c5bc87ee227bf2d6b7e30b3f27d57a85fee20",
+  "passages": [
+    {
+      "tone": "hook",
+      "start": 0,
+      "text": "This island costs one dollar. And in six hours, it's gone!",
+      "rate": 1.1023060796645703,
+      "gap_seconds": 0.187125,
+      "seed": 301
+    },
+    {
+      "tone": "story",
+      "start": 4.175,
+      "text": "Every high tide, the ocean swallows it whole.",
+      "rate": 1.0905067740286298,
+      "gap_seconds": 0.12508333333333332,
+      "seed": 302
+    },
+    {
+      "tone": "story",
+      "start": 6.913,
+      "text": "So when Grandma Pearl buys it, the man who sold it can't stop laughing.",
+      "rate": 1.1104673928520574,
+      "gap_seconds": 0.12429166666666666,
+      "seed": 303
+    },
+    {
+      "tone": "story",
+      "start": 11.725,
+      "text": "\"Enjoy your new home!\" says Baxter. \"Hope you can swim!\"",
+      "rate": 1.085312917382179,
+      "gap_seconds": 0.132,
+      "seed": 404
+    },
+    {
+      "tone": "suspense",
+      "start": 15.349,
+      "text": "But Pearl just opens her umbrella, and waits.",
+      "rate": 1.1199303449050668,
+      "gap_seconds": 0.28633333333333333,
+      "seed": 305
+    },
+    {
+      "tone": "suspense",
+      "start": 18.616,
+      "text": "She checks the tide. She checks the moon. And she circles one date.",
+      "rate": 1.119923114053234,
+      "gap_seconds": 0.28975,
+      "seed": 306
+    },
+    {
+      "tone": "story",
+      "start": 23.75,
+      "text": "Meanwhile, Baxter builds a giant luxury hotel, right across the water.",
+      "rate": 1.1067550044574115,
+      "gap_seconds": 0.11829166666666667,
+      "seed": 307
+    },
+    {
+      "tone": "reveal",
+      "start": 27.993,
+      "text": "Then the big day arrives. The lowest tide in nineteen years!",
+      "rate": 1.1199960830395612,
+      "gap_seconds": 0.17495833333333333,
+      "seed": 308
+    },
+    {
+      "tone": "suspense",
+      "start": 32.428,
+      "text": "The sea pulls back, and back, and back!",
+      "rate": 1.119784923032657,
+      "gap_seconds": 0.316125,
+      "seed": 1009
+    },
+    {
+      "tone": "reveal",
+      "start": 35.045,
+      "text": "And Pearl's tiny island? It just keeps growing!",
+      "rate": 1.119996719160105,
+      "gap_seconds": 0.169125,
+      "seed": 810
+    },
+    {
+      "tone": "reveal",
+      "start": 38.273,
+      "text": "Across the bay, under the pier, straight under Baxter's hotel!",
+      "rate": 1.1202102182011708,
+      "gap_seconds": 0.17379166666666668,
+      "seed": 911
+    },
+    {
+      "tone": "explain",
+      "start": 42.211,
+      "text": "Her deed says she owns all the sand joined to her island.",
+      "rate": 1.1199878081820644,
+      "gap_seconds": 0.13945833333333332,
+      "seed": 2212
+    },
+    {
+      "tone": "story",
+      "start": 46.052,
+      "text": "\"That's my lobby!\" yells Baxter. \"Actually,\" says Pearl, \"it's mine.\"",
+      "rate": 1.0808080808080809,
+      "gap_seconds": 0.11966666666666667,
+      "seed": 2113
+    },
+    {
+      "tone": "story",
+      "start": 51.132,
+      "text": "\"But don't worry, dear. I'll rent it to you.\"",
+      "rate": 1.119981402472377,
+      "gap_seconds": 0.13404166666666667,
+      "seed": 814
+    },
+    {
+      "tone": "payoff",
+      "start": 54.309,
+      "text": "\"Just one dollar, per grain of sand!\"",
+      "rate": 1.0,
+      "gap_seconds": 0.2507916666666667,
+      "seed": 315
+    }
+  ],
+  "model_sha256": "38b1d5971bdbd982b561cccec982669a53b0537c3cf5e9bd4778ed07bb2f5137"
+}
