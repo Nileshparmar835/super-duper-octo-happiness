@@ -19,3 +19,47 @@ Write the script first. Identify the actions the viewer needs to see. Choose the
 4. Keep cast.json, SLUG_cast.js, approved-poses.png when applicable, technical.js and set-signatures.json with each project in Git. The duplicate checks compare projects available in this checkout. Keep past project folders when cloning for production. Retain the voice, motion and delivery checks from CLAUDE.md.
 
 For an auction story, a sharp-haired appraiser with a folding loupe and a velvet-clad auctioneer might meet in a sunken auction hall with brass balconies and a rotating display. For a turbine story, use a wind technician with a safety visor on a suspended maintenance platform above a coastal wind farm. Design around the current script instead of copying either example.
+
+## Preserve the coaster portrait style
+
+Use the two original drawings in `characters/park-poses.png` to check head shape, white facial shading, brows, eye spacing, contour weight and limb proportions. The default human renderer is `parkLead` from `characters/park_leads.js`. Keep a separate identity for each speaking part. A recolor alone fails the silhouette check. Write original outfits and expressions around the story. A machine, animal, crowd or technical subject can still be 3D geometry.
+
+For example, a seaside arcade visitor could wear this hoodie. Choose a new silhouette for the next story.
+
+```json
+{
+  "Max": {
+    "outfit": "hoodie",
+    "top": "#edac2d",
+    "trim": "#c94c29",
+    "hairStyle": "cap",
+    "hatCol": "#cf2730"
+  }
+}
+```
+
+Supported outfit choices are hoodie, suit and overalls. Hair and hat shapes are cap, tuft, sweep, bun, beanie and brim. Add round glasses with `"glasses":"round"`. Use six-digit hex colors. The three values in optional fabric, cap or denim palettes run from the left shadow through the highlight to the right shadow. Preview all six poses before locking the cast.
+
+For a pre-existing episode with a generic human portrait function, generate a new temporary project and port the new human branch of its cast JS into the episode. Preserve the episode's own custom drawings. Rebuild the pose sheet. The studio checks the portrait entry point, compares the locked drawings and checks exported expression frames and aspect ratios. The director still needs to inspect likeness and composition.
+
+## Direct motion in the 3D world
+
+Design the foreground for parallax, leave a readable path for the subject and put recognizable location-specific details at a second and third depth. Animate one background element where it serves the story. Keep the ground at the reflection height and choose one visible light direction. Review the ground contact, sky, material scale and silhouette during camera moves.
+
+In technical.js, use the supplied actor function. This example runs three world units towards camera during the middle of the shot. The travel interval uses normalized shot progress. The renderer alternates arms and stride, adds vertical motion and translates the floor shadows. Give the actor a clear path and choose its orientation to suit the action.
+
+```js
+actor('Max', 0, 0, -3, 'shock', {
+  travel: {gait: 'run', delta: [0, 0, 3], start: 0.10, end: 0.90}
+}, 1)
+```
+
+Use walk for slower steps. For static gestures set L and R to hip, point, hold, up or wave. Time the start and end to the recorded line. For long moves, use the camera eye and target tracks to follow the subject. Use camera_move exact for optical demonstrations or precisely authored tracks.
+
+The location time and weather inform the initial settings. Use effects on a location or shot to override the defaults. Check daylight, shadow direction and fog against the actual sky texture. Keep rain off in sheltered locations. Set reflection to zero for dry boards or dusty surfaces. Follow the [lighting guide](../projects/coaster/EFFECTS.md).
+
+## Review before release
+
+1. Run cast and inspect out/style-comparison.jpg. The coaster reference is above the new cast. Lock only after checking every row.
+2. Run sheet. Inspect out/world.jpg for props and framing. Inspect out/camera-board.jpg for the first, middle and last views of every shot. Check that the camera stays clear of walls, that eyes and payoff details are readable, and that the transitions preserve the direction of movement.
+3. Run the narrated proof and the motion checks. Inspect the caption band, foot contact and sound timing at phone size. Correct any mismatch before final export. Keep Ryan and the current caption style.

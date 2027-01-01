@@ -17,7 +17,7 @@ parts = [open(os.path.join(root, "engine/web/toonbase.js")).read(),
          open(os.path.join(root, "characters/park_leads.js")).read()]
 design=os.path.join(proj,"cast.json")
 if os.path.isfile(design):
-    parts.pop()  # The legacy park lead drawings are only needed by the old cast.
+    # Include the same lead renderer in every custom cast bundle.
     with open(design, encoding="utf8") as f:
         parts.append("export const outfits = "+json.dumps(json.load(f))+";")
 for cast in glob.glob(os.path.join(proj, "*_cast.js")):

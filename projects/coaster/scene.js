@@ -46,9 +46,18 @@ function card(canvas,x,y,z,w,h){
 function actor(role,x,y,z,expr,pose={},scale=1,flip=false){
   const a=card(portrait(role,{expr,...pose}),x,y+1.125*scale,z,1.2*scale,2.4*scale)
   a.userData.cast={role,expr,pose,flip};
+  // Bind the actor and its floor shadows to the same travel path.
+  const track=pose.travel
+  if(track) {
+    if(!['walk','run'].includes(track.gait)||!Array.isArray(track.delta)||track.delta.length!==3||
+       !track.delta.every(Number.isFinite)||!(track.start>=0&&track.end<=1&&track.start<track.end))
+      throw Error('Use walk/run, a 3D delta and an ordered shot interval for '+role)
+    a.userData.motion={name:'gait:'+scene.children.length,pivot:[x,y,z],...track}
+  }
   if(!flip){const shadow=ball(new T.MeshBasicMaterial({color:0x161828,transparent:true,opacity:.32}),x+.48*scale,y+.001,z-.33*scale,.78*scale,.006,.14*scale);shadow.rotation.y=.56}
   if(flip) a.rotation.z=Math.PI
   else ball(new T.MeshBasicMaterial({color:0x271929,transparent:true,opacity:.19}),x,y-.005,z,.24*scale,.006,.068*scale)
+  if(track)for(const m of scene.children.slice(scene.children.indexOf(a)+1))m.userData.motion=a.userData.motion
 }
 function sign(str,x,y,z,w,h,bg,fg){
   const c=document.createElement('canvas')
@@ -838,6 +847,13 @@ function pack(technical){
 
 export function castFrames({role,pose,expr}){
   const alt=role==='rival'?expr:expr==='nervous'?'shock':expr==='smile'?'grin':expr
-  return [{expr},{expr,blink:true},{expr:alt,headTilt:4,look:.42},
-          {expr,headTilt:-4,L:role==='owner'?'hold':'wave'}].map(v=>portrait(role,{...pose,...v}))
+  const frames=[{expr},{expr,blink:true},{expr:alt,headTilt:4,look:.42},
+          {expr,headTilt:-4,L:role==='owner'?'hold':'wave'}]
+  if(pose.travel){
+    const step=pose.travel.gait==='run'?63:38
+    for(const stride of [step,0,-step,0]){
+      frames.push({expr,stride,L:stride>0?'point':'hip',R:stride<0?'point':'hip'})
+    }
+  }
+  return frames.map(v=>portrait(role,{...pose,...v}))
 }

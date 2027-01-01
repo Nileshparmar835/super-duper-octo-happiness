@@ -197,7 +197,9 @@ def drawset(i):
         i=-1  # Disable all park-specific effects, props, weather and character overrides.
     surfaces.dress(data['groups'],i)
     cam=np.array(data['cam']).reshape(4,4).T
-    night=int(data['night']);prog['night']=float(night)
+    fx=cinematic.settings(story,path['scene'] if path else i,data['night'],bool(path))
+    night=int(fx['night'])
+    prog['night']=float(night)
     prog['spot']=(-.51,2.84,.33) if i in [5,6,7] else (0.,1.34,.37)
     tex={k:texture(decode(v)) for k,v in data['images'].items() if k!=data['sky']}
     sky=cv2.resize(decode(data['images'][data['sky']])[:,:,:3],res)
@@ -219,7 +221,6 @@ def drawset(i):
     groups.sort(key=lambda item:item[1][0,20]<1)
     shadow.use(1)
     for channel,texture_map in enumerate(maps,2):texture_map.use(channel)
-    fx=cinematic.settings(story,path['scene'] if path else i,night,bool(path))
     plane=fx['plane']
     env=cinematic.environment(ctx,night,fx['hdri'])
     resources.append(env)
@@ -275,6 +276,17 @@ def drawset(i):
                 m=m@around(b-[0,h*.42,0],rot(.039*sin(p*1.31)))
             if 'motion' in g:
                 name=g['motion']['name'];b=g['motion']['pivot']
+                if path and name.startswith('gait:'):
+                    track=g['motion']
+                    frac=(travel-track['start'])/(track['end']-track['start'])
+                    shift=np.asarray(track['delta'],float)*min(1,max(0,frac))
+                    if 'cast' in g and 0<frac<1:
+                        run=track['gait']=='run'
+                        cycles=max(1,round(np.linalg.norm(track['delta'])/(1.24 if run else .9)))
+                        phase=frac*cycles
+                        pose=4+int(phase*4)%4
+                        shift[1]+=abs(sin(2*pi*phase))*h*(.048 if run else .021)
+                    m=move(*shift)@m
                 if path and name.startswith('spin:'):
                     m=around(b,rot((seconds-g['motion'].get('origin',0))*float(g['motion']['rate']),*g['motion'].get('axes',[0,1])))
                 if path and name.startswith('slide:'):

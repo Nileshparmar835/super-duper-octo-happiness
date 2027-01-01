@@ -15,7 +15,12 @@ def read(path):
 def silhouette(actor):
     if actor.get("design"):
         return ("custom", actor["design"])
-    return tuple(actor.get(k) for k in ("hat", "hairStyle", "outfit", "glasses"))
+    # Compare what the reference painter will actually draw.
+    cut = actor.get('cut') or {'hoodie':'hoodie','suit':'suit','school':'suit'}.get(actor.get('outfit'),'bib')
+    hair = actor.get('hairStyle')
+    if hair not in ('sweep','cap','tuft','bun','brim','beanie'):
+        hair = 'cap' if actor.get('hat') else ('tuft' if hair=='spiky' else 'sweep')
+    return cut, hair, bool(actor.get('glasses'))
 
 
 def others(project):
@@ -37,37 +42,10 @@ def make_cast(project, roles):
     used = {silhouette(a) for a in previous(project)}
     cast = {r: existing[r] for r in roles if r in existing}
     used.update(silhouette(a) for a in cast.values())
-    hats = [
-        "fedora",
-        "hardhat",
-        "straw",
-        "pilot",
-        "beanie",
-        "tophat",
-        "bun",
-        "long",
-        "curly",
-        "spiky",
-        "pigtails",
-        "hair",
-    ]
-    outfits = [
-        "overalls",
-        "suit",
-        "trench",
-        "lab",
-        "hoodie",
-        "vest",
-        "pilot",
-        "school",
-        "tee",
-    ]
-    choices = [
-        (h, o, g)
-        for h in hats
-        for o in outfits
-        for g in (None, "round", "goggles", "aviator")
-    ]
+    choices = [(hair, outfit, glasses)
+               for hair in ("cap","sweep","tuft","bun","brim","beanie")
+               for outfit in ("overalls","hoodie","suit")
+               for glasses in (None,"round")]
     rng.shuffle(choices)
     colors = [
         "#e25135",
@@ -85,19 +63,19 @@ def make_cast(project, roles):
             continue
         for hat, outfit, glasses in choices:
             actor = {"outfit": outfit, "glasses": glasses}
-            actor["hairStyle" if hat in hats[6:] else "hat"] = hat
+            actor["hairStyle"] = hat
             if silhouette(actor) not in used:
                 break
         else:
             raise ValueError("Add new silhouettes to the design palette.")
-        used.add(silhouette(actor))
         actor.update(
             top=colors[len(cast) % len(colors)],
             hair=rng.choice(["#91492c", "#37212b", "#cc8846", "#665253"]),
-            hatCol=rng.choice(colors),
+            hatCol=colors[(len(cast)+1) % len(colors)],
             pants="#36405c",
             tie="#da5941",
         )
+        used.add(silhouette(actor))
         cast[role] = actor
     return {role: cast[role] for role in roles}
 
@@ -125,7 +103,15 @@ def initialize(project):
     draw(g,pose,outfits[role])
     return c
   }
-  rick(g,outfits[role],{weight:.82,...pose,expr:aliases[pose.expr]||pose.expr})
+  const a=outfits[role]
+  const shade=(h,k)=>'#'+h.slice(1).match(/../g).map(v=>Math.min(255,Math.round(parseInt(v,16)*k)).toString(16).padStart(2,'0')).join('')
+  const palette=h=>[shade(h,.77),h,shade(h,.62)]
+  const cut=a.cut||(['suit','school'].includes(a.outfit)?'suit':a.outfit==='hoodie'?'hoodie':'bib')
+  const hairStyle=['tuft','sweep','cap','bun','brim','beanie'].includes(a.hairStyle)?a.hairStyle:a.hat?'cap':a.hairStyle==='spiky'?'tuft':'sweep'
+  parkLead(g,role,{...pose,expr:aliases[pose.expr]||pose.expr},{
+    ...a,cut,hairStyle,fabric:a.fabric||palette(a.top||'#ffbd2d'),
+    trim:a.trim||shade(a.top||'#ffbd2d',.64),cap:a.cap||palette(a.hatCol||'#ef4332')
+  })
   return c
 }
 """)
@@ -144,6 +130,25 @@ def initialize(project):
         "(story.shots[i].action||story.shots[i].text).split",
     )
     comparison.write_text(html)
+
+
+def check_painter(project):
+    actors = read(project / "cast.json")
+    if not any(not a.get("design") for a in actors.values()):
+        return
+    src = (project / f"{project.name}_cast.js").read_text(encoding="utf8")
+    src = re.sub(r"/\*.*?\*/|//[^\n]*", "", src, flags=re.S)
+    if re.search(r"\brick\s*\(", src) or not re.search(r"\bparkLead\s*\(", src):
+        raise ValueError("This portrait file uses the legacy painter. Port its human roles to parkLead and review the new pose sheet.")
+
+
+def compare_leads(project):
+    reference = project.parents[1] / 'characters' / 'park-poses.png'
+    with Image.open(reference) as ref, Image.open(project / 'out' / 'poses.png') as poses:
+        board = Image.new('RGB',(max(ref.width,poses.width),ref.height+poses.height),'#111827')
+        board.paste(ref,(0,0))
+        board.paste(poses,(0,ref.height))
+        board.save(project / 'out' / 'style-comparison.jpg',quality=94)
 
 
 def check_cast(project):

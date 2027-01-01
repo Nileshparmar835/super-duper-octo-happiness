@@ -40,3 +40,7 @@ For the coaster sample run the following from its project directory after buildi
 python export.py 0 5 6 9 13 22
 python -m unittest test_cinematic test_surfaces
 ```
+
+## Compiled episode settings
+
+When using the episode compiler, author effects in episode.json. Compilation combines the location's time and weather, effects.default, location effects, effects.scenes keyed by scene ID, and individual shot effects in that order. Later choices take priority. Review story.json after recompiling. The night flag selects the lighting environment. Build a matching visible sky in the world module. Dry daylight scenes retain soft lighting with restrained atmospheric depth. For a wet floor set plane to its actual world height. Rain, fog and reflections are art-directed controls. Technical shots default to clear views without dust or rain.

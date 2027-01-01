@@ -31,6 +31,21 @@ def number(value):
     return type(value) in (int, float) and math.isfinite(value)
 
 
+def scene_light(location,technical):
+    """Keep each cut in the same location consistent. Authored values win."""
+    weather=location['weather'].lower()
+    time=location['time'].lower()
+    night=bool(re.search(r'\b(night|midnight|dusk|nighttime)\b',time))
+    wet=bool(re.search(r'\b(rain|rainy|drizzle|downpour|storm)\b',weather))
+    if re.search(r'\b(no rain|dry|indoors?|sheltered)\b',weather):
+        wet=False
+    foggy=bool(re.search(r'\b(fog|mist|misty|foggy|haze|hazy)\b',weather))
+    return dict(night=night, rain=wet and not technical, reflection=.66 if wet else 0.,
+                plane=0., volume=.16 if technical else .94 if foggy else .42 if night else .26,
+                particles=0 if technical or wet else 185, softness=2.4, environment=.32,
+                exposure=0., saturation=1.03, contrast=1.045)
+
+
 def compile_plan(plan):
     fields(plan, 'title premise payoff style', 'Episode')
     if plan.get('lead_roles'):
@@ -62,6 +77,18 @@ def compile_plan(plan):
             mode=beat['camera_move']
             require(isinstance(mode,str) and mode in MOVES, label+' needs a valid camera_move')
             shot['camera_move']=mode
+        elif not technical:
+            words=beat['camera'].lower()
+            for pattern,move in [(r'\b(locked|fixed|exact)\b','exact'),
+                                 (r'\b(detail|macro|insert)\b','detail'),
+                                 (r'\b(crane|overhead)\b','crane'),
+                                 (r'\b(pullback|pull back|widen)\b','pullback'),
+                                 (r'\b(establish|establishing|wide)\b','establish'),
+                                 (r'\b(orbit|arc)\b','orbit'),
+                                 (r'\b(push|push-in)\b','push')]:
+                if re.search(pattern,words):
+                    shot['camera_move']=move
+                    break
         if technical:
             fields(beat, 'beat', label)
             shot.update(beat=beat['beat'],action=beat['action'])
@@ -104,6 +131,16 @@ def compile_plan(plan):
     roles=plan.get('lead_roles',[])
     require(isinstance(roles,list) and all(isinstance(r,str) and r.strip()==r and r and r!='__proto__' for r in roles) and len(set(roles))==len(roles),'Check lead_roles')
     timeline['lead_roles']=roles
+    defaults=plan.get('effects',{}).get('default',{})
+    overrides=plan.get('effects',{}).get('scenes',{})
+    timeline['effects']={'scenes':{}}
+    for beat in beats:
+        loc=sets[beat['location']]
+        key=str(beat['scene'])
+        values=scene_light(loc,technical)
+        for source in (defaults,loc.get('effects',{}),overrides.get(key,{}),beat.get('effects',{})):
+            values.update(source)
+        timeline['effects']['scenes'][key]=values
     if technical:
         order=[s['beat'] for s in story]
         require(order[0]=='hook' and order[-1]=='payoff' and 'test' in order and 'reveal' in order

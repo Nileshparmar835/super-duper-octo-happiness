@@ -6,7 +6,7 @@ import moderngl as gl
 
 
 def settings(story, scene, night, technical):
-    opts = dict(softness=2.4, environment=0.32, hdri=None,
+    opts = dict(night=bool(night), softness=2.4, environment=0.32, hdri=None,
                 reflection=float(night), plane=.5 if 5 <= scene <= 7 else -.01,
                 volume=1.0 if night else .45, particles=0 if technical else 420,
                 exposure=0., saturation=1.045, contrast=1.065, rain=bool(night and not technical))

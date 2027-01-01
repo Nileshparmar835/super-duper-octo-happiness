@@ -78,6 +78,7 @@ def build():
     fresh=(project/'cast.json').exists() or (project.name!='coaster' and profile.exists())
     if fresh:
         episode_design.check_cast(project)
+        episode_design.check_painter(project)
         if args.action in ('sheet','preview','proof','render'):
             episode_design.check_world(project)
     elif args.action=='lock-cast':
@@ -85,6 +86,7 @@ def build():
     run(py,tools/'build_toon.py',project)
     run(py,tools/'preview_sheet.py',args.name,out/'poses.png','--poses')
     if fresh:
+        episode_design.compare_leads(project)
         if args.action!='cast':
             episode_design.review(project,lock=args.action=='lock-cast')
         if args.action=='lock-cast':
@@ -98,6 +100,8 @@ def build():
         return
     run(py,'export.py')
     series_style.check_cast(project)
+    if fresh and args.action in ('sheet','preview','proof','render'):
+        run(py,tools/'camera_board.py',width=216)
     if args.action=='sheet':
         run(py,'preview_world.py',width=540)
         print(out/'world.jpg')
