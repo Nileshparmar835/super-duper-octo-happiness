@@ -1,4 +1,6 @@
 # This Shape Saved Roller Coasters
+See [lighting and scene effects](EFFECTS.md) for the original renderer defaults and per-scene overrides.
+
 See [the current Ryan instructions](../../docs/QWEN-RYAN.md) for the default narrated build. Earlier silent and music-only examples document the visual development process.
 
 The working example contains 32 scene setups, 1,890 frames, a 63-second caption track, an original instrumental score and an effects reel. The camera movement and caption timing are reconstructed from the storyboard. The original MP4 and narration were unavailable.

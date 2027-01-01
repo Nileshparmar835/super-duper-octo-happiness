@@ -1,5 +1,7 @@
 # Working in this repo (instructions for the agent)
 
+For every new series episode, follow the [original renderer lighting and effects rules](projects/coaster/EFFECTS.md). Plan the light, reflective surfaces and atmosphere with each scene. Keep the approved cast, camera direction, captions and Ryan narration intact. Review the actual rendered shots before delivery.
+
 For new Ricks Clips series scripts, apply [/ricks-story](.claude/skills/ricks-story/SKILL.md) before drafting. Pair each line with an intentional angle and reveal. Preserve approved scripts for camera-only edits.
 
 Follow [the camera guide](docs/CAMERA.md). Write `camera_move` per shot. Alternate purposeful tracking and wider establishing views with close reactions. Protect detail shots and optical demonstrations.

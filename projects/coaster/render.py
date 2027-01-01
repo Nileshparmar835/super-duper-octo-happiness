@@ -1,7 +1,7 @@
 """Render exported coaster sets with animated cameras, cast, props and directional shadows."""
 import os,sys,json,gzip,base64,math,subprocess,time
 from pathlib import Path
-import surfaces,atmosphere
+import surfaces,atmosphere,cinematic
 from timeline import shots,starts,story
 sys.path.append(str(Path(__file__).resolve().parents[2]))
 from tools.camera_moves import select,move_camera
@@ -51,9 +51,22 @@ void main(){
 """+atmosphere.material_code+"""
   float sunlit=1.;
   if(all(lessThan(abs(lightP-.5),vec3(.499)))){
+    vec2 texel=1./vec2(textureSize(depth,0));
+    float receiver=lightP.z-.0018;
+    float blockers=0.,gap=0.;
+    for(int j=0;j<8;j++){
+      float angle=float(j)*2.39996;
+      vec2 offset=vec2(cos(angle),sin(angle))*softness*1.5;
+      float dz=receiver-textureLod(depth,lightP.xy+offset*texel,0.).r;
+      if(dz>0.){gap+=dz;blockers+=1.;}
+    }
+    float radius=softness*clamp(.42+gap*48./max(1.,blockers),.42,2.2);
     sunlit=0.;
-    for(int i=-1;i<=1;i++) for(int j=-1;j<=1;j++)
-      sunlit+=step(lightP.z-.0018,texture(depth,lightP.xy+vec2(i,j)/1536.).r)/9.;
+    for(int j=0;j<20;j++){
+      float angle=float(j)*2.39996;
+      vec2 offset=vec2(cos(angle),sin(angle))*sqrt((float(j)+.5)/20.)*radius;
+      sunlit+=step(receiver,textureLod(depth,lightP.xy+offset*texel,0.).r)*.05;
+    }
   }
   vec3 key=normalize(vec3(-.83,1.,.38));
   float diff=max(dot(n,key),0.);
@@ -111,7 +124,7 @@ void main(){
 }"""
 prog=ctx.program(vertex_shader=vert,fragment_shader=frag)
 prog['albedoR']=2;prog['normalM']=3;prog['reflected']=4;prog['viewport']=res
-prog['tex']=0;prog['depth']=1
+prog['skyLight']=5;prog['tex']=0;prog['depth']=1
 sprog=ctx.program(vertex_shader="""#version 330
 in vec3 pos;in mat4 model;uniform mat4 sun;void main(){gl_Position=sun*model*vec4(pos,1.);}""",fragment_shader='#version 330\nvoid main(){}')
 def unit(v):return v/np.linalg.norm(v)
@@ -206,7 +219,16 @@ def drawset(i):
     groups.sort(key=lambda item:item[1][0,20]<1)
     shadow.use(1)
     for channel,texture_map in enumerate(maps,2):texture_map.use(channel)
-    plane=.5 if 5<=i<=7 else -.01
+    fx=cinematic.settings(story,path['scene'] if path else i,night,bool(path))
+    plane=fx['plane']
+    env=cinematic.environment(ctx,night,fx['hdri'])
+    resources.append(env)
+    env.use(5)
+    for key in ('softness','environment','reflection','volume'):
+        prog[key]=float(fx[key])
+    if fx['particles']:
+        particles,handles=cinematic.dust(ctx,fx['particles'],cam[:3,3]-cam[:3,2]*6,night,W)
+        resources.extend(handles)
     prog['planeY']=plane
     index=next(j for j,item in enumerate(shots) if item['scene']==(path['scene'] if path else i))
     duration=starts[index+1]-starts[index]
@@ -276,7 +298,7 @@ def drawset(i):
             if i==12 and not g.get('cast') and not g.get('frames') and np.max(ins[:,13])>5:
                 m=np.diag([1+.38*max(0,1-u*1.7),1-.19*max(0,1-u*1.7),1,1])@m
             calls.append((vao,len(ins),mat(m),g['frames'][pose] if g['frames'] else None))
-        for reflected in ([True,False] if night else [False]):
+        for reflected in ([True,False] if fx['reflection']>0 else [False]):
             prog['mirrorPass']=int(reflected)
             if reflected:
                 # Reflect the full camera basis, then clip below the waterline.
@@ -294,8 +316,10 @@ def drawset(i):
                 prog['action'].write(action);prog['mapped']=int(tag is not None)
                 if tag:tex[tag].use(0)
                 vao.render(instances=count)
+        if fx['particles']:
+            particles(fbo,mat(projection),seconds)
         raw=np.frombuffer(fbo.read(components=4,dtype='f4'),np.float32).reshape(H,W,4)[::-1]
-        img=atmosphere.finish(raw,np.roll(sky,int((u-.5)*W*.048),axis=1),i,seconds,projection,plane)
+        img=atmosphere.finish(raw,np.roll(sky,int((u-.5)*W*.048),axis=1),i,seconds,projection,plane,fx,night)
         if i==8 or i==9:
             pulse=(u*2)%1
             if .34<pulse<.76:

@@ -1,5 +1,7 @@
 # THE RICKS CLIPS STYLE RULEBOOK
 
+For every new series episode, follow the [original renderer lighting and effects rules](projects/coaster/EFFECTS.md). Plan the light, reflective surfaces and atmosphere with each scene. Keep the approved cast, camera direction, captions and Ryan narration intact. Review the actual rendered shots before delivery.
+
 **[Let the script decide the cast and world](docs/NEW-DESIGNS.md)**. Keep Ryan and the series visual style. Choose any characters the script needs, or none. Build an original 3D setting. Run `cast`, inspect the sheet, then `lock-cast` before `verify`. The coaster characters and locations are reference material only.
 
 ## Coaster series workflow
@@ -108,6 +110,7 @@ Every video must pass the **PRE-DELIVERY CHECKLIST** at the bottom before anythi
 ---
 
 ## PRE-DELIVERY CHECKLIST (all must be YES)
+- [ ] Checked soft shadows, HDRI lighting, planar reflections, volumetric fog, particles and color grading against the scene plan. Faces, clues and captions stay clear in motion.
 - [ ] Story with a person, a trick and a twist, not an explainer; the title passes the title test (A1–A4)
 - [ ] The hook passes the triple hook and the visual hook rule (B5, H39)
 - [ ] Every clause has a story action + camera move on the timeline (E23)

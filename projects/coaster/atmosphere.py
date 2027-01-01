@@ -4,13 +4,18 @@ import numpy as np
 
 declarations="""
 uniform sampler2DArray albedoR, normalM;
-uniform sampler2D reflected;
+uniform sampler2D reflected, skyLight;
+uniform float softness, environment, reflection, volume;
 uniform vec2 viewport;
 uniform float planeY, clockTime;
 uniform int mirrorPass;
 uniform mat4 sun;
 """
 brdf="""
+vec3 radiance(vec3 dir,float lod){
+    vec2 uv=vec2(atan(dir.z,dir.x)/6.2831853,asin(clamp(dir.y,-1.,1.))/3.14159265)+.5;
+    return max(textureLod(skyLight,uv,lod).rgb,vec3(0.));
+}
 vec3 ggx(vec3 n, vec3 v, vec3 l, vec3 albedo,float roughness,float metal){
     vec3 h=normalize(l+v);
     float ndh=max(0.,dot(n,h)),ndv=max(.025,dot(n,v)),ndl=max(.001,dot(n,l));
@@ -34,6 +39,10 @@ vec3 mist(vec3 origin,vec3 dir,float distanceToSurface){
         vec3 lp=(sun*vec4(w,1.)).xyz*.5+.5;
         float visible=step(lp.z-.002,textureLod(depth,lp.xy,0.).r);
         float density=exp(-max(0.,w.y)*.37)*(.6+.6*noise(w.xz*.48+vec2(w.y*.2,.13*clockTime)));
+        if(night<.5){
+            scatter+=dt*density*vec3(.011,.009,.006)*(.18+.82*visible);
+            continue;
+        }
         float radius=max(.02,lamp.y-w.y)*.54+.12;
         float r=min(length(w.xz-lamp.xz),length(w.xz-lamp2.xz));
         float cone=(1.-smoothstep(radius*.12,radius,r))*step(w.y,lamp.y);
@@ -66,19 +75,23 @@ material_code="""
 surface_finish="""
   vec3 viewDir=normalize(v);
   vec3 env=mix(vec3(.09,.10,.13),vec3(.31,.42,.58),smoothstep(-.3,.6,reflect(-viewDir,n).y));
+  vec3 skySpec=radiance(reflect(-viewDir,n),rough*6.);
+  env=mix(env,skySpec/(1.+.24*skySpec),environment);
+  vec3 diffuse=sqrt(radiance(n,6.));
+  col+=environment*base*(1.-metal)*(diffuse-vec3(mix(.60,.29,night)))*.72;
   col+=env*(metal*.37+(glass?.36:0.))*(1.-rough);
   col+=ggx(n,viewDir,key,base,rough,metal)*sunlit*mix(.83,.32,night);
   if(night>.5){
     col+=ggx(n,viewDir,normalize(spot-P),base,rough,metal)*vec3(1.,.64,.26)*lam;
-    if(mirrorPass==0 && abs(P.y-planeY)<.021 && N.y>.9){
+  }
+    if(reflection>0. && mirrorPass==0 && abs(P.y-planeY)<.021 && N.y>.9){
       float pools=smoothstep(.31,.68,noise(P.xz*1.31)+.19*noise(P.xz*6.));
       float fres=pow(1.-clamp(viewDir.y,0.,1.),3.);
       vec2 ripple=vec2(noise(P.xz*12.+clockTime),noise(P.zx*16.-clockTime))-.5;
       vec2 coord=gl_FragCoord.xy/viewport+ripple*.004;
       vec3 bounce=texture(reflected,coord).rgb;
-      col=mix(col*.83,bounce,clamp((.065+.49*pools+.16*fres),.1,.78));
+      col=mix(col*(1.-.17*min(1.,reflection)),bounce,clamp(reflection*(.065+.49*pools+.16*fres),0.,.92));
     }
-  }
 """
 lighting="""
  if(C.w>1.5)col*=night>.5?4.1:2.85;
@@ -86,26 +99,28 @@ lighting="""
  if(shot>=5.&&shot<=7.&&mapped==1&&C.w>.5&&abs(P.z+2.75)<.04){
    col*=base.r>base.g*1.6?vec3(2.45,.94,.67):vec3(1.03,.99,.92);
  }
- if(night>.5&&mirrorPass==0)col+=mist(eye,-v/d,d);
+ if(volume>0.&&mirrorPass==0)col+=volume*(C.w>.5?.35:1.)*mist(eye,-v/d,d);
 """
 
-def finish(img,sky,shot,seconds,projection,plane):
+def finish(img,sky,shot,seconds,projection,plane,fx,night):
     h,w=img.shape[:2]
     rgb=img[:,:,:3][:,:,::-1].copy()
     transparent=img[:,:,3]<.01
-    rgb[transparent]=sky[transparent]/255.
+    rgb[transparent]+=sky[transparent]/255.
     small=cv2.resize(np.maximum(rgb-1.,0.),(w//3,h//3),interpolation=cv2.INTER_AREA)
     bright=cv2.GaussianBlur(small,(0,0),max(1.,w/260))
     wide=cv2.GaussianBlur(small,(0,0),max(2.,w/76))
     rgb+=cv2.resize(.58*bright+.36*wide,(w,h))
-    night=5<=shot<=13
+    rgb*=2.**fx['exposure']
+    luma=rgb@np.array([.0722,.7152,.2126],dtype='f')
+    rgb=luma[...,None]+(rgb-luma[...,None])*fx['saturation']
     # Soft highlight shoulder and a cool shadow / warm highlight split.
     rgb*=np.array([1.09,1.015,.992] if night else [1.014,1.,1.025],dtype='f')
-    rgb=np.maximum(0.,(rgb-.38)*1.065+.38)
+    rgb=np.maximum(0.,(rgb-.38)*fx['contrast']+.38)
     high=np.maximum(0.,rgb-.79)
     rgb=np.minimum(rgb,.79)+.21*high/(.21+high)
     pic=np.clip(rgb*255,0,255).astype('uint8')
-    if night:
+    if fx["rain"]:
         rain(pic,seconds,projection,plane,shot)
     return pic
 
