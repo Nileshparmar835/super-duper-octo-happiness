@@ -42,3 +42,5 @@ Read RULEBOOK.md, then docs/01, docs/05 and docs/07 (the measured 19-video Ricks
 10. Scripts are original. Use the triple hook (docs/03) and the Ricks formula (docs/02). Check the topic isn't already saturated with copycat videos.
 11. Never commit API keys.
 12. After each upload, add any new corrections to docs/05.
+
+**Before modelling anything, research it (RULEBOOK 52).** Record it in `projects/<slug>/references.json`; renders are blocked without it.
