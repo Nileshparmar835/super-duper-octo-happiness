@@ -1,0 +1,82 @@
+{
+ "1": {
+  "tone": "hook",
+  "direction": "Natural American storyteller talking to a friend: expressive and lively at a comfortable mid-low pitch, brisk connected pace, no long pauses, never shrill or shouting. Open with intrigued disbelief and stress 'ten years'.",
+  "seed": 501
+ },
+ "2": {
+  "tone": "story",
+  "direction": "Natural American storyteller talking to a friend: expressive and lively at a comfortable mid-low pitch, brisk connected pace, no long pauses, never shrill or shouting. Bouncy and quick, three short facts run together at a fast talking speed. Stress 'crooked'.",
+  "seed": 602
+ },
+ "3": {
+  "tone": "story",
+  "direction": "Natural American storyteller talking to a friend: expressive and lively at a comfortable mid-low pitch, brisk connected pace, no long pauses, never shrill or shouting. Light gossip with a smile.",
+  "seed": 503
+ },
+ "4": {
+  "tone": "story",
+  "direction": "Natural American storyteller talking to a friend: expressive and lively at a comfortable mid-low pitch, brisk connected pace, no long pauses, never shrill or shouting. Playful, stress 'fanciest' with mock grandeur.",
+  "seed": 404
+ },
+ "5": {
+  "tone": "story",
+  "direction": "Natural American storyteller talking to a friend: expressive and lively at a comfortable mid-low pitch, brisk connected pace, no long pauses, never shrill or shouting. Act the snooty complaint, then the order, firmly.",
+  "seed": 505
+ },
+ "6": {
+  "tone": "suspense",
+  "direction": "Natural American storyteller talking to a friend: expressive and lively at a comfortable mid-low pitch, brisk connected pace, no long pauses, never shrill or shouting. Quieter and intrigued, a small beat before 'Nobody looks'.",
+  "seed": 406
+ },
+ "7": {
+  "tone": "story",
+  "direction": "Natural American storyteller talking to a friend: expressive and lively at a comfortable mid-low pitch, brisk connected pace, no long pauses, never shrill or shouting. Matter-of-fact with growing concern.",
+  "seed": 407
+ },
+ "8": {
+  "tone": "suspense",
+  "direction": "Natural American storyteller talking to a friend: expressive and lively at a comfortable mid-low pitch, brisk connected pace, no long pauses, never shrill or shouting. Knowing and dry, stress 'his own window'.",
+  "seed": 408
+ },
+ "9": {
+  "tone": "suspense",
+  "direction": "Natural American storyteller talking to a friend: expressive and lively at a comfortable mid-low pitch, brisk connected pace, no long pauses, never shrill or shouting. Excited suspense at a normal speaking pitch, clear and lively, building toward 'rumble'.",
+  "seed": 609
+ },
+ "10": {
+  "tone": "reveal",
+  "direction": "Natural American storyteller talking to a friend: expressive and lively at a comfortable mid-low pitch, brisk connected pace, no long pauses, never shrill or shouting. Urgent excitement, stress 'racing' without shouting.",
+  "seed": 2110
+ },
+ "11": {
+  "tone": "reveal",
+  "direction": "Natural American storyteller talking to a friend: expressive and lively at a comfortable mid-low pitch, brisk connected pace, no long pauses, never shrill or shouting. Delighted amazement, stress 'splits' and 'in two'.",
+  "seed": 511
+ },
+ "12": {
+  "tone": "wonder",
+  "direction": "Natural American storyteller talking to a friend: expressive and lively at a comfortable mid-low pitch, brisk connected pace, no long pauses, never shrill or shouting. Warm relief, stress 'every single one'.",
+  "seed": 512
+ },
+ "13": {
+  "tone": "suspense",
+  "direction": "Natural American storyteller talking to a friend: expressive and lively at a comfortable mid-low pitch, brisk connected pace, no long pauses, never shrill or shouting. Dry comic timing, short beat after 'Well'.",
+  "seed": 513
+ },
+ "14": {
+  "tone": "explain",
+  "direction": "Natural American storyteller talking to a friend: expressive and lively at a comfortable mid-low pitch, brisk connected pace, no long pauses, never shrill or shouting. Amused and animated with clear rise and fall in pitch, as if sharing the funniest detail. Stress 'one little gap'.",
+  "seed": 2114
+ },
+ "15": {
+  "tone": "story",
+  "direction": "Natural American storyteller, cheerful and clear at a comfortable medium pitch, brisk connected pace, lively rise and fall. Never low or mumbled.",
+  "seed": 2115
+ },
+ "16": {
+  "tone": "payoff",
+  "direction": "Natural American storyteller talking to a friend: expressive and lively at a comfortable mid-low pitch, brisk connected pace, no long pauses, never shrill or shouting. Say it quickly in one breath, bright and cheeky with a grin.",
+  "seed": 616
+ }
+}

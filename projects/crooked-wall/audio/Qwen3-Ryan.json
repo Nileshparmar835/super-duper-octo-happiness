@@ -1,0 +1,136 @@
+{
+  "voice": "Qwen3-Ryan",
+  "input": "f371d851f1616df2012be45d5ebdcc02555bbd9868277dfddc321aca8084dff6",
+  "audio": "2ee2b1b7589611fb6221c71bb1eb642519890d665e7d25145a5ea29a47a738de",
+  "passages": [
+    {
+      "tone": "hook",
+      "start": 0,
+      "text": "This man spent ten years building one wall, in the middle of nowhere.",
+      "rate": 1.1099378259125552,
+      "gap_seconds": 0.19275,
+      "seed": 501
+    },
+    {
+      "tone": "story",
+      "start": 4.355,
+      "text": "No house. No garden. Just a giant crooked wall.",
+      "rate": 1.110135199466819,
+      "gap_seconds": 0.11783333333333333,
+      "seed": 602
+    },
+    {
+      "tone": "story",
+      "start": 7.986,
+      "text": "The whole village thinks he's lost it.",
+      "rate": 1.109746056508927,
+      "gap_seconds": 0.118625,
+      "seed": 503
+    },
+    {
+      "tone": "story",
+      "start": 10.039,
+      "text": "Especially Reginald, who owns the fanciest house in town.",
+      "rate": 1.110091621650249,
+      "gap_seconds": 0.13683333333333333,
+      "seed": 404
+    },
+    {
+      "tone": "story",
+      "start": 13.316,
+      "text": "\"It ruins my view!\" he says. \"Tear it down!\"",
+      "rate": 1.0871460471303687,
+      "gap_seconds": 0.15033333333333335,
+      "seed": 505
+    },
+    {
+      "tone": "suspense",
+      "start": 16.954,
+      "text": "Old Otto just points at the mountain. Nobody looks.",
+      "rate": 1.1099600798403193,
+      "gap_seconds": 0.289125,
+      "seed": 406
+    },
+    {
+      "tone": "story",
+      "start": 21.429,
+      "text": "So Reginald hires a crew and knocks out one small piece,",
+      "rate": 1.1101860186018602,
+      "gap_seconds": 0.13254166666666667,
+      "seed": 407
+    },
+    {
+      "tone": "suspense",
+      "start": 26.003,
+      "text": "right in front of his own window.",
+      "rate": 1.1097684592402903,
+      "gap_seconds": 0.3015,
+      "seed": 408
+    },
+    {
+      "tone": "suspense",
+      "start": 27.865,
+      "text": "Then one freezing night, the whole mountain starts to rumble.",
+      "rate": 1.1100511247443763,
+      "gap_seconds": 0.29104166666666664,
+      "seed": 609
+    },
+    {
+      "tone": "reveal",
+      "start": 32.24,
+      "text": "A monster wave of snow comes racing straight for the village!",
+      "rate": 1.1098270907649623,
+      "gap_seconds": 0.17345833333333333,
+      "seed": 2110
+    },
+    {
+      "tone": "reveal",
+      "start": 35.784,
+      "text": "And that crooked wall? It splits the avalanche in two!",
+      "rate": 1.1033359293873313,
+      "gap_seconds": 0.17695833333333333,
+      "seed": 511
+    },
+    {
+      "tone": "wonder",
+      "start": 39.174,
+      "text": "Every house is safe. Every single one.",
+      "rate": 1.1099898957668581,
+      "gap_seconds": 0.23304166666666667,
+      "seed": 512
+    },
+    {
+      "tone": "suspense",
+      "start": 42.548,
+      "text": "Well, except for one.",
+      "rate": 1.1102596550431196,
+      "gap_seconds": 0.292,
+      "seed": 513
+    },
+    {
+      "tone": "explain",
+      "start": 44.626,
+      "text": "All because of that one little gap.",
+      "rate": 1.1095479272181579,
+      "gap_seconds": 0.14154166666666668,
+      "seed": 2114
+    },
+    {
+      "tone": "story",
+      "start": 46.553,
+      "text": "The next morning, Otto taps on the chimney and hands him a shovel.",
+      "rate": 1.1101493084180636,
+      "gap_seconds": 0.153625,
+      "seed": 2115
+    },
+    {
+      "tone": "payoff",
+      "start": 50.322,
+      "text": "\"Enjoy the view!\"",
+      "rate": 0.9625511723111276,
+      "gap_seconds": 0.22908333333333333,
+      "seed": 616
+    }
+  ],
+  "model_sha256": "38b1d5971bdbd982b561cccec982669a53b0537c3cf5e9bd4778ed07bb2f5137"
+}

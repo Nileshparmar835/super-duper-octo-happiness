@@ -1,0 +1,180 @@
+{
+ "title": "She Bought an Island That Disappears Every Day",
+ "duration": 56.53333333333333,
+ "shots": [
+  {
+   "scene": 0,
+   "id": "hook",
+   "start": 0,
+   "text": "This island costs one dollar."
+  },
+  {
+   "scene": 1,
+   "id": "gone",
+   "start": 2.0,
+   "text": "And in six hours, it's gone!"
+  },
+  {
+   "scene": 2,
+   "id": "swallow",
+   "start": 4.075,
+   "text": "Every high tide, the ocean swallows it whole."
+  },
+  {
+   "scene": 3,
+   "id": "buy",
+   "start": 6.813,
+   "text": "So when Grandma Pearl buys it,"
+  },
+  {
+   "scene": 4,
+   "id": "laugh",
+   "start": 9.003,
+   "text": "the man who sold it can't stop laughing."
+  },
+  {
+   "scene": 5,
+   "id": "enjoy",
+   "start": 11.625,
+   "text": "\"Enjoy your new home!\" says Baxter."
+  },
+  {
+   "scene": 6,
+   "id": "swim",
+   "start": 14.175,
+   "text": "\"Hope you can swim!\""
+  },
+  {
+   "scene": 7,
+   "id": "umbrella",
+   "start": 15.249,
+   "text": "But Pearl just opens her umbrella, and waits."
+  },
+  {
+   "scene": 8,
+   "id": "tide",
+   "start": 18.516,
+   "text": "She checks the tide."
+  },
+  {
+   "scene": 9,
+   "id": "moon",
+   "start": 19.906,
+   "text": "She checks the moon."
+  },
+  {
+   "scene": 10,
+   "id": "date",
+   "start": 21.406,
+   "text": "And she circles one date."
+  },
+  {
+   "scene": 11,
+   "id": "build",
+   "start": 23.65,
+   "text": "Meanwhile, Baxter builds a giant luxury hotel,"
+  },
+  {
+   "scene": 12,
+   "id": "across",
+   "start": 26.49,
+   "text": "right across the water."
+  },
+  {
+   "scene": 13,
+   "id": "bigday",
+   "start": 27.893,
+   "text": "Then the big day arrives."
+  },
+  {
+   "scene": 14,
+   "id": "lowest",
+   "start": 29.863,
+   "text": "The lowest tide in nineteen years!"
+  },
+  {
+   "scene": 15,
+   "id": "pull",
+   "start": 32.328,
+   "text": "The sea pulls back, and back, and back!"
+  },
+  {
+   "scene": 16,
+   "id": "tiny",
+   "start": 34.945,
+   "text": "And Pearl's tiny island?"
+  },
+  {
+   "scene": 17,
+   "id": "grow",
+   "start": 36.645,
+   "text": "It just keeps growing!"
+  },
+  {
+   "scene": 18,
+   "id": "bay",
+   "start": 38.173,
+   "text": "Across the bay,"
+  },
+  {
+   "scene": 19,
+   "id": "pier",
+   "start": 39.253,
+   "text": "under the pier,"
+  },
+  {
+   "scene": 20,
+   "id": "hotel",
+   "start": 40.053,
+   "text": "straight under Baxter's hotel!"
+  },
+  {
+   "scene": 21,
+   "id": "deed",
+   "start": 42.111,
+   "text": "Her deed says she owns"
+  },
+  {
+   "scene": 22,
+   "id": "sand",
+   "start": 43.791,
+   "text": "all the sand joined to her island."
+  },
+  {
+   "scene": 23,
+   "id": "lobby",
+   "start": 45.952,
+   "text": "\"That's my lobby!\" yells Baxter."
+  },
+  {
+   "scene": 24,
+   "id": "mine",
+   "start": 48.502,
+   "text": "\"Actually,\" says Pearl, \"it's mine.\""
+  },
+  {
+   "scene": 25,
+   "id": "worry",
+   "start": 51.032,
+   "text": "\"But don't worry, dear."
+  },
+  {
+   "scene": 26,
+   "id": "rent",
+   "start": 52.852,
+   "text": "I'll rent it to you.\""
+  },
+  {
+   "scene": 27,
+   "id": "dollar",
+   "start": 54.209,
+   "text": "\"Just one dollar,"
+  },
+  {
+   "scene": 28,
+   "id": "grain",
+   "start": 55.139,
+   "text": "per grain of sand!\""
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "1": {
+  "tone": "hook",
+  "direction": "Bright, animated American storyteller, smiling, with lively pitch movement and a quick natural pace. No long pauses. Grab attention with excited disbelief. Punch 'one dollar' and 'gone'.",
+  "seed": 301
+ },
+ "2": {
+  "tone": "story",
+  "direction": "Bright, animated American storyteller, smiling, with lively pitch movement and a quick natural pace. No long pauses. Amazed and playful, rising on 'swallows'.",
+  "seed": 302
+ },
+ "3": {
+  "tone": "story",
+  "direction": "Bright, animated American storyteller, smiling, with lively pitch movement and a quick natural pace. No long pauses. Cheerful gossip, leaning into 'can't stop laughing'.",
+  "seed": 303
+ },
+ "4": {
+  "tone": "story",
+  "direction": "Bright, animated American storyteller, smiling, with lively pitch movement and a quick natural pace. No long pauses. Act the quote: a teasing, show-off voice with big sing-song energy.",
+  "seed": 404
+ },
+ "5": {
+  "tone": "suspense",
+  "direction": "Bright, animated American storyteller, smiling, with lively pitch movement and a quick natural pace. No long pauses. Intrigued and light, with a mischievous lift on 'waits'.",
+  "seed": 305
+ },
+ "6": {
+  "tone": "suspense",
+  "direction": "Bright, animated American storyteller, smiling, with lively pitch movement and a quick natural pace. No long pauses. Quick build, each sentence a step higher, then stress 'one date'.",
+  "seed": 306
+ },
+ "7": {
+  "tone": "story",
+  "direction": "Bright, animated American storyteller, smiling, with lively pitch movement and a quick natural pace. No long pauses. Breezy and amused, stressing 'giant luxury hotel'.",
+  "seed": 307
+ },
+ "8": {
+  "tone": "reveal",
+  "direction": "Bright, animated American storyteller, smiling, with lively pitch movement and a quick natural pace. No long pauses. Excited announcement. Punch 'lowest tide'.",
+  "seed": 308
+ },
+ "9": {
+  "tone": "suspense",
+  "direction": "Bright, animated American storyteller, smiling, with lively pitch movement and a quick natural pace. No long pauses. Amazed but conversational, building gently. Keep a natural speaking pitch, no shouting.",
+  "seed": 1009
+ },
+ "10": {
+  "tone": "reveal",
+  "direction": "Bright, animated American storyteller, smiling, with lively pitch movement and a quick natural pace. No long pauses. Delighted surprise at a natural speaking pitch, one clear rise on 'growing'. No shouting.",
+  "seed": 810
+ },
+ "11": {
+  "tone": "reveal",
+  "direction": "Bright, animated American storyteller, smiling, with lively pitch movement and a quick natural pace. No long pauses. Excited and brisk at a natural speaking pitch, stress 'hotel'. No shouting.",
+  "seed": 911
+ },
+ "12": {
+  "tone": "explain",
+  "direction": "Bright, animated American storyteller, smiling, with lively pitch movement and a quick natural pace. No long pauses. Clear and pleased, like revealing a clever secret. Stress 'all the sand'.",
+  "seed": 2212
+ },
+ "13": {
+  "tone": "story",
+  "direction": "Bright, animated American storyteller, smiling, with lively pitch movement and a quick natural pace. No long pauses. Brisk, connected banter with no pauses between sentences. Indignant first quote, breezy reply.",
+  "seed": 2113
+ },
+ "14": {
+  "tone": "story",
+  "direction": "Bright, animated American storyteller, smiling, with lively pitch movement and a quick natural pace. No long pauses. Animated and cheeky with a big smile and clear rise and fall in pitch.",
+  "seed": 814
+ },
+ "15": {
+  "tone": "payoff",
+  "direction": "Bright, animated American storyteller, smiling, with lively pitch movement and a quick natural pace. No long pauses. Big gleeful punchline. Punch 'per grain of sand'.",
+  "seed": 315
+ }
+}

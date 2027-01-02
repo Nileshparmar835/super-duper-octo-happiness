@@ -1,5 +1,7 @@
 # Produce a short from this repository
 
+**[3D rules](docs/3D-RULES.md)** apply to every 3D episode. A Short may be any length up to 60 seconds.
+
 For new human roles, use the original coaster lead painter with episode-specific designs. Follow the [portrait and 3D world review](docs/NEW-DESIGNS.md#preserve-the-coaster-portrait-style). Inspect the reference comparison, world sheet and three-view camera board before delivery. Correct style drift before rendering. Preserve the full Ryan voice and approved caption styling.
 
 For every new series episode, follow the [original renderer lighting and effects rules](projects/coaster/EFFECTS.md). Plan the light, reflective surfaces and atmosphere with each scene. Keep the approved cast, camera direction, captions and Ryan narration intact. Review the actual rendered shots before delivery.

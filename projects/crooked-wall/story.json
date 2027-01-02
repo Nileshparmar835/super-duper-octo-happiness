@@ -1,0 +1,180 @@
+{
+ "title": "Everyone Laughed at His Crooked Wall",
+ "duration": 52.333333333333336,
+ "shots": [
+  {
+   "scene": 0,
+   "id": "hook",
+   "start": 0,
+   "text": "This man spent ten years"
+  },
+  {
+   "scene": 1,
+   "id": "wall",
+   "start": 1.54,
+   "text": "building one wall,"
+  },
+  {
+   "scene": 2,
+   "id": "nowhere",
+   "start": 2.78,
+   "text": "in the middle of nowhere."
+  },
+  {
+   "scene": 3,
+   "id": "nohouse",
+   "start": 4.255,
+   "text": "No house. No garden."
+  },
+  {
+   "scene": 4,
+   "id": "crooked",
+   "start": 5.935,
+   "text": "Just a giant crooked wall."
+  },
+  {
+   "scene": 5,
+   "id": "village",
+   "start": 7.886,
+   "text": "The whole village thinks he's lost it."
+  },
+  {
+   "scene": 6,
+   "id": "reg",
+   "start": 9.939,
+   "text": "Especially Reginald,"
+  },
+  {
+   "scene": 7,
+   "id": "mansion",
+   "start": 11.119,
+   "text": "who owns the fanciest house in town."
+  },
+  {
+   "scene": 8,
+   "id": "ruins",
+   "start": 13.216,
+   "text": "\"It ruins my view!\" he says."
+  },
+  {
+   "scene": 9,
+   "id": "tear",
+   "start": 15.546,
+   "text": "\"Tear it down!\""
+  },
+  {
+   "scene": 10,
+   "id": "points",
+   "start": 16.854,
+   "text": "Old Otto just points at the mountain."
+  },
+  {
+   "scene": 11,
+   "id": "nobody",
+   "start": 19.614,
+   "text": "Nobody looks."
+  },
+  {
+   "scene": 12,
+   "id": "crew",
+   "start": 21.329,
+   "text": "So Reginald hires a crew"
+  },
+  {
+   "scene": 13,
+   "id": "knock",
+   "start": 23.389,
+   "text": "and knocks out one small piece,"
+  },
+  {
+   "scene": 14,
+   "id": "gap",
+   "start": 26.013,
+   "text": "right in front of his own window."
+  },
+  {
+   "scene": 15,
+   "id": "night",
+   "start": 27.765,
+   "text": "Then one freezing night,"
+  },
+  {
+   "scene": 16,
+   "id": "rumble",
+   "start": 29.915,
+   "text": "the whole mountain starts to rumble."
+  },
+  {
+   "scene": 17,
+   "id": "wave",
+   "start": 32.14,
+   "text": "A monster wave of snow"
+  },
+  {
+   "scene": 18,
+   "id": "racing",
+   "start": 33.46,
+   "text": "comes racing straight for the village!"
+  },
+  {
+   "scene": 19,
+   "id": "thatwall",
+   "start": 35.684,
+   "text": "And that crooked wall?"
+  },
+  {
+   "scene": 20,
+   "id": "split",
+   "start": 37.124,
+   "text": "It splits the avalanche in two!"
+  },
+  {
+   "scene": 21,
+   "id": "safe",
+   "start": 39.074,
+   "text": "Every house is safe."
+  },
+  {
+   "scene": 22,
+   "id": "single",
+   "start": 40.924,
+   "text": "Every single one."
+  },
+  {
+   "scene": 23,
+   "id": "except",
+   "start": 42.448,
+   "text": "Well, except for one."
+  },
+  {
+   "scene": 24,
+   "id": "because",
+   "start": 44.526,
+   "text": "All because of that one little gap."
+  },
+  {
+   "scene": 25,
+   "id": "morning",
+   "start": 46.453,
+   "text": "The next morning,"
+  },
+  {
+   "scene": 26,
+   "id": "taps",
+   "start": 47.533,
+   "text": "Otto taps on the chimney"
+  },
+  {
+   "scene": 27,
+   "id": "shovel",
+   "start": 48.843,
+   "text": "and hands him a shovel."
+  },
+  {
+   "scene": 28,
+   "id": "enjoy",
+   "start": 50.532,
+   "text": "\"Enjoy the view!\""
+  }
+ ]
+}

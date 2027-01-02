@@ -158,7 +158,13 @@ Never reuse a music track from a previous video. Keep a music log (video → tra
 A camera fitted to "include everyone" can fly backwards through a wall or above a ceiling. Clamp every camera key inside the set's
 walls and ceiling, and scan every frame for it before rendering.
 
-## 52. Research every element before building it, then build it as real 3D
+## 52. Length is free up to one minute
+A Short may be any length up to 60 seconds. This replaces any fixed or default duration. Never pad or rush to hit a number.
+
+## 53. Follow the 3D rules
+Read [docs/3D-RULES.md](docs/3D-RULES.md) before building any 3D episode.
+
+## 54. Research every element before building it, then build it as real 3D
 Applies to everything on screen: props, vehicles, animals, furniture, buildings, clothing, nature, and effects (smoke, snow,
 rain, dust, fog, fire, water, clouds). This rule wins over older notes that allow drawing from memory or flat stand-ins.
 Characters keep the series design (section D).
