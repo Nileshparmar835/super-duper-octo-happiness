@@ -1,6 +1,9 @@
 import json,os,sys,pathlib,threading,functools,gzip,http.server
 from timeline import shots, story
 from playwright.sync_api import sync_playwright
+sys_path_tools=str(__import__('pathlib').Path(__file__).resolve().parents[2]/'tools')
+__import__('sys').path.insert(0,sys_path_tools)
+__import__('check_references').check(__import__('pathlib').Path(__file__).resolve().parent)  # RULEBOOK 52
 root=pathlib.Path(__file__).resolve().parents[2]
 out=pathlib.Path('out');out.mkdir(exist_ok=True)
 with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(http.server.SimpleHTTPRequestHandler,directory=str(root))) as server,sync_playwright() as pw:

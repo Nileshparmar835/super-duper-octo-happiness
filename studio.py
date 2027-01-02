@@ -81,6 +81,8 @@ def build():
         episode_design.check_painter(project)
         if args.action in ('sheet','preview','proof','render'):
             episode_design.check_world(project)
+            from tools import check_references
+            check_references.check(project,final=args.action=='render')
     elif args.action=='lock-cast':
         parser.error('This reference project already has a fixed cast.')
     run(py,tools/'build_toon.py',project)

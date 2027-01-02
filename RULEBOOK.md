@@ -163,3 +163,29 @@ A Short may be any length up to 60 seconds. This replaces any fixed or default d
 
 ## 53. Follow the 3D rules
 Read [docs/3D-RULES.md](docs/3D-RULES.md) before building any 3D episode.
+
+## 54. Research every element before building it, then build it as real 3D
+Applies to everything on screen: props, vehicles, animals, furniture, buildings, clothing, nature, and effects (smoke, snow,
+rain, dust, fog, fire, water, clouds). This rule wins over older notes that allow drawing from memory or flat stand-ins.
+Characters keep the series design (section D).
+
+1. **Research first.** Before modelling an element, find at least 2 real references (photo, museum page, drawing with sizes).
+   Historical stories use the version from that year and place.
+2. **Write it down** in `projects/<slug>/references.json`: source URLs, at least 3 facts about how it looks (shape, parts,
+   proportions, material, colour, how it moves), and how it will be built in 3D.
+3. **Build real volume.** Rounded and tapered geometry, thickness, layered parts, material response and cast shadows.
+   No flat cards or single plain boxes standing in for an object. Smoke, snow and other effects are many particles at
+   different depths that drift, grow and fade the way the real thing does.
+4. **Compare side by side** with the references at phone size. Fix what does not read as the real thing, then set
+   `"compared": true`. The final render is blocked until then.
+
+Declare the elements of a video in `technical.js` with `export const ELEMENTS = ['signal-tower', ...]`.
+`tools/check_references.py` enforces the record before export, sheet, preview, proof and render.
+The script checks that the research is recorded. It cannot judge realism, so step 4 still needs human eyes.
+
+Example entry:
+
+```json
+{"elements": {"smoke": {"sources": ["https://…", "https://…"], "looks": ["…", "…", "…"],
+  "build_3d": "…", "compared": false}}}
+```

@@ -73,3 +73,5 @@ For an offline handoff use `python tools/package_studio.py origin/main ../studio
 ## Starter prompt for another episode
 
 > Create a new 9:16 episode about [TOPIC] using this repository. Read CLAUDE.md and the coaster setup guide first. Choose the cast from the script, including no characters when appropriate. Build a unique world. Create a new project, review its cast, lock it and verify six poses per portrait when applicable. Write an original timed script, stage its actions in 3D and build a camera path for each scene. Replace the sample's sets and captions wherever the story changes. Use only my approved narration if supplied and make a fresh audio bed for this episode. Show the character sheet and a contact sheet of every new shot first. Wait for my feedback before rendering the final. Then check the finished video, preserve the editable project and publish the requested changes to [REPOSITORY URL] using signed-in Git. Verify the remote commit and list anything that differs from the brief.
+
+**Before modelling anything, research it (RULEBOOK 52).** Record it in `projects/<slug>/references.json`; renders are blocked without it.
